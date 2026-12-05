@@ -24,6 +24,10 @@
 - Nachgezogen: fehlende Übersetzungen; Log-Warnung bei doppeltem Callback nur noch ohne gültigen Token.
 - Sensor mit echten Messdaten ungetestet.
 
+## Webhook (vorbereitet in v1.19)
+- Kette wie NetatmoWeather (`register_webhook`, `webhook_baseurl`, `/event` mit HMAC, Add/Drop/List, Drop bei Shutdown, Add bei KR_READY), aber **nur Ausgabe im Debug** (Benutzer-Entscheidung 05.12.2026), Hinweis „noch unvollständig“ im Formular; kein eigenes Notnagel-Intervall.
+- Format von `device_event` für NHC unbekannt → auswerten, sobald Debug-Daten eines Nutzers vorliegen (Muster `ProcessDeviceEvent()`/`MergePushModule()` in Weather).
+
 ## Geprüft ohne Befund
 - `Destroy()` mit `CleanupHook()`/`CleanupOAuth()` vorhanden.
 - Hook: bei deaktivierter Instanz 404, Pfad per `parse_url`, nur `oauth` (keine Dateiausgabe).
