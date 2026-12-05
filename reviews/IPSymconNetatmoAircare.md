@@ -26,6 +26,7 @@
 
 ## Webhook (vorbereitet in v1.19)
 - Kette wie NetatmoWeather (`register_webhook`, `webhook_baseurl`, `/event` mit HMAC, Add/Drop/List, Drop bei Shutdown, Add bei KR_READY), aber **nur Ausgabe im Debug** (Benutzer-Entscheidung 05.12.2026), Hinweis „noch unvollständig“ im Formular; kein eigenes Notnagel-Intervall.
+- `DELETE /webhooks/v1` wirkt nur auf die eigene App: nach drei Löschungen bei Aircare (05.12.2026 18:18–18:20) war der Webhook von Weather (andere Client-ID) um 18:24 weiterhin registriert.
 - Format von `device_event` für NHC unbekannt → auswerten, sobald Debug-Daten eines Nutzers vorliegen (Muster `ProcessDeviceEvent()`/`MergePushModule()` in Weather).
 
 ## Geprüft ohne Befund

@@ -30,6 +30,7 @@
 
 ## Offen
 
+- IO: keine Anzeige der registrierten Webhooks (Weather/Aircare: „Registrierte Webhooks anzeigen“ mit zuletzt empfangenen Daten) – Benutzer-Hinweis 05.12.2026
 - IO `OAuthStep2()`: bei doppeltem Callback (Code schon eingelöst, HTTP 400 `invalid_grant`) trotzdem `LogMessage()`-Warnung; `LogMessage()` nur ohne gültigen Token (Muster NetatmoAircare v1.19)
 - IO `do_AddWebhook()`/`DropWebhook()`: `status`/`body`/`url` ungeprüft (Webhook-Umbau)
 - IO: ungültiger Refresh-Token (HTTP 400) führt zu endlosen Wiederholungen statt `IS_NOLOGIN`; HTTP 409 gilt als Erfolg
