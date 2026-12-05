@@ -17,6 +17,13 @@
 - Device-Hook: Abweisung bei deaktivierter Instanz, Pfad per `parse_url`
 - IO: OAuth-`state` wird geprüft (1 h gültig, verbraucht erst nach erfolgreichem Token-Abruf – Callbacks können doppelt kommen, z. B. durch Link-Vorschau, `random_bytes` statt `random_string()` mit Off-by-one); Funktionen liegen in CommonStubs, andere Module mit Developer-OAuth (u. a. NetatmoSecurity, NetatmoAircare) können sie übernehmen
 
+## Erledigt in v1.54 (05.12.2026)
+
+- Debug maskiert (`MaskDebug()` = `MaskSecrets()` mit Feld `code`; Device: Wunderground-`PASSWORD` in der URL), „Geheimnisse im Debug anzeigen“ in IO und Device
+- Refresh-Token ungültig (HTTP 400 `invalid_grant`) → Token verworfen, `IS_NOLOGIN`, Meldung im Log; HTTP-Fehler enthalten die Fehlerangabe von Netatmo
+- Doppelter OAuth-Callback: `LogMessage()` nur ohne gültigen Token
+- `LogMessage()` geprüft: keine Geheimnisse (URLs ohne Query, Wunderground ohne URL)
+
 ## Bewusste Entscheidungen
 
 - Wunderground wird kaum noch genutzt (eigenes Symcon-Modul vorhanden) – nur Fehler behoben, keine Weiterentwicklung
@@ -27,9 +34,7 @@
 
 ## Offen
 
-- IO `OAuthStep2()`: bei doppeltem Callback (Code schon eingelöst, HTTP 400 `invalid_grant`) trotzdem `LogMessage()`-Warnung; `LogMessage()` nur ohne gültigen Token (Muster NetatmoAircare v1.19)
 - Webhook: Netatmo meldet nur etwa jede 4. Messung, unabhängig von Wertänderungen, nachts Lücken bis 2 h 41 min (01./02.12.2026); bei gleicher Messung sind die Werte identisch mit `getstationsdata`, außer Luftdruck (±0,1 hPa); Lautstärke wird aus `noise_avg` übernommen (mittlerer Schallpegel wie in der App), `noise_current` weicht ab. Intervall bleibt 60 min, weiter beobachten (Netatmo-Umstellung 1.3.2027)
 - Webhook: `device_event` liefert die Messwerte von Basis- und Außenmodul (getestet 01.12.2026); Feldnamen von Wind-/Regenmesser und Innenmodul unbekannt (unbekannte Felder werden einmalig protokolliert)
-- IO: ungültiger Refresh-Token (HTTP 400) führt zu Wiederholungen statt `IS_NOLOGIN`; HTTP 409 gilt als Erfolg
-- IO: Tokens im Klartext im Debug
+- IO: HTTP 409 gilt als Erfolg (Bedeutung bei Netatmo unklar, läuft seit Jahren – bewusst so gelassen)
 - IO: Verbindung „über IP-Symcon Connect“ weiterhin nicht funktionsfähig
