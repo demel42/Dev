@@ -8,24 +8,23 @@
 
 | # | Art | Stelle | Befund | Status |
 |---|-----|--------|--------|--------|
-| 1 | Sicherheit | IO `do_HttpRequest()` | `CURLOPT_SSL_VERIFYPEER`/`VERIFYHOST` = `false`: Zertifikat wird nicht geprüft (API-Aufrufe mit Token). `accsmart.panasonic.com` liefert ein gültiges Zertifikat (curl-Test 05.12.2026) → Optionen entfernen. ASC-Login entfallen (v3.0). | offen |
-| 2 | Geheimnisse im Debug | IO, v. a. Login CC/ASC, `RefreshAccessToken_CC()`, `GetAccessToken_*()`, `ClearToken()`, `do_HttpRequest()` | Passwort (postfields/postdata), `code_verifier`, `code`, Access-/Refresh-Token, Cookies, Header `x-user-authorization-v2`/`x-cfc-api-key` im Klartext. → `MaskSecrets()` + `GetInformationFormAction(true)`. Sonderfälle s. u. | offen |
-| 3 | Fehler | Device `UpdateStatus()` (Status und Energie) | `@json_decode()` liefert bei Fehler `null`, geprüft wird `=== false` → bei Fehler im IO wird weitergemacht: `device_options` mit Leerwerten überschrieben (Aktionen werden danach abgelehnt), `LastUpdate` gesetzt. Prüfung auf `is_array()`. | offen |
+| 1 | Sicherheit | IO `do_HttpRequest()` | `CURLOPT_SSL_VERIFYPEER`/`VERIFYHOST` = `false`: Zertifikat wird nicht geprüft (API-Aufrufe mit Token). `accsmart.panasonic.com` liefert ein gültiges Zertifikat (curl-Test 05.12.2026) → Optionen entfernen. ASC-Login entfallen (v3.0). | behoben (v3.0) |
+| 2 | Geheimnisse im Debug | IO, v. a. Login CC/ASC, `RefreshAccessToken_CC()`, `GetAccessToken_*()`, `ClearToken()`, `do_HttpRequest()` | Passwort (postfields/postdata), `code_verifier`, `code`, Access-/Refresh-Token, Cookies, Header `x-user-authorization-v2`/`x-cfc-api-key` im Klartext. → `MaskSecrets()` + `GetInformationFormAction(true)`. Sonderfälle s. u. | behoben (v3.0): `MaskDebug()` im IO (Passwort, gespeicherte Token, Felder `code`, `code_verifier`, `did`, `did_compat`, `wresult`, `wctx`), `GetInformationFormAction(true)`; HTML-Antwort in Schritt 3 nur noch mit Größe |
+| 3 | Fehler | Device `UpdateStatus()` (Status und Energie) | `@json_decode()` liefert bei Fehler `null`, geprüft wird `=== false` → bei Fehler im IO wird weitergemacht: `device_options` mit Leerwerten überschrieben (Aktionen werden danach abgelehnt), `LastUpdate` gesetzt. Prüfung auf `is_array()`. | behoben (v3.0) |
 | 4 | Fehler | Aquarea `UpdateStatus()` | Ergebnis ungeprüft, `$configuration` undefiniert. | entfällt (Aquarea entfernt, v3.0) |
-| 5 | Fehler | Device `SetNanoeMode()` | `$map` undefiniert → Prüfung „nanoe nicht verfügbar“ greift nie; gemeint `$options['nanoe'] != 1`. | offen |
+| 5 | Fehler | Device `SetNanoeMode()` | `$map` undefiniert → Prüfung „nanoe nicht verfügbar“ greift nie; gemeint `$options['nanoe'] != 1`. | behoben (v3.0) |
 | 6 | Fehler | Aquarea `LocalRequestAction('ControlDevice')` | Fehlschlag fällt in `CommonRequestAction()` durch. | entfällt (Aquarea entfernt, v3.0) |
-| 7 | Robustheit | IO Login CC Schritt 1/5 | `$query['state']`/`$query['code']` ohne `isset()` (Warnung statt sauberer Fehlermeldung, z. B. bei falschem Passwort); Schritt 5 ohne Prüfung des HTTP-Codes. | offen |
-| 8 | Robustheit | IO Semaphore | Timeout 5 s, ein CC-Login sind bis zu 7 Aufrufe à 30 s → parallele Abrufe mehrerer Instanzen scheitern mit „unable to lock“ und liefern `null` (teils `return;` statt `return false;`). | offen, Hinweis |
-| 9 | Sicherheit (gering) | IO `random_string()` | Kein Off-by-one (Vermutung aus todo.md unzutreffend), aber `rand()` für PKCE-`code_verifier` → `random_int()`. | offen |
-| 10 | Code-Stil | alle | `isset() ? :` statt `??`; ungenutztes `$vops`; leere `KR_READY`-Blöcke im IO; doppeltes `json_decode` (CC Schritt 7); Binär-Body wird in CC Schritt 3 trotzdem ausgegeben; `$_IPS['CallerID']` in `ForwardData()` wirkungslos; `GetGroups()` mit Default `''`. | offen, Hinweis |
+| 7 | Robustheit | IO Login CC Schritt 1/5 | `$query['state']`/`$query['code']` ohne `isset()` (Warnung statt sauberer Fehlermeldung, z. B. bei falschem Passwort); Schritt 5 ohne Prüfung des HTTP-Codes. | behoben (v3.0): `isset()` für `state`/`code`; HTTP-Code in Schritt 5 bewusst weiter ungeprüft (nicht testbar ohne Login-Fehler) |
+| 8 | Robustheit | IO Semaphore | Timeout 5 s, ein CC-Login sind bis zu 7 Aufrufe à 30 s → parallele Abrufe mehrerer Instanzen scheitern mit „unable to lock“ und liefern `null` (teils `return;` statt `return false;`). | teilweise (v3.0): `return false;` statt `return;`; Timeout bewusst unverändert |
+| 9 | Sicherheit (gering) | IO `random_string()` | Kein Off-by-one (Vermutung aus todo.md unzutreffend), aber `rand()` für PKCE-`code_verifier` → `random_int()`. | behoben (v3.0) |
+| 10 | Code-Stil | alle | `isset() ? :` statt `??`; ungenutztes `$vops`; leere `KR_READY`-Blöcke im IO; doppeltes `json_decode` (CC Schritt 7); Binär-Body wird in CC Schritt 3 trotzdem ausgegeben; `$_IPS['CallerID']` in `ForwardData()` wirkungslos; `GetGroups()` mit Default `''`. | behoben (v3.0); `GetGroups()`-Default bewusst belassen (Konfigurator prüft `is_array()`) |
 | 11 | Timer bei Neustart | Device/Aquarea `MessageSink()` | Timer bei `KR_READY` auch für deaktivierte Instanzen gesetzt. | behoben (nächste Version) |
 | 12 | README | Mindestversion | 6.0 statt 6.2 (`compatibility.version`). | behoben (nächste Version) |
 
-## Sonderfälle für `MaskSecrets()` (mit dem Benutzer entscheiden)
-- `code_verifier`, `code` → `$fields`.
-- Cookies `did`/`did_compat` passen auf kein Muster → `$secrets` oder in Kauf nehmen.
-- Cookie-Zeile `Cookie: _csrf=…; auth0=…; did=…` innerhalb der Header-Liste (`print_r` von `build_header()`) – prüfen, ob sie im Array erkannt wird.
-- `state`, `x-client-id` sind keine Geheimnisse.
+## Entscheidungen zu `MaskSecrets()` (v3.0, Vorschlag umgesetzt)
+- `code`, `code_verifier`, `did`, `did_compat`, `wresult`, `wctx` über `$fields`; Passwort und gespeicherte Token über `$secrets`.
+- Header `Auth0-Client` wird mitmaskiert (Teilwort `auth`, Wert ist nur eine feste Client-Kennung) – hingenommen.
+- Benutzername (Mail-Adresse) bleibt sichtbar; `state`, `x-client-id`, `code_challenge` sind keine Geheimnisse.
 
 ## Nicht zutreffend / in Ordnung
 - Keine WebHooks, kein Symcon-OAuth → kein `Destroy()`-Aufräumen, keine OAuth-state-Prüfung nötig (Login bildet die App nach, `state` kommt direkt in der Antwort).

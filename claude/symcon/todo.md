@@ -17,7 +17,6 @@ Noch vorhanden in (Stand 05.12.2026) – jeweils beim nächsten Anfassen des Mod
 ## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
 Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
 - Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): NetatmoSecurity (≈ 64), NetatmoWeather (≈ 33), Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, AdGuardHome, Certwarden, OpenSprinkler, MySQL, NUTClient, ServerInfo.
-- Reviewt, umzustellen: PanasonicComfortCloud (Sonderfälle in `reviews/IPSymconPanasonicComfortCloud.md`).
 - Weitere Kandidaten: NetatmoAircare, FiatUconnect, AIOGateway.
 - Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt.
 
