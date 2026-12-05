@@ -7,19 +7,23 @@
 
 | # | Art | Stelle | Befund | Status |
 |---|-----|--------|--------|--------|
-| 1 | Fehler | Device `SendDataToIO()` | Antwort ungeprüft: ist der IO inaktiv/antwortet nicht, kommt `null` zurück → `$ret['State']` Warnung, `SetValue('State', null)` Fehler (in `UpdateStatus()` und allen `Send*()`). Ersatzantwort mit Fehlerzustand liefern. | offen |
-| 2 | Fehler | IO Pro `SendAction()`, `SendPing()`, `GetDevices()` | HTTP-Fehler (`false`) wird als Erfolg gewertet: Aktion gilt als ausgeführt (`STATE_OK`), „Zugriff prüfen“ zeigt OK, Konfigurator zeigt leere Liste statt Fehler. | offen |
-| 3 | Fehler | IO Pro `SendPing()` | Zweig `status != 0` nutzt `implode($response['errors'])`, obwohl `errors` dort nicht gesetzt ist → TypeError. | offen |
-| 4 | Fehler | Device `SendStop/Up/Down/Position()` (Pro) | `$product` in der Debug-Meldung „no action …“ undefiniert. | offen |
-| 5 | Fehler | Device Property `actions` | Default `0` (int) statt `''`; `actionType2action()`/`ShowConfiguration()` ohne `is_array()` → Warnung bei leerer/ungültiger Aktionsliste. | offen |
-| 6 | Robustheit | IO Pro `WebControlPro_HttpRequest()` | Setzt nach Erfolg `IS_ACTIVE` auch bei deaktivierter Instanz (z. B. nach „Zugriff prüfen“); die WebControl-Variante beachtet `module_disable`. | offen |
-| 7 | Robustheit | Device `SetUpdateInterval()` | `$sec == null` wertet `0` wie `null` → Standardintervall statt Timer aus; `is_null()`. | offen |
-| 8 | Hinweis | IO `curl_close()` | Seit PHP 8.0 ohne Wirkung, ab PHP 8.5 deprecated (System: 8.3.6). | offen, Hinweis |
-| 9 | Code-Stil | IO/Device | `isset() ? :` statt `??`; Fehlertext „URGS“; „Konfiguration anzeigen“ bei WebControl ohne Ausgabe. | offen |
-| 10 | README | | Funktionsreferenz fehlt (`WMS_SendStop/Up/Down/Position/Rotation/Switch/Dim`, `WMS_QueryDeviceStatus`); Profilliste falsch (`Switch`, `Brightness`, `Power` gibt es nicht, `Percentage` fehlt); Device-Property „Meldung bei inaktivem Gateway“ fehlt. | offen |
+| 1 | Fehler | Device `SendDataToIO()` | Antwort ungeprüft: ist der IO inaktiv/antwortet nicht, kommt `null` zurück → `$ret['State']` Warnung, `SetValue('State', null)` Fehler (in `UpdateStatus()` und allen `Send*()`). Ersatzantwort mit Fehlerzustand liefern. | behoben (nächste Version) |
+| 2 | Fehler | IO Pro `SendAction()`, `SendPing()`, `GetDevices()` | HTTP-Fehler (`false`) wird als Erfolg gewertet: Aktion gilt als ausgeführt (`STATE_OK`), „Zugriff prüfen“ zeigt OK, Konfigurator zeigt leere Liste statt Fehler. | behoben (nächste Version) |
+| 3 | Fehler | IO Pro `SendPing()` | Zweig `status != 0` nutzt `implode($response['errors'])`, obwohl `errors` dort nicht gesetzt ist → TypeError. | behoben (nächste Version) |
+| 4 | Fehler | Device `SendStop/Up/Down/Position()` (Pro) | `$product` in der Debug-Meldung „no action …“ undefiniert. | behoben (nächste Version) |
+| 5 | Fehler | Device Property `actions` | Default `0` (int) statt `''`; `actionType2action()`/`ShowConfiguration()` ohne `is_array()` → Warnung bei leerer/ungültiger Aktionsliste. | behoben (nächste Version) |
+| 6 | Robustheit | IO Pro `WebControlPro_HttpRequest()` | Setzt nach Erfolg `IS_ACTIVE` auch bei deaktivierter Instanz (z. B. nach „Zugriff prüfen“); die WebControl-Variante beachtet `module_disable`. | behoben (nächste Version) |
+| 7 | Robustheit | Device `SetUpdateInterval()` | `$sec == null` wertet `0` wie `null` → Standardintervall statt Timer aus; `is_null()`. | behoben (nächste Version); praktisch ohne Auswirkung, da nie explizit 0 übergeben wird |
+| 8 | Hinweis | IO `curl_close()` | Seit PHP 8.0 ohne Wirkung, ab PHP 8.5 deprecated (System: 8.3.6). | behoben (nächste Version): `if (IPS_GetKernelVersion() < 8.5)` wie in PanasonicComfortCloud |
+| 9 | Code-Stil | IO/Device | `isset() ? :` statt `??`; Fehlertext „URGS“; „Konfiguration anzeigen“ bei WebControl ohne Ausgabe. | behoben (nächste Version) |
+| 10 | README | | Funktionsreferenz fehlt (`WMS_SendStop/Up/Down/Position/Rotation/Switch/Dim`, `WMS_QueryDeviceStatus`); Profilliste falsch (`Switch`, `Brightness`, `Power` gibt es nicht, `Percentage` fehlt); Device-Property „Meldung bei inaktivem Gateway“ fehlt. | behoben (nächste Version) |
 | 11 | Fehler | Device `SetUpdateInterval(0.5)` | TypeError (`?int` mit `strict_types`) bei Aktualisierung nach einer Aktion. | behoben (nächste Version) |
 | 12 | Timer bei Neustart | Device `MessageSink()` | Timer bei `KR_READY` auch für deaktivierte Instanzen. | behoben (nächste Version) |
 | 13 | README | Mindestversion | 6.0 statt 6.2. | behoben (nächste Version) |
+
+## Nebenbei
+- Übersetzung „Gateway unreachable“ fehlte (Profil `WaremaWMS.State`); greift bei bestehenden Installationen erst nach „Variablenprofile neu installieren“.
+- Fehlerzustand bei fehlender Antwort jetzt `STATE_GATEWAY_UNREACHABLE` statt `STATE_ERROR` mit „URGS“.
 
 ## Nicht zutreffend / in Ordnung
 - Keine Zugangsdaten (nur Host im LAN, HTTP) → keine Geheimnisse im Debug, kein `MaskSecrets()` nötig.
