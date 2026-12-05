@@ -1,7 +1,7 @@
 # Review
 
 - Letztes Review: 05.12.2026
-- Geprüfter Stand: v2.18.1 (`5e37a74`) zzgl. nicht committeter Änderung an `MessageSink()` (alle drei Module), CommonStubs `6c96e44`; danach CommonStubs → `7eea3f4`, alle Befunde umgesetzt (noch nicht committet)
+- Geprüfter Stand: v2.18.1 (`5e37a74`), CommonStubs `6c96e44`; Befunde 1–10 umgesetzt in v2.19, Nachträge in v2.20 (Historie neu geschrieben, daher andere Hashes als oben)
 
 ## Befunde
 
@@ -17,6 +17,13 @@
 | 8 | – | README: Mindestversion „6“ (Badge, Voraussetzungen), `library.json` → `compatibility.version` = 6.2. | erledigt |
 | 9 | – | Kein `CHANGELOG.md`, Versionshistorie steht im README. | erledigt |
 | 10 | – | `library.json` → `build` = 0, Commits = 182 (`build-init` nie ausgeführt) → jetzt 183. | erledigt |
+
+## Nachtrag v2.20 (One Call API 4.0)
+- OneCall: Option „4.0“ (separate Endpunkte, Blättern über `start`/`cnt` aus `next`, Umbau in die 3.0-Struktur). Getestet am 05.12.2026 mit aktivierter Subscription.
+- Die `next`/`prev`-Links der 4.0-Antworten enthalten den Key im Klartext → `cdata` im Debug jetzt über `MaskSecrets($cdata, [$appid])`; die Links werden nicht direkt aufgerufen, nur `start`/`cnt` übernommen.
+- Log-Warnung bei HTTP-Fehlern enthält `message` der Antwort (kein Geheimnis, z. B. Hinweis auf fehlende Subscription).
+- Tagesvorhersage: Windböe wurde nie nach km/h umgerechnet (Fix); 4.0 liefert keine Windböe beim Tag → Variablen entfallen bei 4.0. Zeitpunkt des Tages bei 4.0 (00:00 UTC) wird auf 12:00 Ortszeit umgerechnet wie bei 3.0.
+- Formular zeigt geschätzte API-Aufrufe pro Tag, Warnung über 1000 (Kosten).
 
 ## Bewusste Entscheidungen
 - Log-Meldungen enthalten die URL ohne Query (statt `MaskSecrets()`), damit der Key auch bei aktivem Raw-Debug nie ins Log gelangt.
