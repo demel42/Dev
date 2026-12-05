@@ -1,0 +1,59 @@
+# IP-Symcon – Fachwissen für die Modulentwicklung
+
+## Objekt-IDs
+- Reale Objekt-IDs nur im Bereich 10000 … 59999.
+- `1` ist (seit Symcon 8) der Platzhalter für „ungültig/kein Objekt“. `0` ist ein reales Objekt (Wurzel des Objektbaums) und **nicht** als „kein Objekt“ zu verwenden (z. B. `TargetID` bei `VISU_PostNotificationEx` → `1`). Ältere Funktionen wie `WFC_PushNotification` verwenden weiterhin `0`.
+
+## Nachrichten
+- `IM_CHANGESTATUS` in `MessageSink()`: `$Data[0]` = **neuer** Status, `$Data[1]` = alter Status (undokumentiert; am WebSocket-IO von AutomowerConnect nachgewiesen: 102→200→104). Bei anderen Nachrichtentypen ist `$Data` anders belegt.
+
+## Timer
+- Symcon-Timer (`RegisterTimer`/`MaintainTimer`) gehen bei einem Neustart verloren. Was weiterlaufen muss (Ablauf einer Stummschaltung, laufende Sequenz), aus gespeichertem Zustand (Attribut, Variable) in `ApplyChanges()` bzw. bei `KR_READY` wiederherstellen oder verwerfen (Beispiel: NetatmoSecurity Detector `RestoreMuteRelease`).
+
+## Buffer vs. Attribute
+- Buffer (`SetBuffer`/`GetBuffer`): nur im Speicher, weg bei Neustart/Reload. Nur für Flüchtiges/Caches (z. B. Feiertags-Cache in SwitchtimeDetermination, `UnmaskSecretsUntil`, `moduleActivity`).
+- Attributes: überstehen Neustarts, häufige Änderungen unkritisch (`settings.json` wird ohnehin zyklisch geschrieben); aber nicht zu groß werden lassen.
+- Properties brauchen immer ein `ApplyChanges()`.
+
+## Formular und Übersetzungen
+- Kein `form.json`: `GetConfigurationForm()` aus `libs/CommonStubs/common.php`, Module implementieren `GetFormElements()` und `GetFormActions()`.
+- `translation.json` überlagert `locale.json`; `libs/translation.json` (global) ergänzt immer die lokale im Modulordner; Zusammenführung durch `Translate()` in CommonStubs.
+- **Format `translation.json`**: Einrückung mit Tabs; überlange Zeilen nach dem `:` umbrechen, Übersetzung eine Stufe weiter eingerückt:
+  ```
+  			"Long english text ...":
+  				"Langer deutscher Text ...",
+  ```
+
+## Modul-Aktivität
+- `$this->AddModuleActivity($text[, $maxLen])` (CommonStubs) schreibt in den Buffer `moduleActivity`; Anzeige über `$formActions[] = $this->GetModuleActivityFormAction();` als **letzte** Aktion in `GetFormActions()` (Beispiele: Certwarden, Notice).
+- Bewusst begrenzt (≈ 8000 Bytes) und nicht persistent. Texte kompakt, technisch, Englisch: Ereignisse und interne Entscheidungen (z. B. wer etwas ausgelöst hat), keine Messwert-Details. Keine eigene Speicherung erfinden.
+- Sinnvoll bei Modulen mit nicht offensichtlichem Ablauf (Push/Abruf, Regeln).
+
+## Geheimnisse im Debug
+- CommonStubs `MaskSecrets($str, $secrets = [], $fields = [])` (ab `3f10864`) ersetzt bekannte Werte (auch url-/json-kodiert) sowie Felder, deren Name `token`, `secret`, `pass`, `pwd`, `api-key`/`apikey`, `access-key`, `auth`, `cookie`, `csrf`, `appid` oder `signature` enthält (weitere exakt über `$fields`, z. B. `pin`, `code`), durch `***`.
+- Erkennt JSON (auch Zahlen und JSON in JSON), urlencoded/Query/Freitext `name=wert`, Header (nur Namen mit `-`, `Authorization`, `Cookie`; Schema wie `Bearer` bleibt), `print_r()` und XML; Arrays werden wie bei `LimitOutput()` per `print_r()` umgewandelt.
+- **Raw-Debug pro Instanz** (CommonStubs ab `6f68857`): `GetInformationFormAction(true)` blendet im Panel „Information“ Status, Dauer (1–72 h) und „Geheimnisse im Debug anzeigen“/„wieder ausblenden“ ein (Ident `UnmaskSecrets` in `CommonRequestAction()`, `SetUnmaskSecrets(int $hours)`). Zustand nur im Buffer `UnmaskSecretsUntil` (Ablauf ohne Timer, Neustart setzt zurück – gewollt); Ein-/Ausschalten und Ablauf im Debug (`*** … ***`), Ein-/Ausschalten zusätzlich im Log.
+- Beim Umstellen eines Moduls auf `MaskSecrets()` immer auch `GetInformationFormAction(true)` setzen (nicht im Zweig `IS_UPDATEUNCOMPLETED`).
+
+## WebHooks
+- In `ProcessHookData()` ist `$_SERVER['REMOTE_ADDR']` bei Aufrufen über die Connect-Adresse `127.0.0.1` (getestet 04.12.2026, MediolaServer). Eine Absenderprüfung per IP schützt daher nur, wenn der erlaubte Absender keine Loopback-Adresse ist.
+- `$_SERVER['REQUEST_URI']` enthält dort keine Query; `$_GET` ist trotzdem gefüllt.
+
+## Aufräumen beim Löschen der Instanz
+Module mit `RegisterHook()` rufen `CleanupHook()`, Module mit Symcon-OAuth (`ProcessOAuthData()`) `CleanupOAuth()` auf – nur beim endgültigen Löschen. Muster (`IPSymconNetatmoSecurity/NetatmoSecurityIO/module.php`):
+```php
+public function Destroy()
+{
+    if (IPS_InstanceExists($this->InstanceID) == false) {
+        $this->CleanupHook();
+        $this->CleanupOAuth();
+    }
+    parent::Destroy();
+}
+```
+
+## OAuth-state
+Bei eigenem OAuth-Callback-Hook: CommonStubs `GetOAuthState()`, `CheckOAuthState()`, `ClearOAuthState()` (ab `b9a87e5`); Muster in NetatmoWeather v1.53, NetatmoSecurity v1.54.2. Reines Symcon-OAuth gilt als unkritisch.
+
+## Splitter mit Push-IO (WebSocket/SSE)
+Muster: AutomowerConnect v3.14, `ParentCheck()` im Splitter. Der Splitter gibt den Token per `GetConfigurationForParent()` als Header an den IO (IO-Werte fest vorgegeben, im IO schreibgeschützt – bleibt so). Bei IO-Fehler (`$Data[0] >= IS_EBASE`) nach ~5 s prüfen: Token abgelaufen/läuft bald ab → sofort erneuern; Token gültig → IO einige Minuten für eigenen Reconnect lassen, dann erneuern/neu aufsetzen mit wachsendem Abstand; Entscheidungen per `AddModuleActivity()`. Bei MieleAtHome (SSE) zusätzlich `RestartParent()`, da `UpdateConfigurationForParent()` den IO dort nicht neu startet.

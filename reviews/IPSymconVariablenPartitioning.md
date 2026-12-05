@@ -1,0 +1,22 @@
+# Review
+
+- Letztes Review: 04.12.2026 (Claude)
+- Geprüfter Stand: v1.7.1 (Commit-Basis `origin/main`, 24 Commits) mit CommonStubs `7eea3f4`
+
+## Befunde
+
+| # | Befund | Schwere | Status |
+| - | ------ | ------- | ------ |
+| 1 | `ApplyChanges()` hebt die `VM_UPDATE`-Registrierung nie auf: nach Wechsel der Quellvariable schreibt die alte Quelle weiter in die Ziele; bei deaktivierter Instanz läuft `UpdateVariable()` weiter | hoch | behoben 1.7.2 (`UnregisterMessages()`, Prüfung Status/Sender in `MessageSink()`) |
+| 2 | Re-Aggregation in `ApplyChanges()`: Vergleich mit der Quelle statt der Zielvariable (nie wahr) und undefinierte Konstante `archivID` (würde mit Error abbrechen) | mittel | behoben 1.7.2 |
+| 3 | `RepartioningVariable()`: `AC_GetLoggedValues(..., 0)` liefert max. 10000 Werte je 30-Tage-Block, ältere Werte gehen ohne Meldung verloren | mittel | behoben 1.7.2 (seitenweises Nachladen; dabei auch: letzter Block auf Endzeit begrenzt, `variableData` der anderen Ziele bleibt erhalten) |
+| 4 | `RepartioningVariable()`: Endwert der Zielvariable = Rohwert der Quelle (ohne Offset), bei Endzeit ≠ jetzt fehlt der letzte Wert im Archiv, Abzug des Startwerts auch bei Nicht-Zählern, es werden alle Archivdaten des Ziels gelöscht (nicht nur der Zeitraum) | mittel | behoben 1.7.2 (a–c); d: es werden weiterhin alle Archivwerte gelöscht, Sicherheitsabfrage sagt das jetzt (Entscheidung des Benutzers 04.12.2026) |
+| 5 | Fehlermeldung „must greater than 0“ passt nicht zum Übersetzungsschlüssel („must be greater“) → unübersetzt | niedrig | behoben 1.7.2 |
+| 6 | `RequestAction('Destination')` prüft nicht, ob das Ziel existiert/aktiv ist → Fehler bei `GetValue('VAR_…')` | niedrig | behoben 1.7.2 |
+| 7 | `MessageSink(KR_READY)` / `ChangeDestination()`: keine Prüfung auf deaktivierte Instanz bzw. vorhandene Quellvariable | niedrig | behoben 1.7.2 |
+| 8 | Stil: `json_decode()` ungeprüft, `!in_array`, `isset() ? :` | Stil | behoben 1.7.2 (`GetDestinations()`, `GetVariableData()`) |
+| 9 | README: Tippfehler („wur Bildeung“, Sonderzeichen in „Nuةzung“) | Doku | behoben 1.7.2 |
+
+## Bewusste Entscheidungen
+
+- Keine Geheimnisse im Debug (keine Zugangsdaten, keine Netzwerkzugriffe) → `MaskSecrets()` / `GetInformationFormAction(true)` nicht nötig.

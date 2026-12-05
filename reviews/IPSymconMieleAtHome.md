@@ -1,0 +1,34 @@
+# Review
+
+- Letztes Review: 03.12.2026 (ips-prod)
+- Geprüfter Stand: v2.13 (`e9a8f7c`) + offene Änderungen (Device `MessageSink`, Splitter `ProcessOAuthData`)
+- `php -l` und `php-cs-fixer` (dry-run): ohne Befund; alle JSON-Dateien gültig
+
+## Befunde
+
+| # | Modul | Befund | Status |
+|---|-------|--------|--------|
+| 1 | Splitter | `GetConfigurationForParent()`: `$access_token != []` (String gegen Array) ist immer wahr → SSE-IO wird auch ohne Token aktiv geschaltet und läuft in 401 | erledigt (2.14) |
+| 2 | Splitter | `ApplyChanges()`: `ReadAttributeString('ApiRefreshToken') == ''` ist nie wahr (Attribut ist JSON) → Status „nicht angemeldet“ wird bei fehlendem Login nicht gesetzt; richtig wäre `GetRefreshToken()` | erledigt (2.14) |
+| 3 | Splitter | `IM_CHANGESTATUS`: reagiert nur auf „IO wieder aktiv“ (Erneuerung nach 60 s), nicht auf den Fehler des IO (zentrale TODO-Liste, Muster AutomowerConnect v3.14 `ParentCheck()`) | erledigt (2.14) |
+| 4 | Splitter | `RenewTimer` bleibt nach fehlgeschlagener Erneuerung auf dem alten Intervall – war der Token schon abgelaufen, sind das 100 ms (Dauer-Wiederholung) | erledigt (2.14) |
+| 5 | Splitter | Geheimnisse im Debug: Access-/Refresh-Token im Klartext (`SetAccessToken`, `SetRefreshToken`), OAuth-`code`, Token-Antworten, `Authorization`-Header, `client_secret`/Passwort (Postdata Developer-Token), `GetConfigurationForParent` → `MaskSecrets()` + `GetInformationFormAction(true)` | erledigt (2.14) |
+| 6 | Splitter | `Destroy()` mit `CleanupOAuth()` fehlt (zentrale TODO-Liste) | erledigt (2.14) |
+| 7 | Splitter | KR_READY: `RegisterOAuth()`/`SetRefreshTimer()` auch bei deaktivierter bzw. ungültig konfigurierter Instanz | erledigt (2.14) |
+| 8 | Splitter | `Client-Secret` als `ValidationTextBox` (im Formular lesbar) statt `PasswordTextBox` | erledigt (2.14) |
+| 9 | Device | `CallAction()`/`CallProgram()`: `json_decode()` ungeprüft, `$jdata['Status']` bei leerer Antwort (Splitter inaktiv) → Warnung | erledigt (2.14) |
+| 10 | Device | `ReceiveData()`: `json_decode()` ungeprüft; fehlt `Data`, wird `json_decode(0)` aufgerufen (strict_types → TypeError) | erledigt (2.14) |
+| 11 | Device | `UpdateData()`: schlägt `queryEnabledActions()` fehl (`false`), werden die gespeicherten Aktionen überschrieben → Aktionen bis zum nächsten Abruf gesperrt | erledigt (2.14) |
+| 12 | Device | KR_READY: besser auf `IS_ACTIVE` prüfen statt nur `module_disable` (sonst Timer auch bei ungültiger Konfiguration) | erledigt (2.14) |
+| 13 | Splitter/Config | `json_decode()` ungeprüft (`DeveloperApiAccessToken`, `ReceiveData`, `ForwardData`, `TestAccess` → `count(null)` TypeError); Config: Gerätefelder ohne `GetArrayElem()` | erledigt (2.14) |
+| 14 | alle | Kleinkram: `$_IPS['CallerID']` in `ForwardData` wirkungslos, `!`-Negationen, `isset ? :`, `Accept-Language` fest `de` statt Property `language`, `do_ActionCall()`/`do_ProgramCall()` identisch | erledigt (2.14) |
+| 15 | Repo | kein `CHANGELOG.md` (Historie steht im README), `build` = 0 (Commits: 284) | erledigt (2.14) |
+| 16 | README | Mindestversion 6.0 statt 6.2 (`library.json`); `SetTargetTemperature()`, `SetOperationMode()` fehlen in der Funktionsreferenz | erledigt (2.14) |
+
+## Bewusste Entscheidungen
+
+- `GetConfigurationForParent()` bleibt: die Werte des SSE-IO sind fest vorgegeben und im IO schreibgeschützt (wie AutomowerConnect).
+- `Accept-Language` des SSE-IO aus der Spracheinstellung des Splitters (leer → `de`, wie bisher).
+- IO-Fehler: Token < 15 min gültig → sofort erneuern; sonst 5 min auf Reconnect des IO warten, dann erneuern + IO neu aufsetzen (Neustart nur, wenn der Token unverändert blieb), Wiederholung 5/10/20/40/60 min. Die Erneuerung 60 s nach „IO wieder aktiv“ entfällt.
+- Retry nach fehlgeschlagener Token-Erneuerung: 5 Minuten (`RenewTimer`); ohne Refresh-Token (OAuth) wird der Timer gestoppt.
+- `do_ActionCall()`/`do_ProgramCall()` zu `do_PutCall()` zusammengelegt.

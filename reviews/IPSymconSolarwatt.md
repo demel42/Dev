@@ -1,0 +1,26 @@
+# Review
+
+- Letztes Review: 04.12.2026
+- Geprüfter Stand: v1.5 (`fac0d96`) plus offene Änderung in `Energymanager/module.php` (KR_READY nur bei aktiver Instanz), CommonStubs `6c96e44`
+
+## Befunde
+
+| # | Befund | Status |
+| - | ------ | ------ |
+| 1 | `UpdateStatus()`: beim Zusammenfassen mehrerer Geräte derselben Klasse wird `$component['devices']` (Gerät aus dem vorigen Schleifendurchlauf) statt `$c['devices']` übernommen; bei mehreren Geräten einer Klasse, die nicht direkt aufeinander folgen, können Geräte einer anderen Klasse in die Liste geraten (`devices.0` → falsche Werte). Außerdem wird nach `class` gesucht, aber unter `type` abgelegt. | erledigt v1.6 |
+| 2 | Property `password` wird nirgends verwendet (Reboot-Funktion nicht umgesetzt). | erledigt v1.6 (entfernt) |
+| 3 | README: Funktion `Solarwatt_UpdateStatus()` gibt es nicht (nur `IPS_RequestAction($id, "UpdateStatus", "")`); Mindestversion 6.0 statt 6.5 (`compatibility.version`); Install-URL `demel42/Solarwatt.git` statt `IPSymconSolarwatt.git`; Profil `Solarwatt.BatteryConverterMode` fehlt. | erledigt v1.6 |
+| 4 | Versions-Historie steht im README, `CHANGELOG.md` fehlt. | erledigt v1.6 |
+| 5 | `library.json`: `build` = 0 (20 Commits) → `module-version.sh build-init`. | erledigt v1.6 |
+| 6 | Code-Stil: `do_HttpRequest()` prüft `json_decode()` mit `== ''` statt `== false`; `use_fields` ohne Prüfung dekodiert; `$tagValues`/`$item['guid']` ohne `??`; doppeltes `$statuscode = 0;`, unbenutztes `$models`; implizite Bool-Prüfungen (`if ($cerrno)`, `if ($statuscode)`). | erledigt v1.6 |
+| 7 | Offene Änderung KR_READY: Timer startet auch bei ungültiger Konfiguration (unschädlich, `UpdateStatus()` prüft den Status); besser `GetStatus() == IS_ACTIVE` prüfen. | erledigt v1.6 |
+
+## Feste Prüfpunkte
+
+- Geheimnisse im Debug: keine – Abruf per HTTP ohne Authentifizierung. `MaskSecrets()` nicht nötig.
+- WebHooks, OAuth, Splitter/IO: nicht vorhanden.
+- Timer bei Neustart: Abfrage-Timer wird bei `KR_READY` bzw. in `ApplyChanges()` gesetzt – in Ordnung.
+
+## Bewusste Entscheidungen
+
+- `UpdateStatus` bleibt nicht öffentlich (nur `IPS_RequestAction`).

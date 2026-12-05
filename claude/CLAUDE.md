@@ -1,0 +1,64 @@
+# IP-Symcon-Module – Grundregeln
+
+**Sprache**: Antworten an den Benutzer immer auf Deutsch.
+
+## Wo steht was
+- **Erstes Anfassen eines Moduls** → Skill `symcon-modul-start` (Stand gegen Remote, CommonStubs, Build, offene TODOs, Fachwissen laden).
+- **Dateien im Modulordner ändern** → Skill `symcon-dateien-schreiben` (Rechte, ACL, Besitzer).
+- **Version, Commit, Amend, „fertig zum Pushen“** → Skill `symcon-commit`.
+- **Review** → Skill `symcon-review`.
+- Symcon-Fachwissen (Objekt-IDs, Nachrichten, Timer, Buffer/Attribute, Übersetzungen …): `~/.claude/symcon/wissen.md` – vor dem Programmieren an einem Modul lesen.
+- Modulübergreifende offene Aufgaben: `~/.claude/symcon/todo.md`.
+- Neue Anweisungen des Benutzers an die passende Stelle eintragen und ihm sagen, wo. Was mehr als ein Modul betrifft, gehört hierher bzw. in die genannten Dateien/Skills – nicht ins Projekt-Memory (das ist in anderen Modulen unsichtbar).
+
+## Live-Betrieb
+- Die Module liegen im Live-Pfad einer laufenden IP-Symcon-Instanz (`/var/lib/symcon/modules/...`). Jede Änderung ist sofort live, auch halbfertige.
+  - Nur in sich abgeschlossen ändern, danach sofort `php -l` (bei JSON: Gültigkeit prüfen – ungültiges JSON → Ladefehler).
+  - Größere Umbauten vorher ankündigen, damit der Benutzer den Zeitpunkt wählen kann.
+- Rechner `ips-prod` (Produktiv) und `ips-test`: per `hostname` prüfen; auf `ips-prod` besonders vorsichtig.
+- Git in Modulordnern immer mit `git -c safe.directory='*' …` (Verzeichnisse gehören `root`, sonst „dubious ownership“) – auch schon vor dem Skill `symcon-modul-start`.
+- **Reload-Hinweis** nur, wenn öffentliche Funktionen, `module.json`, Properties oder Attribute geändert/ergänzt wurden. Reine PHP-Änderungen, Formular und Übersetzungen gelten sofort (ggf. Instanz-Konfiguration neu öffnen).
+
+## Verbote (immer)
+- Kein `git stash`, kein `git checkout .`, kein `git reset --hard`, kein `git push` (außer ausdrücklich angewiesen).
+- **Kein `sed -i` und kein Edit-/Write-Tool auf bestehende Dateien im Modulordner** (neue Datei gehört dann `claude:claude`) → Skill `symcon-dateien-schreiben`.
+- **Kein `chmod 644`** auf Dateien mit ACL (`claude` verliert das Schreibrecht).
+- **Submodule** (`libs/CommonStubs`, `.style`) ohne ausdrückliche Anweisung nicht ändern – weder Dateien noch Commit-Pointer.
+- Version/Build/Datum nur per `module-version.sh` und nur auf Anweisung; Commits nur auf Anweisung, jeden einzeln bestätigen lassen.
+- Backups einzelner Dateien nach `/tmp/`, nie `.bak` im Modulordner (Symcon scannt das Verzeichnis).
+
+## Projektstruktur
+- Übliche Symcon-Struktur (`library.json`, Modulordner mit `module.php`/`module.json`), gemeinsamer Code unter `libs/`.
+- Submodule `libs/CommonStubs` (zentrale Funktionen, u. a. `GetConfigurationForm()`, `Translate()`; Übersicht im `README.md` dort) und `.style` (php-cs-fixer-Config).
+  - **Vor neuen Hilfsfunktionen erst in CommonStubs nachsehen.** Allgemein nützliche Funktionen zur Aufnahme in CommonStubs **vorschlagen**, umsetzen nur auf Anweisung.
+- **README immer mitpflegen** (Funktionen, Signaturen, Properties, Formular, Verhalten) – im Modul ebenso wie in CommonStubs. Nicht erst auf Nachfrage.
+- Mindestversion IP-Symcon: maßgeblich ist `library.json` → `compatibility.version`; README (Badge, Voraussetzungen) angleichen.
+- **CHANGELOG.md** im Modul-Root (nicht im README), neueste Version oben:
+  ```markdown
+  # Versions-Historie
+
+  - 1.2 @ 09.05.2026 11:36
+    - Neu: ...
+    - Fix: ...
+    - Änderung: ...
+    - interne Änderungen
+    - update submodule CommonStubs
+  ```
+  Offener Eintrag: Kopf `- x.y @ TT.MM.JJJJ hh:mm` (Platzhalter).
+- Review-Ergebnisse in `docs/REVIEW.md` → Skill `symcon-review`.
+
+## Code-Stil
+- `php-cs-fixer` nach jeder PHP-Änderung, ohne Rückfrage, nie ohne Pfadangabe:
+  `php-cs-fixer fix --config .style/.php-cs-fixer.php $(git ls-files -co --exclude-standard -- '*.php' ':!docs/**')`
+- Bestehenden Stil, Einrückung und Namenskonventionen beibehalten; `declare(strict_types=1);` beibehalten, wo vorhanden; nur von der Symcon-PHP-Version unterstützte Syntax.
+- **Keine `!`-Negation**: explizit vergleichen, z. B. `preg_match(...) !== 1`, `IPS_InstanceExists(...) == false`.
+- **Arrays statt Objekte**: `json_decode($data, true)`.
+- **Defaults**: `$x = $a['k'] ?? default;`. Punkt-Pfade per `GetArrayElem()`; als Array: `(array) $this->GetArrayElem($x, 'a.b', [])` (Default `[]`, nicht `''`).
+- **JSON**: `$j = @json_decode((string) $a, true);` dann `if ($j != false) { ... }`; kann eine leere Liste gültig sein: `is_array($j)`. Ergebnis immer prüfen (Ausnahme: Formular-Controls mit festem Format wie `SelectTime`/`SelectDate`).
+- Ausgaben per `$this->SendDebug(...)`, nie `echo`/`var_dump()`. Geheimnisse in Debug-Ausgaben über `MaskSecrets()` (Details: `wissen.md`).
+- Formular: kein `form.json`, sondern `GetFormElements()`/`GetFormActions()` (zusammengeführt von `GetConfigurationForm()` aus CommonStubs).
+
+## Symcon-Dokumentation
+- Übersicht: https://www.symcon.de/de/llms.txt
+- Zuerst den Index laden: https://www.symcon.de/de/llms/function-index.md (Befehlsreferenz/SDK), https://www.symcon.de/de/llms/function-index-modules.md (Modulfunktionen).
+- Bei Unsicherheit dort nachschlagen statt raten.

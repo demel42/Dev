@@ -1,0 +1,31 @@
+# Review
+
+## Letztes Review
+
+- 04.12.2026
+- Stand: v2.22 (`ac5184d`) → nächste Version (Build 206), CommonStubs `7eea3f4`
+
+## Befunde
+
+| Befund | Status |
+|---|---|
+| Beispiel-Debugausgabe in `DysonConfig/module.php` (Kommentar) enthielt echte `localBrokerCredentials` zweier Geräte (mit dem öffentlich bekannten Schlüssel entschlüsselbar → lokales MQTT-Passwort); seit 03.07.2026 im öffentlichen Repo | entfernt; bleibt in der Git-Historie (nur im lokalen Netz nutzbar) |
+| `ManualReloadConfig()`/`getDevice()` werteten `Serial`/`LocalCredentials` der alten API aus → „Konfiguration neu laden“ schlug immer fehl | behoben (`serialNumber`, `connectedConfiguration.mqtt.localBrokerCredentials`) |
+| `getDeviceList()` setzte zusätzlich `CURLOPT_USERPWD` mit dem Auth-JSON | entfernt |
+| Passwort, Token, OTP-Code, lokales MQTT-Passwort im Klartext im Debug | `MaskDebug()` → `MaskSecrets()`, `GetInformationFormAction(true)` |
+| `DecodeFaults()`: `$i[]` statt `$ign[]`, fehlende Felder → Warnung | behoben |
+| `json_decode()` ungeprüft (Cloud, MQTT-Payload, Formular) | behoben |
+| `strftime()` (deprecated) mit Ortszeit und `Z` | `gmdate()` |
+| `IS_PRODUCTMISSІNG` mit kyrillischem „І“ | ASCII |
+| `MessageSink()`: `IPS_KERNELSTARTED` statt `IPS_KERNELMESSAGE` | behoben |
+| `RegisterPropertyInteger(..., '1')`, `$formActions` uninitialisiert, `!`-Negationen, `isset ? :` | behoben |
+| Geräte-Instanz: Cloud-Fehler/Anmeldestatus (z. B. „Anmeldung nicht bestätigt“ nach automatischem Schritt 1 bei „Konfiguration neu laden“) setzten den Instanzstatus → `ReceiveData()` verwarf alle MQTT-Daten (aufgefallen 04.12.2026 an 55904) | behoben: `SetCloudStatus()` lässt den Status der Geräte-Instanz unverändert, `RepairCloudStatus()` heilt alte Zustände; kein automatischer Schritt 1 in der Geräte-Instanz |
+| TLS: `CURLOPT_SSL_VERIFYPEER/VERIFYHOST = false`; mitgeliefertes DigiCert-Bundle passt nicht mehr (Server: Google Trust Services) | Prüfung an (CA-Bundle von Symcon, `curl.cainfo`), abschaltbar per Property `ssl_verify`; im Betrieb testen. `libs/certs/` entfernt |
+| Land „Österreich“ hatte den Wert `AU` (ISO: `AT`) | behoben; Umstellung bestehender Instanzen per `CheckModuleUpdate()`/`CompleteModuleUpdate()` (nur bei `AU`); ips-prod nutzt `DE` |
+
+## Bewusste Entscheidungen
+
+- **Automatischer Anmeldeschritt 1** (nur Konfigurator): Fehlt der Token, startet `getDeviceList()` beim Öffnen des Konfigurators selbst Schritt 1 (Mail mit Code), höchstens alle 5 Minuten; danach Status „Anmeldung nicht bestätigt“ bis Schritt 2. Bleibt so, ist jetzt in den Modul-Aktivitäten sichtbar.
+- **Kein Token-Ablauf**: Ein abgelehnter Token (401) bleibt gespeichert; neue Anmeldung nur manuell. Betrifft nur Konfigurator und „Konfiguration neu laden“, der Gerätebetrieb läuft lokal über MQTT.
+- **`ssl_verify` nicht im Formular** (Wunsch des Benutzers): Die Prüfung war früher aus einem nicht mehr bekannten Grund abgeschaltet; die Property erlaubt das schnelle Zurückschalten per `IPS_SetProperty()`. Fehlschläge (curl 58/60/77) landen mit Hinweis auf die Property im Log und in den Modul-Aktivitäten.
+- `GetConfigurationForParent()` liefert die Konfiguration des MQTT-Clients unverändert zurück (Ausnahme zu den Review-Richtlinien, s. Kommentar in `ManualReloadConfig()`).

@@ -1,0 +1,22 @@
+# Review
+
+- Letztes Review: 01.12.2026 (ips-prod)
+- Geprüfter Stand: v1.19 (9d9d2cd) + offene Änderungen für 1.20 (Track-Historie, KR_READY-Fix)
+
+## Befunde
+
+| # | Befund | Status |
+|---|--------|--------|
+| 1 | `AC_ReAggregateVariable()` nach jedem `AC_AddLoggedValues()` auf `Position`: laut Doku nötig (Aggregate sonst ungültig), reaggregiert aber jedes Mal das ganze Archiv – bei aktiver Historie fast bei jedem Poll | zurückgestellt: bleibt vorerst, Benutzer informiert sich, später erneut besprechen (Optionen: entfernen / gedrosselt, z. B. 1× täglich / auf ips-test ausprobieren) |
+| 2 | Live-`SetValue('Position')` (Zeitstempel = Abfragezeit) und Historie (Zeitstempel = Messzeit) landen beide im Archiv → Positionen redundant mit versetzter Zeit | bewusst so belassen, im README beschrieben |
+| 3 | Stil: `!is_array(...)` (3×), `json_decode` ohne `@`, redundantes `$time <= 0` | behoben |
+| 4 | `TrackHistoryLast` wird bei Tracker-Wechsel/Deaktivieren nicht zurückgesetzt | behoben (Reset in `ApplyChanges()`, Dubletten per Zeitstempel gefiltert) |
+| 5 | Versions-Historie 1.20 im README ohne Inhalt | behoben |
+| 6 | Modul noch im alten Format: kein `CHANGELOG.md`, `build` = 0 (69 Commits), `module-version.sh` nicht nutzbar | behoben (CHANGELOG.md, build-init) |
+
+## Bewusste Entscheidungen
+
+- Doppelte Zeitstempel werden vor `AC_AddLoggedValues()` herausgefiltert (sonst Fehler).
+- Track-Historie nur bei aktivem Logging der Variable `Position`.
+- `AC_ReAggregateVariable()` bleibt vorerst drin: ohne Neuaggregation ist das Archiv nicht vollständig wie erwartet (siehe Befund 1).
+- Live-Einträge von `Position` bleiben neben der Historie im Archiv: redundant, aber inhaltlich korrekt (letzte bekannte Position zur Abrufzeit); Weglassen würde den aktuellen Wert einfrieren, nachträgliches Löschen wäre wegen asynchronem Logging fehleranfällig.

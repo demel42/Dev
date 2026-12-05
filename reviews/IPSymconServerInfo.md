@@ -1,0 +1,23 @@
+# Review
+
+- Letztes Review: 30.11.2026
+- Geprüfter Stand: v1.27 (fd40cee) + Änderungen bis v1.28
+
+## Befunde
+
+| # | Stelle | Befund | Status |
+|---|--------|--------|--------|
+| 1 | `MessageSink` | Timer wurde bei KR_READY auch bei deaktivierter Instanz bzw. ungültigem Status gesetzt | behoben (`CheckStatus()`) |
+| 2 | `get_version` (Docker) | ohne `PRETTY_NAME`/`NAME` wurde das Array `$res` als `OsVersion` gesetzt | behoben |
+| 3 | `get_symcon` (SymBox) | RSS-Fallback rechnete mit `$col_size` statt `$col_rss` | behoben |
+| 4 | `get_symcon` (default) | `count($r) < 5` bei Zugriff auf `$r[5]`; führende Leerzeichen der `ps`-Ausgabe verschoben die Spalten | behoben (`trim()`, `< 6`) |
+| 5 | `get_cpuload` | `$CpuUsage` ggf. undefiniert, Division durch 0, `$CpuLoad` ungenutzt | behoben |
+| 6 | `get_hddtemp` | `$s[2]` ungeprüft; Fehler bei einer Platte brach die übrigen ab | behoben |
+| 7 | `get_memory` | doppeltes `case 'mb'` statt `'gb'` | behoben |
+| 8 | `get_partition` | `df` wurde pro Partition erneut ausgeführt; nicht gefundenes Device lieferte stillschweigend 0-Werte | behoben (`df -kP` einmalig, Debug-Meldung) |
+| 9 | Stil | `isset(...) ? :` → `??`, `!in_array(...)`, `if ($exitcode)` | behoben |
+
+## Organisatorisches
+
+- Versions-Historie aus README nach `CHANGELOG.md` verschoben
+- Build per `build-init` auf 103 gesetzt (102 Commits + 1)

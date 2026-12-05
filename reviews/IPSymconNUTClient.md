@@ -1,0 +1,25 @@
+# Review
+
+- Letztes Review: 29.11.2026
+- Geprüfter Stand: v1.13 (8ab7db0) + uncommitted Änderungen für 1.14
+
+## Behoben (1.14)
+
+- `doCommunication()`: `fgets()` === false → `TypeError`; unvollständige `LIST`-Antwort wird jetzt als Fehler gewertet; nach `fwrite()`-Fehler kein doppeltes `fclose()` mehr (Rückgabe jetzt „Erfolg“ statt „Timeout“).
+- `MessageSink()`: Timer bei KR_READY nur noch, wenn `CheckStatus() != STATUS_INVALID`.
+- `ApplyChanges()`: Bei `IS_NOSERVICE` wird der Timer gesetzt (Wiederaufnahme), kein `return false` mehr.
+- `Execute{Set,Cmd,Login,Logout}()`: `false` von `performQuery()` wird abgefangen.
+- `performQuery()`: Status bei Verbindungsfehler wird gesetzt (Vergleich mit `DP_ups_status` war immer falsch); Passwort nicht mehr im Debug.
+- `UpdateData()`: Convert-Script überschreibt den Variablentyp der vordefinierten Datenpunkte nicht mehr; Prüfung einheitlich über `IPS_ScriptExists()`.
+- `UpdateData()`, add_fields: Wert wird einmal mit dem richtigen Ident (`DP_…`) und der konfigurierten Typumwandlung gesetzt; `$vartype` stammt immer aus dem Feld.
+- Convert-Script: Aufruf zentral in `ConvertValue()`; nur leere Ausgabe = „keine Umrechnung“ (`"0"` wird übernommen).
+- Boolean-Datenpunkte über `filter_var(…, FILTER_VALIDATE_BOOLEAN)` (`yes/on/true/1` → true, sonst false).
+- Properties `use_fields`/`add_fields` werden über `GetListProperty()` geprüft dekodiert.
+
+## Offen
+
+- `ExecuteLogin()`: Die Verbindung wird nach jeder Abfrage geschlossen, daher wirkt `LOGIN` nicht über die Abfrage hinaus (Verhalten der Architektur, bisher nicht geändert).
+
+## Bewusste Entscheidungen
+
+- `GetListProperty()` und `ConvertValue()` bleiben lokal im Modul, keine Verlagerung nach `CommonStubs` (Entscheidung 29.11.2026).

@@ -1,0 +1,44 @@
+---
+name: symcon-commit
+description: Version, Build und Datum per module-version.sh setzen, Commits und Nachträge (amend) in IP-Symcon-Modulen, Meldung „fertig zum Pushen“ und das fix-perms-Script für root. Verwenden, wenn der Benutzer eine neue Version, einen Commit oder einen Nachtrag möchte oder ein Modul zum Push bereit ist.
+---
+
+# Version, Commit, Push-Vorbereitung
+
+## Version, Build, Datum
+- **Version** `<major>.<minor>[.<patch>]`: im CHANGELOG-Kopf und in `library.json` → `"version"` (oberste Ebene, nicht `compatibility.version`). Welcher Teil erhöht wird, entscheidet der Benutzer. Major/Minor setzen die folgenden Teile auf 0; Patchlevel 0 wird nicht angezeigt (1.2.3 → 1.3, 1.2 → 1.2.1).
+- **Build** (`library.json` → `"build"`): bei **jedem** Commit+Push +1, nie zurückgesetzt. Startwert pro Modul: Anzahl Commits + 1 (`build-init`).
+- **Datum**: `library.json` → `"date"` (Unix-Zeitstempel) und CHANGELOG-Kopf nach `@` als `dd.mm.yyyy HH:MM` – derselbe Zeitpunkt.
+- **Werkzeug** `module-version.sh` (bei mir `~/.local/bin`, beim Benutzer `/root/bin`), im Modulverzeichnis aufrufen. Kommandos: `show`, `new`, `major`/`minor`/`patch`, `version <x.y[.z]>`, `build`, `build-init`, `date`.
+  - Nur über das Script setzen, nie von Hand.
+  - Nur auf Aufforderung; vorher `show` – der Benutzer arbeitet auch ohne mich mit dem Script.
+  - `build-init` scheitert an „dubious ownership“ → `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*' module-version.sh build-init`.
+  - Ändere ich das Script: in `~/.local/bin` aktualisieren und neue Fassung unter `/tmp/module-version.sh` ablegen, Benutzer auf Übernahme nach `/root/bin` hinweisen.
+
+## Vor dem Commit
+- `php-cs-fixer` gelaufen, `php -l`, JSON gültig.
+- README und CHANGELOG nachgezogen.
+- Besitzer/Rechte der angefassten Dateien geprüft (Skill `symcon-dateien-schreiben`).
+
+## Commit
+- `claude` hat keine Git-Identität. Nur einmalig per
+  `git -c safe.directory='*' -c user.name='Ch. Damsky' -c user.email='demel42@web.de' commit …`
+  (keine globale Konfiguration), **ohne** `Co-Authored-By`-Zeile.
+- Message = Version: `v<version>` (z. B. `v2.13.2`). Weiterer Commit ohne neue Version (z. B. nur Doku): `v<version>#<n>`; Build wird trotzdem erhöht.
+- Jeden Commit einzeln bestätigen lassen. Push macht der Benutzer (`root`); `claude` kann ohnehin nicht pushen (`url.no_push.pushInsteadOf`).
+
+## Nachträge vor dem Push
+- Erst `fetch`, dann `status -sb`. Zeigt es `ahead` (letzter Commit noch nicht gepusht): weitere Änderungen in denselben Commit und dieselbe Version – in den bestehenden CHANGELOG-Eintrag einarbeiten, `module-version.sh date`, `commit --amend` (Build bleibt).
+- Schon gepusht: nachfragen (neue Version bzw. `#<n>`).
+
+## „Fertig zum Pushen“ melden
+Der Benutzer pusht danach sofort. Deshalb **vorher** alle offenen Punkte aller betroffenen Module ausdrücklich nennen (z. B. „offen“ in `docs/REVIEW.md`, Treffer in `~/.claude/symcon/todo.md`) und fragen, ob sie noch in diese Version sollen – nicht erst nach dem Push (Anlass: Wiffi v1.14 → Nachtrag v1.14#1).
+
+## fix-perms-Script nach jedem Commit (auch `--amend`)
+Datei `/tmp/fix-perms-<Modul>.sh`, Mode `644`. Der Benutzer führt sie **als root in seinem eigenen Terminal** aus (`sh /tmp/fix-perms-<Modul>.sh`) – nicht als `! …`, das läuft als `claude` und scheitert mit „Operation not permitted“. Inhalt:
+- `chown -R root:root` auf den Modulordner (auch `.git` und Submodule; Commits/Fetches von `claude` legen dort Objekte als `claude` an).
+- ACL-Maske außerhalb von `.git`: Verzeichnisse `rwx`, Dateien `rw-` (bewusst ausführbare mit `u+x` ausnehmen).
+- `chmod o-w` für die angefassten Dateien.
+- Am Ende eine Kontrolle: Dateien, die nicht `root:root` gehören; Dateien mit x-Bit.
+
+Dem Benutzer nur den Aufruf nennen. Nach seiner Bestätigung kurz prüfen (Besitzer, x-Bit) und das Script löschen.

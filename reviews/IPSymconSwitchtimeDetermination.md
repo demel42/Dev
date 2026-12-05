@@ -1,0 +1,27 @@
+# Review
+
+- Letztes Review: 04.12.2026 (Claude)
+- Geprüfter Stand: v1.10 (`origin/main`, 38 Commits) + lokaler Fix `MessageSink()` (KR_READY bei deaktivierter Instanz), CommonStubs `7eea3f4`
+
+## Befunde
+
+| # | Befund | Schwere | Status |
+| - | ------ | ------- | ------ |
+| 1 | `ExecuteAction()`: bekommt es die Semaphore nicht (z. B. weil `CheckConditions()` gerade das Feiertags-Script ausführt), kehrt es ohne neuen Timer zurück; der nächste Aufruf liegt außerhalb der Toleranz von 5 s → Aktionen fallen stillschweigend aus | mittel | behoben 1.10.1 (Retry nach 1 s, Toleranz 60 s, keine Doppelausführung über `executed`) |
+| 2 | Aktionen (`IPS_RunAction`) und Feiertags-Script (`IPS_RunScriptWaitEx`, bis zu 3× je Bereich, Beispiel-Script mit HTTP-Abruf) laufen innerhalb der Semaphore (5 s) → blockieren andere Läufe, gleichzeitige Neuberechnungen werden verworfen | mittel | behoben 1.10.1 (Aktionen nach `IPS_SemaphoreLeave()`, Feiertags-Ergebnis je Tag im Buffer `HolidayCache`; `CheckConditions()` wiederholt nach 1 s) |
+| 3 | Bereich ohne Referenzvariable, der Wochenplan hat an dem Tag (und am Folgetag) keinen Abschnitt für die Aktion → Schaltzeit wird 00:00 Uhr | mittel | behoben 1.10.1 |
+| 4 | Bereich mit Referenzvariable, der Wochenplan hat an dem Tag keinen Abschnitt für die Aktion → keine Begrenzung, es wird zur Referenzzeit geschaltet | – | bleibt so (Entscheidung des Benutzers 04.12.2026) |
+| 5 | `CheckConditions()`: `IPS_GetEvent()` ohne Prüfung, ob der Wochenplan noch existiert | niedrig | behoben 1.10.1 |
+| 6 | `ExecuteAction()`: Aktion ohne Inhalt (Spalte `add` = `false`) → `json_decode()` ungeprüft, Fehler bei `IPS_RunAction()` | niedrig | behoben 1.10.1 |
+| 7 | Gelöschte Referenzvariable wird stillschweigend wie „keine Referenz“ behandelt (feste Zeit aus dem Wochenplan) | niedrig | behoben 1.10.1 |
+| 8 | Stil: `json_decode()` ungeprüft (`state`, `time_definitions`), `!in_array`, `isset() ? :` | Stil | behoben 1.10.1 |
+| 9 | README: „Zeitversatz in Sekunden“ – es gibt inzwischen die Spalte „Einheit“; Tippfehler | Doku | behoben 1.10.1 |
+
+## Hinweise (bleiben so, Entscheidung des Benutzers 04.12.2026)
+
+- Nach einem Neustart berechnet `CheckConditions()` bei `KR_READY` alle Timer neu (Timer gehen verloren, das ist hier also abgedeckt). Schaltzeiten, die in die Ausfallzeit fielen, werden nicht nachgeholt.
+- Beim Deaktivieren der Instanz bleiben die synchronisierten zyklischen Ereignisse aktiv und lösen zum zuletzt gesetzten Zeitpunkt noch einmal aus.
+
+## Bewusste Entscheidungen
+
+- Keine Geheimnisse im Debug (keine Zugangsdaten, keine Netzwerkzugriffe im Modul) → `MaskSecrets()` / `GetInformationFormAction(true)` nicht nötig.

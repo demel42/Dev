@@ -1,0 +1,32 @@
+# Offene modulübergreifende Aufgaben
+
+Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorschlagen (im Rahmen der normalen Versions-/Commit-Regeln). Erledigtes austragen – nur offene Module auflisten, keine Erledigt-Listen sammeln. Technische Muster stehen in `wissen.md`.
+
+## Rest `libs/CommonStubs/.style` entfernen
+Noch vorhanden in: **PanasonicComfortCloud, ScriptDeployment**. Nach dem CommonStubs-Update erledigen (Skill `symcon-modul-start`, Abschnitt 3).
+
+## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
+Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
+- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): NetatmoSecurity (≈ 64), NetatmoWeather (≈ 33), Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, AdGuardHome, Certwarden, OpenSprinkler, MySQL, NUTClient, ServerInfo.
+- Weitere Kandidaten: PanasonicComfortCloud, NetatmoAircare, FiatUconnect, AIOGateway.
+- Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt.
+
+## Geheimnisse in `LogMessage()` vermeiden
+Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Bei nächster Gelegenheit im jeweiligen Modul nachziehen.
+- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): AdGuardHome, AIOGateway (AIO Instabus Device), AutomowerConnect (Splitter), Dyson (`libs/local.php`), GoogleMaps, Icinga2, Luftdaten (LuftdatenPublic), MediolaServer, MieleAtHome (Splitter), NetatmoAircare (IO), NetatmoSecurity (IO), NetatmoWeather (IO), Sipgate, TractiveGPS (IO), WaremaWMS (IO).
+
+## OAuth-state-Prüfung bei eigenem OAuth-Callback-Hook
+- **NetatmoAircare**: noch `random_string()`-state ohne Prüfung.
+- **PanasonicComfortCloud**: nur `random_string()` (Off-by-one) prüfen.
+- Details: Memory `oauth-state-check-rollout` im Projekt IPSymconNetatmoWeather.
+
+## Sicherheitsprüfung der WebHooks – nur auf Anstoß des Benutzers
+WebHooks sind über die Connect-Adresse (`https://<id>.ipmagic.de/hook/...`) aus dem Internet erreichbar – aus Sicht des Benutzers das größte Sicherheitsrisiko der Module. Alle Module mit `RegisterHook()` prüfen („demnächst“, nicht nebenbei). Prüfpunkte: Skill `symcon-review`.
+- Rahmen: Viele Hooks ruft die Visu auf (HTML, Kamerabilder/-videos) – kein Login je Aufruf; stattdessen ungültige/unnötige Pfade abweisen, keine sensiblen Daten ausgeben, Token/Signatur dort, wo der Aufrufer ein Dienst ist.
+- Bekannter Stand: NetatmoWeather-IO `/event` prüft HMAC, `/oauth` den `state`; NetatmoSecurity-IO `/oauth` prüft `state`, Push-Pfad und Dateiausgabe (`realpath`) ungeprüft; Device-/Status-Hooks (z. B. NetatmoWeather Device) liefern ohne Authentifizierung aus. Icinga2 erledigt (s. dort `docs/REVIEW.md`). MediolaServer erledigt (Absenderprüfung per IP; Connect-Aufrufe kommen als `127.0.0.1` an).
+- Details: Memory `webhook-security-review` im Projekt IPSymconNetatmoWeather.
+- **Warnung bei ungeschütztem Hook oben im Formular**: Hook aktiv (bei optionalem Hook: eingeschaltet; unabhängig davon, ob die Instanz aktiv ist) und ohne Absicherung → fett direkt unter der Titelzeile (erstes Element nach `GetCommonFormElements()`). Muster: Icinga2 v1.18.1, Markdown v1.10.1. Bei den übrigen Hook-Modulen (OAuth-, Push-, Visu-Hooks, ohne Benutzer/Passwort) im Rahmen der Prüfung entscheiden, was „ungeschützt“ heißt. Ggf. als CommonStubs-Helfer vorschlagen.
+
+## Erst ganz zum Schluss – vorher nicht vorschlagen
+- **Deprecated PHP-Funktionen (Symcon 9)**: alle Module durchsuchen (https://www.symcon.de/de/service/dokumentation/komponenten/dienst/php/). Mindestversion (`compatibility.version`) beachten; ist der Ersatz dort nicht verfügbar, mit dem Benutzer über das Anheben diskutieren. Erledigt: Dyson.
+- **Umstellung `IPSModule` → `IPSModuleStrict`**: mit dem Benutzer diskutieren (Typisierung der überschriebenen Methoden, Auswirkung auf CommonStubs und alle Module, Mindestversion); Doku: https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/module/
