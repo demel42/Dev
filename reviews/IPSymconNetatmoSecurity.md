@@ -26,7 +26,7 @@
 - Bild-Download: geprüft wird der Content-Type (`image/*`), nicht der HTTP-Code; ohne Content-Type wird gespeichert; Timeout fest 15 s
 - Person: `PresenceAction` ist eine Aktionsvariable („Anwesenheit ändern“) und bietet bei Abwesenheit „zu Hause“ an – gewollt
 - `docs/*.php` (Beispielskripte) nicht stilistisch angepasst
-- Netatmo-Webhook-API (`/webhooks/v1`): DELETE löscht alle Webhooks, eine URL darf nur einmal per POST registriert werden; die alte API soll laut Netatmo im Frühjahr 2027 entfallen
+- Netatmo-Webhook-API (`/webhooks/v1`): DELETE löscht alle Webhooks der App (nur der eigenen Client-ID, bestätigt 05.12.2026 mit Aircare/Weather), eine URL darf nur einmal per POST registriert werden; die alte API soll laut Netatmo im Frühjahr 2027 entfallen
 
 ## Offen
 
