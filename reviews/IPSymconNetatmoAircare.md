@@ -19,6 +19,11 @@
 | 9 | `RegisterPropertyInteger('UpdateDataInterval', '5')` mit String | behoben (nächste Version) |
 | 10 | Code-Stil: `isset ? :`, `!isset`/`!defined`, `json_decode`-Muster | behoben (nächste Version) |
 
+## Test 05.12.2026 (ips-prod, Instanz 21355, ohne Aircare-Gerät)
+- Login mit eigener Netatmo-App erfolgreich (Scope `read_homecoach`), doppelter Callback korrekt abgefangen, `gethomecoachsdata` → „kein Produkt“ (erwartet); Geheimnisse im Debug maskiert.
+- Nachgezogen: fehlende Übersetzungen; Log-Warnung bei doppeltem Callback nur noch ohne gültigen Token.
+- Sensor mit echten Messdaten ungetestet.
+
 ## Geprüft ohne Befund
 - `Destroy()` mit `CleanupHook()`/`CleanupOAuth()` vorhanden.
 - Hook: bei deaktivierter Instanz 404, Pfad per `parse_url`, nur `oauth` (keine Dateiausgabe).
