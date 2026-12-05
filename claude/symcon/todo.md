@@ -8,6 +8,10 @@ Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorsch
 ## Rest `libs/CommonStubs/.style` entfernen
 Noch vorhanden in: **PanasonicComfortCloud, ScriptDeployment**. Nach dem CommonStubs-Update erledigen (Skill `symcon-modul-start`, Abschnitt 3).
 
+## GitHub-Action `.github/workflows/style.yml` entfernen
+Beschluss 30.11.2026: Der Style-Check per GitHub-Action bringt nichts (Formatierung läuft lokal nach jeder PHP-Änderung, der Workflow fand nie etwas und wich vom lokalen Aufruf ab). Umsetzung: `git rm -r .github`, im CHANGELOG unter „interne Änderungen“: „GitHub-Action (Style-Check) entfernt“. CommonStubs ist bereinigt (`463fbb9`).
+Noch vorhanden in: **IPS-Shelly, AutomowerConnect, Dyson, FiatUconnect, Icinga2, Luftdaten, MediolaServer, MieleAtHome, NetatmoAircare, OpenWeatherMap, PanasonicComfortCloud, ScriptDeployment, Solarwatt, Speedtest, StatusIndicatorMonitor, SyrConnect, WaremaWMS** (Stand 05.12.2026).
+
 ## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
 Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
 - Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): NetatmoSecurity (≈ 64), NetatmoWeather (≈ 33), Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, AdGuardHome, Certwarden, OpenSprinkler, MySQL, NUTClient, ServerInfo.
