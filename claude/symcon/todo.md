@@ -6,7 +6,6 @@ Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorsch
 Reviews liegen privat in `/home/claude/Dev/reviews/`. Historie per `/tmp/remove-review-history.sh` (root) umgeschrieben am 05.12.2026 – nur ab dem ersten REVIEW-Commit (`--refs <first>^..<branch>`, sonst schreibt filter-repo wegen der GitHub-Signatur am ersten Commit alles um), Force-Push mit Lease.
 - Offen: **OpenWeatherMap** – übersprungen wegen offener Änderungen; nach dem nächsten Commit Script für das Modul laufen lassen, dann Force-Push.
 - KebaConnect, Solarwatt, SwitchtimeDetermination: umgeschrieben, gehen mit dem normalen Push der nächsten Version raus.
-- `ips-test`: betroffene Module neu klonen.
 - Sicherungen `/root/review-cleanup-*` später löschen.
 
 ## Rest `libs/CommonStubs/.style` entfernen
