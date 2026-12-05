@@ -16,13 +16,13 @@ Noch vorhanden in (Stand 05.12.2026) – jeweils beim nächsten Anfassen des Mod
 
 ## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
 Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
-- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): NetatmoSecurity (≈ 64), NetatmoWeather (≈ 33), Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, AdGuardHome, Certwarden, OpenSprinkler, MySQL, NUTClient, ServerInfo.
+- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): NetatmoSecurity (≈ 64), Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, AdGuardHome, Certwarden, OpenSprinkler, MySQL, NUTClient, ServerInfo.
 - Weitere Kandidaten: AIOGateway.
 - Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt.
 
 ## Geheimnisse in `LogMessage()` vermeiden
 Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Bei nächster Gelegenheit im jeweiligen Modul nachziehen.
-- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): AdGuardHome, AIOGateway (AIO Instabus Device), AutomowerConnect (Splitter), Dyson (`libs/local.php`), GoogleMaps, Icinga2, Luftdaten (LuftdatenPublic), MediolaServer, MieleAtHome (Splitter), NetatmoSecurity (IO), NetatmoWeather (IO), Sipgate, TractiveGPS (IO).
+- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): AdGuardHome, AIOGateway (AIO Instabus Device), AutomowerConnect (Splitter), Dyson (`libs/local.php`), GoogleMaps, Icinga2, Luftdaten (LuftdatenPublic), MediolaServer, MieleAtHome (Splitter), NetatmoSecurity (IO), Sipgate, TractiveGPS (IO).
 
 ## OAuth-state-Prüfung bei eigenem OAuth-Callback-Hook
 - NetatmoAircare: erledigt (v1.19).
