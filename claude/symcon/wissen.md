@@ -34,6 +34,7 @@
 - Erkennt JSON (auch Zahlen und JSON in JSON), urlencoded/Query/Freitext `name=wert`, Header (nur Namen mit `-`, `Authorization`, `Cookie`; Schema wie `Bearer` bleibt), `print_r()` und XML; Arrays werden wie bei `LimitOutput()` per `print_r()` umgewandelt.
 - **Raw-Debug pro Instanz** (CommonStubs ab `6f68857`): `GetInformationFormAction(true)` blendet im Panel „Information“ Status, Dauer (1–72 h) und „Geheimnisse im Debug anzeigen“/„wieder ausblenden“ ein (Ident `UnmaskSecrets` in `CommonRequestAction()`, `SetUnmaskSecrets(int $hours)`). Zustand nur im Buffer `UnmaskSecretsUntil` (Ablauf ohne Timer, Neustart setzt zurück – gewollt); Ein-/Ausschalten und Ablauf im Debug (`*** … ***`), Ein-/Ausschalten zusätzlich im Log.
 - Beim Umstellen eines Moduls auf `MaskSecrets()` immer auch `GetInformationFormAction(true)` setzen (nicht im Zweig `IS_UPDATEUNCOMPLETED`).
+- Grundsatz (Benutzer, 05.12.2026): Im normalen Debug reicht, dass man sieht, was passiert (URL, Reaktion, grob die Daten). Spezielles, das sich schlecht maskieren lässt (z. B. Cookie-Liste als Array), im Normalfall nur verkürzt ausgeben (Cookie-Namen) und vollständig nur, wenn „Geheimnisse im Debug anzeigen“ aktiv ist: `if ($this->GetUnmaskSecretsUntil() > 0) { … }`. Muster: FiatUconnect `Login()`.
 
 ## WebHooks
 - In `ProcessHookData()` ist `$_SERVER['REMOTE_ADDR']` bei Aufrufen über die Connect-Adresse `127.0.0.1` (getestet 04.12.2026, MediolaServer). Eine Absenderprüfung per IP schützt daher nur, wenn der erlaubte Absender keine Loopback-Adresse ist.
