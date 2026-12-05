@@ -2,10 +2,8 @@
 
 Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorschlagen (im Rahmen der normalen Versions-/Commit-Regeln). Erledigtes austragen – nur offene Module auflisten, keine Erledigt-Listen sammeln. Technische Muster stehen in `wissen.md`.
 
-## `docs/REVIEW.md` aus den Modul-Repos entfernen (seit 05.12.2026)
-Reviews liegen privat in `/home/claude/Dev/reviews/`. Historie per `/tmp/remove-review-history.sh` (root) umgeschrieben am 05.12.2026 – nur ab dem ersten REVIEW-Commit (`--refs <first>^..<branch>`, sonst schreibt filter-repo wegen der GitHub-Signatur am ersten Commit alles um), Force-Push mit Lease.
-- KebaConnect, Solarwatt, SwitchtimeDetermination: umgeschrieben, gehen mit dem normalen Push der nächsten Version raus.
-- Sicherungen `/root/review-cleanup-*` später löschen.
+## Sicherungen der REVIEW-Bereinigung löschen
+`docs/REVIEW.md` ist aus allen Modul-Repos samt Historie entfernt (05.12.2026, Reviews jetzt in `/home/claude/Dev/reviews/`). Offen nur: Benutzer löscht `/root/review-cleanup-*` (macht er selbst, später).
 
 ## Rest `libs/CommonStubs/.style` entfernen
 Noch vorhanden in: **PanasonicComfortCloud, ScriptDeployment**. Nach dem CommonStubs-Update erledigen (Skill `symcon-modul-start`, Abschnitt 3).
