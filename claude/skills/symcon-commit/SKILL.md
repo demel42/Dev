@@ -13,7 +13,7 @@ description: Version, Build und Datum per module-version.sh setzen, Commits und 
   - Nur über das Script setzen, nie von Hand.
   - Nur auf Aufforderung; vorher `show` – der Benutzer arbeitet auch ohne mich mit dem Script.
   - `build-init` scheitert an „dubious ownership“ → `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*' module-version.sh build-init`.
-  - Ändere ich das Script: in `~/.local/bin` aktualisieren und neue Fassung unter `/tmp/module-version.sh` ablegen, Benutzer auf Übernahme nach `/root/bin` hinweisen.
+  - Quelle ist `/home/claude/Dev/bin/module-version.sh` (`~/.local/bin` ist ein Symlink). Ändere ich das Script: dort ändern, in `Dev` committen und pushen, Benutzer darauf hinweisen, die geprüfte Fassung nach `/root/bin` zu kopieren.
 
 ## Vor dem Commit
 - `php-cs-fixer` gelaufen, `php -l`, JSON gültig.
@@ -32,7 +32,7 @@ description: Version, Build und Datum per module-version.sh setzen, Commits und 
 - Schon gepusht: nachfragen (neue Version bzw. `#<n>`).
 
 ## „Fertig zum Pushen“ melden
-Der Benutzer pusht danach sofort. Deshalb **vorher** alle offenen Punkte aller betroffenen Module ausdrücklich nennen (z. B. „offen“ in `docs/REVIEW.md`, Treffer in `~/.claude/symcon/todo.md`) und fragen, ob sie noch in diese Version sollen – nicht erst nach dem Push (Anlass: Wiffi v1.14 → Nachtrag v1.14#1).
+Der Benutzer pusht danach sofort. Deshalb **vorher** alle offenen Punkte aller betroffenen Module ausdrücklich nennen (z. B. „offen“ in `/home/claude/Dev/reviews/<Modul>.md`, Treffer in `~/.claude/symcon/todo.md`) und fragen, ob sie noch in diese Version sollen – nicht erst nach dem Push (Anlass: Wiffi v1.14 → Nachtrag v1.14#1).
 
 ## fix-perms-Script nach jedem Commit (auch `--amend`)
 Datei `/tmp/fix-perms-<Modul>.sh`, Mode `644`. Der Benutzer führt sie **als root in seinem eigenen Terminal** aus (`sh /tmp/fix-perms-<Modul>.sh`) – nicht als `! …`, das läuft als `claude` und scheitert mit „Operation not permitted“. Inhalt:

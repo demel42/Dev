@@ -1,13 +1,16 @@
 ---
 name: symcon-review
-description: Review eines IP-Symcon-Moduls durchführen und in docs/REVIEW.md festhalten – inklusive der modulübergreifenden Prüfpunkte (Geheimnisse im Debug, WebHooks, OAuth). Verwenden, wenn der Benutzer ein Review möchte oder ein Modul gründlich prüfen lässt.
+description: Review eines IP-Symcon-Moduls durchführen und im privaten Repo (~/Dev/reviews/<Modul>.md) festhalten – inklusive der modulübergreifenden Prüfpunkte (Geheimnisse im Debug, WebHooks, OAuth). Verwenden, wenn der Benutzer ein Review möchte oder ein Modul gründlich prüfen lässt.
 ---
 
 # Review eines Symcon-Moduls
 
 Vorher Skill `symcon-modul-start` abarbeiten, falls noch nicht geschehen.
 
-## docs/REVIEW.md
+## Review-Datei `/home/claude/Dev/reviews/<Modul>.md`
+- Liegt im **privaten** Repo `demel42/Dev`, nicht im Modul (`docs/REVIEW.md` war öffentlich und verriet offene Schwachstellen). Dateiname = Name des Modul-Repos, z. B. `IPSymconNetatmoSecurity.md`.
+- Nach dem Review in `Dev` committen und pushen (eigenständig erlaubt).
+- Hat das Modul noch eine `docs/REVIEW.md`: Inhalt übernehmen, Entfernen vorschlagen (siehe `todo.md`).
 - Kurz gefasst, nur das Wichtigste: Zeitpunkt des letzten Reviews (mindestens das), geprüfter Stand, Befunde mit Status, bewusste Entscheidungen.
 - Gibt es die Datei schon: aktualisieren und herauskürzen, was nicht mehr relevant ist.
 

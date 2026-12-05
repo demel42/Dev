@@ -9,6 +9,12 @@
 - **Review** → Skill `symcon-review`.
 - Symcon-Fachwissen (Objekt-IDs, Nachrichten, Timer, Buffer/Attribute, Übersetzungen …): `~/.claude/symcon/wissen.md` – vor dem Programmieren an einem Modul lesen.
 - Modulübergreifende offene Aufgaben: `~/.claude/symcon/todo.md`.
+- **Privates Repo `demel42/Dev`** unter `/home/claude/Dev` (nicht öffentlich):
+  - `claude/` – diese Datei, die Skills `symcon-*` und `symcon/` (wissen, todo); `~/.claude/…` sind Symlinks dorthin. Änderungen daran also immer in `Dev` committen und pushen.
+  - `reviews/<Modul>.md` – Review-Ergebnisse (nicht mehr `docs/REVIEW.md` im öffentlichen Modul-Repo).
+  - `bin/module-version.sh` – einzige Quelle des Scripts (`~/.local/bin/module-version.sh` ist ein Symlink).
+  - Commit mit `git -c user.name='Ch. Damsky' -c user.email='demel42@web.de' commit …` (ohne `Co-Authored-By`), Message frei und kurz auf Deutsch. Committen und `git -C /home/claude/Dev push` darf ich dort eigenständig (Freigabe des Benutzers, 05.12.2026); dem Benutzer kurz sagen, was geändert wurde.
+  - Fetch geht über meinen SSH-Key (`git@github.com:demel42/Dev.git`); die eigene `pushurl` hebt dort die Push-Sperre auf – nur in diesem Repo.
 - Neue Anweisungen des Benutzers an die passende Stelle eintragen und ihm sagen, wo. Was mehr als ein Modul betrifft, gehört hierher bzw. in die genannten Dateien/Skills – nicht ins Projekt-Memory (das ist in anderen Modulen unsichtbar).
 
 ## Live-Betrieb
@@ -20,7 +26,7 @@
 - **Reload-Hinweis** nur, wenn öffentliche Funktionen, `module.json`, Properties oder Attribute geändert/ergänzt wurden. Reine PHP-Änderungen, Formular und Übersetzungen gelten sofort (ggf. Instanz-Konfiguration neu öffnen).
 
 ## Verbote (immer)
-- Kein `git stash`, kein `git checkout .`, kein `git reset --hard`, kein `git push` (außer ausdrücklich angewiesen).
+- Kein `git stash`, kein `git checkout .`, kein `git reset --hard`, kein `git push` (außer ausdrücklich angewiesen; Ausnahme: Repo `/home/claude/Dev`).
 - **Kein `sed -i` und kein Edit-/Write-Tool auf bestehende Dateien im Modulordner** (neue Datei gehört dann `claude:claude`) → Skill `symcon-dateien-schreiben`.
 - **Kein `chmod 644`** auf Dateien mit ACL (`claude` verliert das Schreibrecht).
 - **Submodule** (`libs/CommonStubs`, `.style`) ohne ausdrückliche Anweisung nicht ändern – weder Dateien noch Commit-Pointer.
@@ -45,7 +51,7 @@
     - update submodule CommonStubs
   ```
   Offener Eintrag: Kopf `- x.y @ TT.MM.JJJJ hh:mm` (Platzhalter).
-- Review-Ergebnisse in `docs/REVIEW.md` → Skill `symcon-review`.
+- Review-Ergebnisse privat in `/home/claude/Dev/reviews/<Modul>.md` → Skill `symcon-review`. Keine Sicherheitsbefunde, offenen Schwachstellen oder Risikoabwägungen in öffentliche Dateien der Module (README, CHANGELOG, `docs/`); im CHANGELOG Sicherheitsfixes nur knapp („Fix: Prüfung der Pfade im WebHook“), ohne Hinweise zur Ausnutzung.
 
 ## Code-Stil
 - `php-cs-fixer` nach jeder PHP-Änderung, ohne Rückfrage, nie ohne Pfadangabe:

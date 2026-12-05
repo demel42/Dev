@@ -8,6 +8,7 @@ description: Prüfungen beim ersten Anfassen eines IP-Symcon-Moduls unter /var/l
 Alle Git-Befehle mit `-c safe.directory='*'` (Verzeichnisse gehören `root`). Im Modulverzeichnis ausführen.
 
 ## 1. Umgebung
+- Repo `/home/claude/Dev` (Regeln, Skills, Reviews) aktuell? Mit Key: `git -C /home/claude/Dev pull -q --ff-only`; Änderungen am Regelwerk dann ab sofort beachten (Datei neu lesen).
 - `hostname` → `ips-prod` oder `ips-test`; auf `ips-prod` besonders vorsichtig.
 - SSH-Key für `claude` vorhanden? (`ips-prod`: ja, `~/.ssh/id_ed25519_claude`, meldet sich als `demel42` an, also mit Schreibrechten. Sonst mit `ssh -T git@github.com` prüfen.)
 - Mit Key: Push-Sperre prüfen – `git config --global --get-all url.no_push.pushInsteadOf` muss **beide** Werte zeigen (`https://github.com` und `git@github.com:`). Fehlt einer, Bescheid geben (weiteren Wert nur mit `--add` setzen).
@@ -40,7 +41,8 @@ Alle Git-Befehle mit `-c safe.directory='*'` (Verzeichnisse gehören `root`). Im
 - Richtig: Build = Anzahl Commits, bzw. Anzahl + 1, wenn schon für den nächsten Commit erhöht und noch nicht committet.
 - Abweichung: Bescheid geben, nach Rückfrage `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*' module-version.sh build-init`; wird mit dem nächsten Commit veröffentlicht (ggf. eigener Commit `v<version>#<n>`).
 
-## 5. Offene Aufgaben und Fachwissen
+## 5. Offene Aufgaben, Review, Fachwissen
+- Vorhandenes Review lesen: `/home/claude/Dev/reviews/<Modul>.md` (offene Befunde nennen).
 - `~/.claude/symcon/todo.md` nach dem Modulnamen durchsuchen; Treffer nennen und die Umsetzung vorschlagen (im Rahmen der normalen Versions-/Commit-Regeln). Abschnitt „Erst ganz zum Schluss“ nicht vorschlagen.
 - `~/.claude/symcon/wissen.md` lesen, bevor am Code gearbeitet wird.
 - Projekt-Memory des Moduls beachten.

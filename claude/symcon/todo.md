@@ -2,6 +2,11 @@
 
 Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorschlagen (im Rahmen der normalen Versions-/Commit-Regeln). Erledigtes austragen – nur offene Module auflisten, keine Erledigt-Listen sammeln. Technische Muster stehen in `wissen.md`.
 
+## `docs/REVIEW.md` aus den Modul-Repos entfernen (seit 05.12.2026)
+Reviews liegen jetzt privat in `/home/claude/Dev/reviews/` (alle 37 übernommen, Stand 05.12.2026). Die öffentlichen `docs/REVIEW.md` sollen weg – auch aus der Git-Historie.
+- Noch nicht gepusht (Amend genügt, `git rm docs/REVIEW.md`): KebaConnect (Branch `master`), Solarwatt, SwitchtimeDetermination.
+- Gepusht (34 Module): Historie per Script für root umschreiben – `git filter-repo --path docs/REVIEW.md --invert-paths --prune-empty never --force` (sonst fällt bei NUTClient ein Commit weg → Build-Prüfung), danach `origin` neu setzen, Commit-Zahl vergleichen, Force-Push durch den Benutzer. Voraussetzung: `apt install git-filter-repo`. `ips-test`: betroffene Module neu klonen.
+
 ## Rest `libs/CommonStubs/.style` entfernen
 Noch vorhanden in: **PanasonicComfortCloud, ScriptDeployment**. Nach dem CommonStubs-Update erledigen (Skill `symcon-modul-start`, Abschnitt 3).
 
