@@ -12,12 +12,12 @@ Noch vorhanden in: **ScriptDeployment**. Nach dem CommonStubs-Update erledigen (
 Beschluss 30.11.2026: Der Style-Check per GitHub-Action bringt nichts (Formatierung läuft lokal nach jeder PHP-Änderung, der Workflow fand nie etwas und wich vom lokalen Aufruf ab). Umsetzung: `git rm -r .github`, im CHANGELOG unter „interne Änderungen“: „GitHub-Action (Style-Check) entfernt“. CommonStubs ist bereinigt (`463fbb9`).
 Noch vorhanden in (Stand 05.12.2026) – jeweils beim nächsten Anfassen des Moduls miterledigen, kein eigener Durchgang:
 - Bereits bearbeitet, werden demnächst wieder angefasst: AutomowerConnect, Dyson, Icinga2, Luftdaten, MediolaServer, MieleAtHome, OpenWeatherMap, Solarwatt, Speedtest, StatusIndicatorMonitor, SyrConnect.
-- Noch nicht bearbeitet: FiatUconnect, NetatmoAircare, ScriptDeployment.
+- Noch nicht bearbeitet: NetatmoAircare, ScriptDeployment.
 
 ## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
 Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
 - Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): NetatmoSecurity (≈ 64), NetatmoWeather (≈ 33), Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, AdGuardHome, Certwarden, OpenSprinkler, MySQL, NUTClient, ServerInfo.
-- Weitere Kandidaten: NetatmoAircare, FiatUconnect, AIOGateway.
+- Weitere Kandidaten: NetatmoAircare, AIOGateway.
 - Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt.
 
 ## Geheimnisse in `LogMessage()` vermeiden
