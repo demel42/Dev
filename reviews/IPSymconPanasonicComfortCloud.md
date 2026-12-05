@@ -1,18 +1,19 @@
 # Review IPSymconPanasonicComfortCloud
 
 - Letztes Review: 05.12.2026
-- Geprüfter Stand: v2.8 (`f9d9d04`) + offene Änderungen für die nächste Version (CommonStubs `7eea3f4`, `.github` entfernt, CHANGELOG.md, Build 107)
+- Geprüfter Stand: v2.8 (`f9d9d04`) + offene Änderungen für v3.0 (CommonStubs `7eea3f4`, `.github` entfernt, CHANGELOG.md, Build 107)
+- Entscheidung 05.12.2026: Aquarea (Aquarea Smart Cloud) komplett entfernt – API nicht öffentlich, nie ernsthaft getestet. Modul `PanasonicCloudAquarea` und ASC-Teil im IO entfallen ab v3.0; `_ASC`-Profile per `CompleteModuleUpdate()` im IO gelöscht.
 
 ## Befunde
 
 | # | Art | Stelle | Befund | Status |
 |---|-----|--------|--------|--------|
-| 1 | Sicherheit | IO `do_HttpRequest()`, `FetchAccessToken_ASC()` (alle Schritte) | `CURLOPT_SSL_VERIFYPEER`/`VERIFYHOST` = `false`: Zertifikat wird nicht geprüft – betrifft API-Aufrufe mit Token und den Aquarea-Login mit Benutzername/Passwort. Optionen entfernen (vorher prüfen, ob die Aquarea-Server ein gültiges Zertifikat liefern). | offen |
+| 1 | Sicherheit | IO `do_HttpRequest()` | `CURLOPT_SSL_VERIFYPEER`/`VERIFYHOST` = `false`: Zertifikat wird nicht geprüft (API-Aufrufe mit Token). `accsmart.panasonic.com` liefert ein gültiges Zertifikat (curl-Test 05.12.2026) → Optionen entfernen. ASC-Login entfallen (v3.0). | offen |
 | 2 | Geheimnisse im Debug | IO, v. a. Login CC/ASC, `RefreshAccessToken_CC()`, `GetAccessToken_*()`, `ClearToken()`, `do_HttpRequest()` | Passwort (postfields/postdata), `code_verifier`, `code`, Access-/Refresh-Token, Cookies, Header `x-user-authorization-v2`/`x-cfc-api-key` im Klartext. → `MaskSecrets()` + `GetInformationFormAction(true)`. Sonderfälle s. u. | offen |
 | 3 | Fehler | Device `UpdateStatus()` (Status und Energie) | `@json_decode()` liefert bei Fehler `null`, geprüft wird `=== false` → bei Fehler im IO wird weitergemacht: `device_options` mit Leerwerten überschrieben (Aktionen werden danach abgelehnt), `LastUpdate` gesetzt. Prüfung auf `is_array()`. | offen |
-| 4 | Fehler | Aquarea `UpdateStatus()` | Ergebnis von `GetDeviceStatus` ungeprüft (leerer Status wird verarbeitet), `$configuration` undefiniert, wenn das Gerät nicht in der Liste ist; Energieabruf ohne Auswertung. | offen |
+| 4 | Fehler | Aquarea `UpdateStatus()` | Ergebnis ungeprüft, `$configuration` undefiniert. | entfällt (Aquarea entfernt, v3.0) |
 | 5 | Fehler | Device `SetNanoeMode()` | `$map` undefiniert → Prüfung „nanoe nicht verfügbar“ greift nie; gemeint `$options['nanoe'] != 1`. | offen |
-| 6 | Fehler | Aquarea `LocalRequestAction('ControlDevice')` | Fehlgeschlagene Steuerung gibt `false` zurück → Aufruf läuft weiter in `CommonRequestAction()`/„invalid ident“; ungültiges JSON in `$value` → TypeError (`array`-Parameter). | offen |
+| 6 | Fehler | Aquarea `LocalRequestAction('ControlDevice')` | Fehlschlag fällt in `CommonRequestAction()` durch. | entfällt (Aquarea entfernt, v3.0) |
 | 7 | Robustheit | IO Login CC Schritt 1/5 | `$query['state']`/`$query['code']` ohne `isset()` (Warnung statt sauberer Fehlermeldung, z. B. bei falschem Passwort); Schritt 5 ohne Prüfung des HTTP-Codes. | offen |
 | 8 | Robustheit | IO Semaphore | Timeout 5 s, ein CC-Login sind bis zu 7 Aufrufe à 30 s → parallele Abrufe mehrerer Instanzen scheitern mit „unable to lock“ und liefern `null` (teils `return;` statt `return false;`). | offen, Hinweis |
 | 9 | Sicherheit (gering) | IO `random_string()` | Kein Off-by-one (Vermutung aus todo.md unzutreffend), aber `rand()` für PKCE-`code_verifier` → `random_int()`. | offen |
@@ -23,11 +24,11 @@
 ## Sonderfälle für `MaskSecrets()` (mit dem Benutzer entscheiden)
 - `code_verifier`, `code` → `$fields`.
 - Cookies `did`/`did_compat` passen auf kein Muster → `$secrets` oder in Kauf nehmen.
-- `authorizeUrl` (ASC) passt auf `auth` → ganze URL wird maskiert, obwohl nur Parameter enthalten sind, die danach einzeln ausgegeben werden.
-- Token im Cookie `accessToken=…` innerhalb der Header-Liste (`print_r` von `build_header()`) – prüfen, ob die `Cookie:`-Zeile im Array erkannt wird.
+- Cookie-Zeile `Cookie: _csrf=…; auth0=…; did=…` innerhalb der Header-Liste (`print_r` von `build_header()`) – prüfen, ob sie im Array erkannt wird.
 - `state`, `x-client-id` sind keine Geheimnisse.
 
 ## Nicht zutreffend / in Ordnung
 - Keine WebHooks, kein Symcon-OAuth → kein `Destroy()`-Aufräumen, keine OAuth-state-Prüfung nötig (Login bildet die App nach, `state` kommt direkt in der Antwort).
 - `LogMessage()` nur „Instance has no active gateway“ – keine Geheimnisse.
 - `ApiCallCollect()` speichert URLs ohne Query.
+- README: Properties der Geräte-Instanz unvollständig (u. a. `with_energy`, `combine_fan_with_nanoe`, Verzögerungen, `log_no_parent`) – bei Gelegenheit ergänzen.
