@@ -34,6 +34,7 @@
 - Backups einzelner Dateien nach `/tmp/`, nie `.bak` im Modulordner (Symcon scannt das Verzeichnis).
 
 ## Projektstruktur
+- **`IPS-Shelly`** unter `/var/lib/symcon/modules` gehört nicht zu den zu bearbeitenden Modulen – nicht anfassen, in modulübergreifenden Aufgaben nicht aufführen.
 - Übliche Symcon-Struktur (`library.json`, Modulordner mit `module.php`/`module.json`), gemeinsamer Code unter `libs/`.
 - Submodule `libs/CommonStubs` (zentrale Funktionen, u. a. `GetConfigurationForm()`, `Translate()`; Übersicht im `README.md` dort) und `.style` (php-cs-fixer-Config).
   - **Vor neuen Hilfsfunktionen erst in CommonStubs nachsehen.** Allgemein nützliche Funktionen zur Aufnahme in CommonStubs **vorschlagen**, umsetzen nur auf Anweisung.
