@@ -14,6 +14,15 @@
 - `preg_quote()` bei Namenssuche und `SetObjectInfo()`; `diffFiles()` mit `escapeshellarg()` und gemeinsamer Plattform-Zuordnung; `execute()` entfernt; leere `location` = Wurzel
 - Debug: Download-URL maskiert (`MaskUrl()`, auch `user:token@`), `GetInformationFormAction(true)`; Code-Stil
 
+## Erweiterung v1.8 (06.12.2026): Quellsystem
+
+- Ablauf des Benutzers: Skripte entstehen auf ips-prod, Repo pro Paket auf GitHub (`demel42/ips-deployment-*`), Clone unter `/space/symcon/script-deployment/<Paket>/clone`; Kindsysteme (ips-test, Familie) holen per URL
+- Neu: `repository_path` (gesetzt = Quellsystem), `source_categories`, `excluded_objects`; „Quelle prüfen“, „Skript ins Paket aufnehmen“ (Select im Popup – Spalten-`onClick` einer Liste in einem ExpansionPanel der Aktionen löste nicht aus), „Ins Repository übernehmen“ (Dateien, dictionary.json, Version +1, tstamp, `requires` aus `GetLocalConfig('…')`, Verknüpfung in FileList); Commit/Push von Hand
+- Verknüpft, aber nicht im Clone-dictionary → „nicht im Repository“, wird bei der Übernahme übergangen
+- `CheckFileList()`: neu im Repository und schon verknüpft → Verknüpfung bleibt
+- Getestet mit Paket security (26770): requires-Korrektur v4 gepusht, Aufnahme/Ausschluss, Prüfung/Abgleich auf ips-prod und ips-test
+- Bekannt: neu aufgenommenes Skript erscheint auf dem Quellsystem bis Push + Prüfung als „im Repository gelöscht“ (Übergang)
+
 ## Bewusste Entscheidungen
 
 - `ReadAutoload()`/`WriteAutoload()` geben Fehler zusätzlich per `echo` aus – einmalig per Hand im Skript zur Initialisierung, `echo` ist dort das Mittel der Wahl (Benutzer, 06.12.2026)

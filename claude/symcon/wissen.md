@@ -61,3 +61,6 @@ Muster: AutomowerConnect v3.14, `ParentCheck()` im Splitter. Der Splitter gibt d
 
 ## Lokale http-URLs in https-Seiten
 - Wird eine Hook-Seite per https aufgerufen (Connect `*.ipmagic.de`, Reverse-Proxy), blockiert der Browser nachgeladene `http://`-Inhalte (Mixed Content), z. B. lokale Kamera-Streams. Dann die öffentliche https-URL liefern (Muster: NetatmoSecurity Camera v1.55, `ProcessHookData`). Links, die ein Modul per `GetConnectUrl()` baut, führen auch im LAN über Connect – `X-Forwarded-For` ist dann die eigene externe IP.
+
+## Formular: Listen in ExpansionPanel
+- Spalten-`onClick` einer `List` innerhalb eines `ExpansionPanel` in `GetFormActions()` wurde nicht ausgelöst (ScriptDeployment v1.8, 06.12.2026; dieselbe Liste auf oberster Ebene funktioniert). Ausweg: Auswahl per `Select` in einem `PopupButton`, Optionen per `UpdateFormField(…, 'options', json_encode(…))` aktualisieren.
