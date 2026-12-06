@@ -1,6 +1,6 @@
 # Review
 
-- **Letztes Review:** 27.11.2026, Nacharbeiten bis 29.11.2026
+- **Letztes Review:** 27.11.2026, Nacharbeiten bis 06.12.2026 (v1.55)
 - **Geprüfter Stand:** alle `module.php` (IO, Camera, Detector, Person, Config) inkl. `libs/local.php`; Arbeitsstand um v1.53 (`b9f451c`), Korrekturen im Arbeitsstand danach (offener CHANGELOG-Eintrag)
 - **Umfang:** Logikfehler, Fehlerbehandlung bei API-Aufrufen, Timer
 
@@ -28,19 +28,22 @@
 - `docs/*.php` (Beispielskripte) nicht stilistisch angepasst
 - Netatmo-Webhook-API (`/webhooks/v1`): DELETE löscht alle Webhooks der App (nur der eigenen Client-ID, bestätigt 05.12.2026 mit Aircare/Weather), eine URL darf nur einmal per POST registriert werden; die alte API soll laut Netatmo im Frühjahr 2027 entfallen
 
-## Offen
+## Erledigt in v1.55 (06.12.2026)
 
-- IO: keine Anzeige der registrierten Webhooks (Weather/Aircare: „Registrierte Webhooks anzeigen“ mit zuletzt empfangenen Daten) – Benutzer-Hinweis 05.12.2026
-- IO `OAuthStep2()`: bei doppeltem Callback (Code schon eingelöst, HTTP 400 `invalid_grant`) trotzdem `LogMessage()`-Warnung; `LogMessage()` nur ohne gültigen Token (Muster NetatmoAircare v1.19)
-- IO `do_AddWebhook()`/`DropWebhook()`: `status`/`body`/`url` ungeprüft (Webhook-Umbau)
-- IO: ungültiger Refresh-Token (HTTP 400) führt zu endlosen Wiederholungen statt `IS_NOLOGIN`; HTTP 409 gilt als Erfolg
-- IO: Tokens im Klartext im Debug
-- IO: Verbindung „über IP-Symcon Connect“ weiterhin nicht funktionsfähig (Statuscodes in `Call4AccessToken()` vertauscht)
-- Camera Hook: `/person` ohne ID (`file_exists(null)`), unbekannter `result`-Modus (`$err` undefiniert)
-- Camera: `ipInCIDR(false)` bei fehlgeschlagener DNS-Auflösung; CIDR-/IP-Regex ungenau
-- Camera: Benachrichtigungen ohne `subevent_id` teilen sich `snapshot-.jpg`/`vignette-.jpg`; NACamera-Vignette unter `vignette.url` gesucht (unsicher)
-- Camera: Zeitraffer-Download (120 s) ohne Prüfung auf leere Antwort
-- Camera/Detector: Release-Timer werden bei deaktivierter Instanz nicht gestoppt
-- Detector: PUSH ohne `device_id` wird von allen Melder-Instanzen verarbeitet (unsicher, ob vorkommend)
-- Person: Porträt wird bei jeder Abfrage geladen
-- Config: Person-Instanzen werden im Konfigurator nicht angeboten
+- Debug maskiert über `MaskDebug()` in `libs/local.php` (alle Instanzen): Tokens, Secret, `code`, Bild-`key`, Zugangsschlüssel im Pfad von `vpn_url`/`local_url` (32-Hex-Hash und `…,,`-Token); alle Datendumps; „Geheimnisse im Debug anzeigen“ in IO, Kamera, Rauchmelder, Person
+- `LogMessage()` geprüft: keine Geheimnisse (URLs nur mit Home-/Geräte-IDs)
+- Doppelter OAuth-Callback: `LogMessage()` nur ohne gültigen Token; `invalid_grant` beim Refresh → Token verworfen, `IS_NOLOGIN`
+- IO: „Registrierte Webhooks anzeigen“ (mit zuletzt empfangenen Daten); Webhook-API-Antworten abgesichert
+- Kamera: bei Aufruf per https (Connect `*.ipmagic.de`, `HTTPS`, `X-Forwarded-Proto`) immer VPN-URL – lokale http-URL wurde vom Browser blockiert (Mixed Content); Links des Moduls zeigen über `GetServerUrl()` immer auf Connect, daher praktisch immer VPN
+- Kamera: `ipInCIDR()`/`determineIp()` mit `filter_var`, `false` nie lokal, XFF-Liste; Hook `/person` ohne ID → 404, unbekannter `result`-Modus → 400; leerer Zeitraffer verworfen; `html=` im Debug maskiert
+- Kamera/Rauchmelder: Release-Timer bei deaktivierter Instanz gestoppt
+
+## Bewusst offen / bei Bedarf
+
+- Kamera: Bilder ohne `subevent_id` teilen sich `snapshot-.jpg`/`vignette-.jpg` – nur angehen, wenn falsche Bilder auffallen; NACamera-Vignette unter `vignette.url` (unsicher)
+- Rauchmelder: PUSH ohne `device_id` von allen Instanzen verarbeitet – kein Gerät zum Testen
+- Person: Porträt bei jeder Abfrage geladen – Cache später
+- Config: Personen nicht im Konfigurator – richtig so (nur über Kamera-Instanz, nur mit Innenkamera; Original-App ebenso)
+- IO: HTTP 409 gilt als Erfolg (wie Weather); Verbindung „über IP-Symcon Connect“ nicht funktionsfähig (Developer-Key wird genutzt, ohne Test nicht reparieren)
+- Kamera: lokale URL bleibt (ohne Nutzen im Aufbau des Benutzers, Entfernen nur Aufräumen mit Reload)
+- Debug ungeschützt (bewusst): Webhook-API-Antworten (nur Webhook-URLs), Zeitraffer-Binärdaten, externe IP/CIDRs

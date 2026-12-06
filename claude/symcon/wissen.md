@@ -58,3 +58,6 @@ Bei eigenem OAuth-Callback-Hook: CommonStubs `GetOAuthState()`, `CheckOAuthState
 
 ## Splitter mit Push-IO (WebSocket/SSE)
 Muster: AutomowerConnect v3.14, `ParentCheck()` im Splitter. Der Splitter gibt den Token per `GetConfigurationForParent()` als Header an den IO (IO-Werte fest vorgegeben, im IO schreibgeschützt – bleibt so). Bei IO-Fehler (`$Data[0] >= IS_EBASE`) nach ~5 s prüfen: Token abgelaufen/läuft bald ab → sofort erneuern; Token gültig → IO einige Minuten für eigenen Reconnect lassen, dann erneuern/neu aufsetzen mit wachsendem Abstand; Entscheidungen per `AddModuleActivity()`. Bei MieleAtHome (SSE) zusätzlich `RestartParent()`, da `UpdateConfigurationForParent()` den IO dort nicht neu startet.
+
+## Lokale http-URLs in https-Seiten
+- Wird eine Hook-Seite per https aufgerufen (Connect `*.ipmagic.de`, Reverse-Proxy), blockiert der Browser nachgeladene `http://`-Inhalte (Mixed Content), z. B. lokale Kamera-Streams. Dann die öffentliche https-URL liefern (Muster: NetatmoSecurity Camera v1.55, `ProcessHookData`). Links, die ein Modul per `GetConnectUrl()` baut, führen auch im LAN über Connect – `X-Forwarded-For` ist dann die eigene externe IP.
