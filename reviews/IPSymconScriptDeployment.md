@@ -1,31 +1,20 @@
 # Review
 
 - **Letztes Review:** 06.12.2026
-- **Geprüfter Stand:** v1.6 (`main`, 49 Commits) plus lokale, nicht committete Änderung in `MessageSink()` (Timer bei KR_READY nur ohne `module_disable`, vom Benutzer 02.11.2026)
+- **Geprüfter Stand:** v1.6 → umgesetzt in v1.7; (`main`, 49 Commits) plus lokale, nicht committete Änderung in `MessageSink()` (Timer bei KR_READY nur ohne `module_disable`, vom Benutzer 02.11.2026)
 - **Umfang:** `ScriptDeployment/module.php`, `libs/local.php`, README, Pflege (CHANGELOG, Build, CommonStubs, `.github`)
 
-## Offen
+## Erledigt in v1.7 (06.12.2026)
 
-Pflege
-- kein `CHANGELOG.md` (Historie im README), `build` = 0 → CHANGELOG anlegen, `build-init`
-- CommonStubs 7 Commits zurück (`6c96e44` → `7eea3f4`), Rest `libs/CommonStubs/.style`, `.github` (Style-Action) entfernen
-- README: `WriteAutoload()`/`ReadAutoload()` mit `string &$err`; `BuildExport()` undokumentiert; Tippfehler
-
-Fehler
-- `PerformAdjustment()`: Abbruch nach `SyncRepository()` ohne `IPS_SemaphoreLeave()` → Instanz bleibt gesperrt; leeres `TopArchive` überschreibt `CurrentArchive`
-- `PerformCheck()`: Download per `file_get_contents()` ohne Timeout/HTTP-Prüfung; bei Abbruchpfaden kein `SetCheckTimer()`
-- Mapping-Funktion: `$mapping_function($ident)` ohne `function_exists()` → Fatal Error bei Tippfehler/fehlender `__autoload.php`
-- `CheckFileList()`: `files` aus `dictionary.json` ungeprüft (`?? []`, Pflichtfelder)
-- Dateinamen aus `dictionary.json` ungeprüft in Pfaden (`files/<filename>`) – beim Schreiben der Diff-Kopie (`chg`) auch außerhalb des Verzeichnisses möglich → `basename()`-Prüfung
-- `PerformAdjustment()`: Namensvergleich per `preg_match('/' . $name . …)` ohne `preg_quote()` (Sonderzeichen); `SetObjectInfo()` ebenso
-- `diffFiles()`: Pfade ohne `escapeshellarg()`, Plattform-Zuordnung weicht von `CheckFileList()` ab (Docker-Varianten), `exec('')` bei unbekannter Plattform; `execute()` ungenutzt
-- `Location2ParentChain()`: leere `location` → Kategorie mit leerem Namen unter Root
-
-Sonstiges
-- Debug: Download-URL kann Zugangsdaten enthalten → `MaskSecrets()`, `GetInformationFormAction(true)`
-- Code-Stil: `isset() ? :` → `??`, `@$x = json_decode(...)` → `$x = @json_decode((string) …)`
+- Pflege: CHANGELOG.md angelegt (Historie aus README), Build initialisiert (50), CommonStubs `7eea3f4`, `.github` und Rest `libs/CommonStubs/.style` entfernt, README korrigiert (`&$err`, `BuildExport()`, `tstamp` statt `timestamp`)
+- `PerformAdjustment()`: Semaphore wird auf allen Abbruchpfaden freigegeben; leeres TopArchive bricht ab
+- `PerformCheck()`: `DownloadArchive()` mit Timeout, HTTP 200 und ZIP-Signatur; Timer zu Beginn neu geplant; KR_READY nur ohne `module_disable`
+- Mapping-Funktion per `function_exists()`; fehlt sie, gelten alle `requires` als unbekannt
+- `ValidateDictionaryFiles()`: nur reine Dateinamen (`basename`), `name` Pflicht – die drei Pakete auf ips-prod (security, inventory, basics) bestehen
+- `preg_quote()` bei Namenssuche und `SetObjectInfo()`; `diffFiles()` mit `escapeshellarg()` und gemeinsamer Plattform-Zuordnung; `execute()` entfernt; leere `location` = Wurzel
+- Debug: Download-URL maskiert (`MaskUrl()`, auch `user:token@`), `GetInformationFormAction(true)`; Code-Stil
 
 ## Bewusste Entscheidungen
 
-- `ReadAutoload()`/`WriteAutoload()` geben Fehler zusätzlich per `echo` aus (Skript-Ausgabe), Rückgabe über `&$err`
-- Im Repository gelöschte Skripte werden beim Abgleich nicht gelöscht (nur als „removed“ markiert)
+- `ReadAutoload()`/`WriteAutoload()` geben Fehler zusätzlich per `echo` aus – einmalig per Hand im Skript zur Initialisierung, `echo` ist dort das Mittel der Wahl (Benutzer, 06.12.2026)
+- Im Repository gelöschte Skripte werden beim Abgleich nicht gelöscht, nur als „removed“ markiert – Hinweis an den Anwender, der selbst entscheidet (Benutzer, 06.12.2026)
