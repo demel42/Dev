@@ -28,7 +28,7 @@ description: Wie Dateien in IP-Symcon-Modulordnern (/var/lib/symcon/modules) ge�
 - **Kein `chmod 644`** (setzt die Maske auf `r--`, `claude` verliert das Schreibrecht).
 - **Kein `setfacl -m m::rwX`** auf Dateien mit `user:claude:rwx` – setzt das x-Bit.
 - Prüfen: `stat -c '%a %U:%G %n'`, `getfacl -p`.
-- `666` (andere dürfen schreiben) gibt es oft: nur bei der gerade angefassten Datei melden bzw. bereinigen, nicht flächendeckend.
+- Default-ACL der Modulordner: `default:other::r-x` (seit 06.12.2026 auf ips-prod und ips-test; vorher `rwx` → neue Dateien `666`, da die umask bei Default-ACL nicht greift). Taucht `o+w` wieder auf: Default-ACL prüfen (`getfacl -p`), Benutzer Bescheid geben.
 
 ## Was sich als `claude` nicht beheben lässt
 Besitzerwechsel (`chown`) geht nur als `root` → kommt ins fix-perms-Script beim Commit (Skill `symcon-commit`).
