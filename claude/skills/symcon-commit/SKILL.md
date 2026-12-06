@@ -30,6 +30,7 @@ description: Version, Build und Datum per module-version.sh setzen, Commits und 
 ## Nachträge vor dem Push
 - Erst `fetch`, dann `status -sb`. Zeigt es `ahead` (letzter Commit noch nicht gepusht): weitere Änderungen in denselben Commit und dieselbe Version – in den bestehenden CHANGELOG-Eintrag einarbeiten, `module-version.sh date`, `commit --amend` (Build bleibt).
 - Schon gepusht: nachfragen (neue Version bzw. `#<n>`).
+- Vorgabe des Benutzers (06.12.2026): Kleine, kurzfristige Korrekturen kurz nach einem Release → `v<version>#<n>` statt neuer Patch-Version (nur Build +1 und Datum, Fix in den bestehenden CHANGELOG-Eintrag). Bei solchen Nachträgen `#<n>` vorschlagen.
 
 ## „Fertig zum Pushen“ melden
 Der Benutzer pusht danach sofort. Deshalb **vorher** alle offenen Punkte aller betroffenen Module ausdrücklich nennen (z. B. „offen“ in `/home/claude/Dev/reviews/<Modul>.md`, Treffer in `~/.claude/symcon/todo.md`) und fragen, ob sie noch in diese Version sollen – nicht erst nach dem Push (Anlass: Wiffi v1.14 → Nachtrag v1.14#1).
