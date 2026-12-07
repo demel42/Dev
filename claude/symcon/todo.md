@@ -13,14 +13,6 @@ Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchs
 - WaremaWMS: CHANGELOG („mehㄦere“), `WaremaWMSIO/module.php` Z. 713 („1..2⅘4“ im Kommentar)
 - Unauffällig/gewollt: `Ø Wind` (OpenWeatherMap), `Σ` (KebaConnect), `→`, `™`, `●`, Emojis, geschützte Leerzeichen.
 
-## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
-Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
-- Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt, MySQL, ServerInfo.
-
-## Geheimnisse in `LogMessage()` vermeiden
-Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Bei nächster Gelegenheit im jeweiligen Modul nachziehen.
-- Alle Kandidaten geprüft (07.12.2026); bei neuen Modulen/Änderungen weiter beachten.
-
 ## OAuth-state-Prüfung bei eigenem OAuth-Callback-Hook
 - NetatmoAircare: erledigt (v1.19).
 - Details: Memory `oauth-state-check-rollout` im Projekt IPSymconNetatmoWeather.
