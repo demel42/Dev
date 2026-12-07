@@ -18,7 +18,7 @@ Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Ben
 
 ## Geheimnisse in `LogMessage()` vermeiden
 Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Bei nächster Gelegenheit im jeweiligen Modul nachziehen.
-- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): AdGuardHome, AIOGateway (AIO Instabus Device), AutomowerConnect (Splitter), Dyson (`libs/local.php`), GoogleMaps, Icinga2, Luftdaten (LuftdatenPublic), MediolaServer, MieleAtHome (Splitter), Sipgate, TractiveGPS (IO).
+- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): AdGuardHome, AIOGateway (AIO Instabus Device), Dyson (`libs/local.php`), GoogleMaps, Icinga2, Luftdaten (LuftdatenPublic), MediolaServer, MieleAtHome (Splitter), Sipgate, TractiveGPS (IO).
 
 ## OAuth-state-Prüfung bei eigenem OAuth-Callback-Hook
 - NetatmoAircare: erledigt (v1.19).
