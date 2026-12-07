@@ -5,7 +5,7 @@ Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorsch
 ## GitHub-Action `.github/workflows/style.yml` entfernen
 Beschluss 30.11.2026: Der Style-Check per GitHub-Action bringt nichts (Formatierung läuft lokal nach jeder PHP-Änderung, der Workflow fand nie etwas und wich vom lokalen Aufruf ab). Umsetzung: `git rm -r .github`, im CHANGELOG unter „interne Änderungen“: „GitHub-Action (Style-Check) entfernt“. CommonStubs ist bereinigt (`463fbb9`).
 Noch vorhanden in (Stand 05.12.2026) – jeweils beim nächsten Anfassen des Moduls miterledigen, kein eigener Durchgang:
-- Bereits bearbeitet, werden demnächst wieder angefasst: Luftdaten, MediolaServer, MieleAtHome, OpenWeatherMap, Solarwatt, Speedtest, StatusIndicatorMonitor, SyrConnect.
+- Bereits bearbeitet, werden demnächst wieder angefasst: MediolaServer, MieleAtHome, OpenWeatherMap, Solarwatt, Speedtest, StatusIndicatorMonitor, SyrConnect.
 
 ## Fremdzeichen (Homoglyphen) in Texten und Code entfernen
 Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen, sind nicht gewollt (bewusst nur z. B. griechische Zeichen in Formeln). Alle Fundstellen korrigieren (Freigabe des Benutzers, 07.12.2026) – beim Abarbeiten des jeweiligen Moduls, übrige Module danach. Gefunden per Scan aller Module (`*.md`, `*.php`, `*.json`, ohne Submodule) – ersetzen, Rest-Scan danach je Modul; Bezeichner im Code und Übersetzungsschlüssel überall einheitlich ändern. CHANGELOG: „Fix: Schreibfehler in der Dokumentation“ bzw. „interne Änderungen“. Erledigt: Certwarden (v1.4), Icinga2 (v1.18.2).
@@ -31,7 +31,7 @@ Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Ben
 
 ## Geheimnisse in `LogMessage()` vermeiden
 Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Bei nächster Gelegenheit im jeweiligen Modul nachziehen.
-- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): Luftdaten (LuftdatenPublic), MediolaServer, MieleAtHome (Splitter), Sipgate, TractiveGPS (IO).
+- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): MediolaServer, MieleAtHome (Splitter), Sipgate, TractiveGPS (IO).
 
 ## OAuth-state-Prüfung bei eigenem OAuth-Callback-Hook
 - NetatmoAircare: erledigt (v1.19).
@@ -41,7 +41,7 @@ Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL 
 Unabhängig davon: Bei jeder Änderung an einem Modul seit dem letzten Review dessen WebHooks und OAuth-Rückruf vor „fertig zum Pushen“ prüfen (Skill `symcon-commit`).
 WebHooks sind über die Connect-Adresse (`https://<id>.ipmagic.de/hook/...`) aus dem Internet erreichbar – aus Sicht des Benutzers das größte Sicherheitsrisiko der Module. Alle Module mit `RegisterHook()` prüfen („demnächst“, nicht nebenbei). Prüfpunkte: Skill `symcon-review`.
 - Rahmen: Viele Hooks ruft die Visu auf (HTML, Kamerabilder/-videos) – kein Login je Aufruf; stattdessen ungültige/unnötige Pfade abweisen, keine sensiblen Daten ausgeben, Token/Signatur dort, wo der Aufrufer ein Dienst ist.
-- Bekannter Stand: NetatmoWeather-IO `/event` prüft HMAC, `/oauth` den `state`; NetatmoSecurity-IO `/oauth` prüft `state`, `/event` die HMAC-Signatur; Kamera-Hook Dateiausgabe mit `realpath`-Prüfung, ungültige Aufrufe abgewiesen (v1.55); Device-/Status-Hooks (z. B. NetatmoWeather Device) liefern ohne Authentifizierung aus. Icinga2 erledigt (s. dort `docs/REVIEW.md`). MediolaServer erledigt (Absenderprüfung per IP; Connect-Aufrufe kommen als `127.0.0.1` an).
+- Bekannter Stand: NetatmoWeather-IO `/event` prüft HMAC, `/oauth` den `state`; NetatmoSecurity-IO `/oauth` prüft `state`, `/event` die HMAC-Signatur; Kamera-Hook Dateiausgabe mit `realpath`-Prüfung, ungültige Aufrufe abgewiesen (v1.55); Device-/Status-Hooks (z. B. NetatmoWeather Device) liefern ohne Authentifizierung aus. Icinga2 erledigt (s. dort `docs/REVIEW.md`). Luftdaten (LuftdatenLocal) erledigt (v1.25.1: optional Basic Auth, Warnung, POST, Größe). MediolaServer erledigt (Absenderprüfung per IP; Connect-Aufrufe kommen als `127.0.0.1` an).
 - Details: Memory `webhook-security-review` im Projekt IPSymconNetatmoWeather.
 - **Warnung bei ungeschütztem Hook oben im Formular**: Hook aktiv (bei optionalem Hook: eingeschaltet; unabhängig davon, ob die Instanz aktiv ist) und ohne Absicherung → fett direkt unter der Titelzeile (erstes Element nach `GetCommonFormElements()`). Muster: Icinga2 v1.18.1, Markdown v1.10.1. Bei den übrigen Hook-Modulen (OAuth-, Push-, Visu-Hooks, ohne Benutzer/Passwort) im Rahmen der Prüfung entscheiden, was „ungeschützt“ heißt. Ggf. als CommonStubs-Helfer vorschlagen.
 
