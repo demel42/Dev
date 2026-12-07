@@ -33,3 +33,8 @@
 - Keine WebHooks, kein OAuth → `Destroy()`-Aufräumen, OAuth-state entfallen.
 - Kein Splitter/Push-IO.
 - `ApiCallCollect()` speichert nur Host/Kommando, nicht die Query (kein Key in der Statistik).
+
+## Nachträge
+
+- **07.12.2026, v2.20.1**: GitHub-Action entfernt, Fremdzeichen in `OpenWeatherStation/README.md`.
+- **WebHooks/OAuth**: keine.
