@@ -21,3 +21,8 @@
 
 - Versions-Historie aus README nach `CHANGELOG.md` verschoben
 - Build per `build-init` auf 103 gesetzt (102 Commits + 1)
+
+## Nachträge
+
+- **07.12.2026, v1.28.1**: Geheimnisse im Debug geprüft – keine Zugangsdaten, nur Ausgaben fester Systembefehle (`ps` ohne Kommandozeile); kein `MaskSecrets()` nötig. CommonStubs `7eea3f4`.
+- **WebHooks/OAuth**: keine.
