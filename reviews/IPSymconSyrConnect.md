@@ -20,3 +20,8 @@
 
 - Gerätepfad `safe-tec` nur für SafeTech (ohne Plus, ältere Schnittstelle: `MAC` statt `MAC1`, VOL als `Vol[L]…`); in der API-Doku nicht aufgeführt, bewusst so belassen. TrioDFR LS nutzt laut Doku `trio` (bis v1.3 fälschlich `safe-tec`, Gerätetyp derzeit nicht auswählbar).
 - SafeTech nutzt `MAC` statt `MAC1`. LAN (`EIP`, `EGW`, `MAC2`) wird nur ausgegeben, wenn das Gerät `EIP` liefert (z. B. SafeTech+), ohne Abfrage des Gerätetyps.
+
+## Nachträge
+
+- **07.12.2026, v1.3.1**: Profil `SyrConnect.Temperature` mit `ºC` (Ordinalzeichen) → `°C`; bestehende Profile per `CheckModuleUpdate()`/`CompleteModuleUpdate()` (nur Suffix, kein Löschen). GitHub-Action entfernt.
+- **WebHooks/OAuth**: keine.
