@@ -24,3 +24,8 @@
 - Zeitbasis der Einträge ist die Zeit aus der Tasmota-Meldung (`Time`), verglichen mit der Symcon-Zeit; setzt synchrone Uhren voraus (Debug zeigt `delay`).
 - `SetReceiveDataFilter()` verwendet das Topic unmaskiert als Regex (Topic ohne Sonderzeichen erwartet).
 - Keine Geheimnisse im Debug, daher kein `MaskSecrets()`.
+
+## Nachträge
+
+- **07.12.2026, v1.10.1**: GitHub-Action entfernt.
+- **WebHooks/OAuth**: keine.
