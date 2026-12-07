@@ -24,7 +24,8 @@ Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL 
 - NetatmoAircare: erledigt (v1.19).
 - Details: Memory `oauth-state-check-rollout` im Projekt IPSymconNetatmoWeather.
 
-## Sicherheitsprüfung der WebHooks – nur auf Anstoß des Benutzers
+## Sicherheitsprüfung der WebHooks – Durchgang über alle Module nur auf Anstoß des Benutzers
+Unabhängig davon: Bei jeder Änderung an einem Modul seit dem letzten Review dessen WebHooks und OAuth-Rückruf vor „fertig zum Pushen“ prüfen (Skill `symcon-commit`).
 WebHooks sind über die Connect-Adresse (`https://<id>.ipmagic.de/hook/...`) aus dem Internet erreichbar – aus Sicht des Benutzers das größte Sicherheitsrisiko der Module. Alle Module mit `RegisterHook()` prüfen („demnächst“, nicht nebenbei). Prüfpunkte: Skill `symcon-review`.
 - Rahmen: Viele Hooks ruft die Visu auf (HTML, Kamerabilder/-videos) – kein Login je Aufruf; stattdessen ungültige/unnötige Pfade abweisen, keine sensiblen Daten ausgeben, Token/Signatur dort, wo der Aufrufer ein Dienst ist.
 - Bekannter Stand: NetatmoWeather-IO `/event` prüft HMAC, `/oauth` den `state`; NetatmoSecurity-IO `/oauth` prüft `state`, `/event` die HMAC-Signatur; Kamera-Hook Dateiausgabe mit `realpath`-Prüfung, ungültige Aufrufe abgewiesen (v1.55); Device-/Status-Hooks (z. B. NetatmoWeather Device) liefern ohne Authentifizierung aus. Icinga2 erledigt (s. dort `docs/REVIEW.md`). MediolaServer erledigt (Absenderprüfung per IP; Connect-Aufrufe kommen als `127.0.0.1` an).

@@ -33,6 +33,8 @@ description: Version, Build und Datum per module-version.sh setzen, Commits und 
 - Vorgabe des Benutzers (06.12.2026): Kleine, kurzfristige Korrekturen kurz nach einem Release → `v<version>#<n>` statt neuer Patch-Version (nur Build +1 und Datum, Fix in den bestehenden CHANGELOG-Eintrag). Bei solchen Nachträgen `#<n>` vorschlagen.
 
 ## „Fertig zum Pushen“ melden
+**WebHook-Prüfung bei jeder Änderung** (Anweisung des Benutzers, 07.12.2026): Wurde am Modul seit dem letzten Review etwas geändert (Stand/Datum in `/home/claude/Dev/reviews/<Modul>.md` gegen `git log`), vor der Meldung alle von außen erreichbaren Einstiege prüfen – `RegisterHook()`/`ProcessHookData()` und OAuth-Rückruf (`ProcessOAuthData()`) –, Prüfpunkte wie im Skill `symcon-review`. Ergebnis bzw. Befund im privaten Review festhalten; ohne Hook und OAuth dort kurz „keine WebHooks“ vermerken. Anlass: AutomowerConnect v3.15 (OAuth-Rückruf ohne `code` verwarf die Anmeldung).
+
 Der Benutzer pusht danach sofort. Deshalb **vorher** alle offenen Punkte aller betroffenen Module ausdrücklich nennen (z. B. „offen“ in `/home/claude/Dev/reviews/<Modul>.md`, Treffer in `~/.claude/symcon/todo.md`) und fragen, ob sie noch in diese Version sollen – nicht erst nach dem Push (Anlass: Wiffi v1.14 → Nachtrag v1.14#1).
 
 ## fix-perms-Script nach jedem Commit (auch `--amend`)
