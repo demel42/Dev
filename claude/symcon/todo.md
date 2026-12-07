@@ -7,6 +7,24 @@ Beschluss 30.11.2026: Der Style-Check per GitHub-Action bringt nichts (Formatier
 Noch vorhanden in (Stand 05.12.2026) – jeweils beim nächsten Anfassen des Moduls miterledigen, kein eigener Durchgang:
 - Bereits bearbeitet, werden demnächst wieder angefasst: Dyson, Icinga2, Luftdaten, MediolaServer, MieleAtHome, OpenWeatherMap, Solarwatt, Speedtest, StatusIndicatorMonitor, SyrConnect.
 
+## Fremdzeichen (Homoglyphen) in Texten und Code entfernen
+Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen, sind nicht gewollt (bewusst nur z. B. griechische Zeichen in Formeln). Gefunden per Scan aller Module (`*.md`, `*.php`, `*.json`, ohne Submodule) – ersetzen, Rest-Scan danach je Modul; Bezeichner im Code und Übersetzungsschlüssel überall einheitlich ändern. CHANGELOG: „Fix: Schreibfehler in der Dokumentation“ bzw. „interne Änderungen“. Erledigt: Certwarden (v1.4).
+- AutomowerConnect: `docs/GetRawData2GoogelMaps.php`, `docs/Position2GoogelMaps.php` („Ќoordinaten“)
+- FiatUconnect: `actions/resetUpdateInterval.json` („Standardwært“)
+- Icinga2: README (3×: „єs“, „Eѕ“, „æingeschränkt“)
+- KebaConnect: `libs/translation.json` („auѕ“, sichtbar im Formular)
+- MediolaServer: `module.php` Z. 1427 („varіable“)
+- NetatmoAircare, NetatmoSecurity, NetatmoWeather, TractiveGPS: Konstante `…MISSІNG` (kyrillisches І) in `libs/local.php` (NetatmoWeather auch `NetatmoWeatherDevice/module.php`); README NetatmoSecurity (2×), NetatmoWeather; NetatmoSecurity `docs/processStreamURL.php`
+- Notice: README („dしese“)
+- NUTClient, Speedtest, OpenWeatherMap (`OpenWeatherStation/README.md`): README je 1×
+- OpenSprinkler: CHANGELOG („Versіon“), README („☆1883“), `module.php` Z. 3776 („ŗain delay“ im Debug)
+- PanasonicComfortCloud: CHANGELOG (4× „APІ“)
+- PowrPilot, TractiveGPS: `libs/translation.json` Schlüssel `__variableprofile。_`; PowrPilot, Pulsecounter: README („Ṯyp“); TractiveGPS auch `TractiveGpsDevice/translation.json` („Breіtengrad“), `docs/Position2GoogelMaps.php`
+- Solarwatt: README (weiches Trennzeichen U+00AD)
+- SyrConnect: `libs/local.php` Z. 102 (`ºC` mit Ordinalzeichen statt `°`, sichtbar im Profil)
+- WaremaWMS: CHANGELOG („mehㄦere“), `WaremaWMSIO/module.php` Z. 713 („1..2⅘4“ im Kommentar)
+- Unauffällig/gewollt: `Ø Wind` (OpenWeatherMap), `Σ` (KebaConnect), `→`, `™`, `●`, Emojis, geschützte Leerzeichen.
+
 ## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
 Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
 - Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, Certwarden, OpenSprinkler, MySQL, NUTClient, ServerInfo.
