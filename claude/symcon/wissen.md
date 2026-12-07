@@ -12,7 +12,8 @@
 
 ## Semaphoren
 - Benutzer (07.12.2026): Parallele Zugriffe (Timer, `RequestAction`, `IPS_RunScriptText`, WebHook laufen in eigenen Threads) gern per `IPS_SemaphoreEnter()`/`IPS_SemaphoreLeave()` absichern, Freigabe per `try`/`finally`.
-- Name: `__CLASS__`, bzw. `__CLASS__ . '_' . $this->InstanceID`, wenn die Instanz mehrfach vorkommen kann oder dürfte (z. B. ein IO je Konto). Ein zweiter Semaphor in derselben Instanz bekommt einen Zusatz (z. B. `_token`), damit sich lange und kurze Sperren nicht gegenseitig blockieren.
+- Name: `__CLASS__`, bzw. `__CLASS__ . '_' . $InstanceID`, wenn die Instanz mehrfach vorkommen kann oder dürfte (z. B. ein IO je Konto). Als `private $SemaphoreID;` in `__construct()` setzen (früher `private static` – nicht mehr verwenden). Ein zweiter Semaphor in derselben Instanz bekommt eigenen Member und Namenszusatz (z. B. `$TokenSemaphoreID`, `_token`), damit sich lange und kurze Sperren nicht gegenseitig blockieren.
+- Timeout: fest als `private static $semaphoreTM`; hängt er von Einstellungen ab, `private function GetSemaphoreTM()`, z. B. aus `curl_exec_timeout`/`_attempts`/`_delay` (Muster: TractiveGPS-IO, SyrConnect).
 - Beispiel: Erneuerung des Access-Token (NetatmoWeather/Security/Aircare-IO, `GetApiAccessToken()`): Beim Start erneuerten Timer und `AddWebhook` den Token parallel, Netatmo verwarf den zuerst geholten → 403.
 
 ## Buffer vs. Attribute
