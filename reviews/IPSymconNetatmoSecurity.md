@@ -47,3 +47,7 @@
 - IO: HTTP 409 gilt als Erfolg (wie Weather); Verbindung „über IP-Symcon Connect“ nicht funktionsfähig (Developer-Key wird genutzt, ohne Test nicht reparieren)
 - Kamera: lokale URL bleibt (ohne Nutzen im Aufbau des Benutzers, Entfernen nur Aufräumen mit Reload)
 - Debug ungeschützt (bewusst): Webhook-API-Antworten (nur Webhook-URLs), Zeitraffer-Binärdaten, externe IP/CIDRs
+
+## Nachträge
+
+- **07.12.2026, v1.55.1**: Fremdzeichen: Konstante `IS_PRODUCTMISSING`, README (2×), `docs/processStreamURL.php`. WebHooks/OAuth seit v1.55 unverändert.
