@@ -29,3 +29,7 @@
 ## Bewusste Entscheidungen
 - WebHook ohne Schlüssel/Login, nur Absenderprüfung über die IP: keine Änderung am Mediola-Script nötig; aus dem Internet (Connect) nicht erreichbar. Restrisiko: IP-Spoofing im LAN.
 - Symcon liefert in `REQUEST_URI` des Hooks keine Query (`$_GET` ist trotzdem gefüllt).
+
+## Nachträge
+
+- **07.12.2026, v1.26.1** (`d1404f6`): GitHub-Action entfernt, Fremdzeichen in Debug-Ausgabe. `LogMessage()` geprüft: URL im Log über `$url_masked` (`at`/`auth` immer `***`), sonst keine Geheimnisse – nichts zu tun. WebHook seit v1.26 unverändert.
