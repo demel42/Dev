@@ -23,6 +23,14 @@
 - Getestet mit Paket security (26770): requires-Korrektur v4 gepusht, Aufnahme/Ausschluss, Prüfung/Abgleich auf ips-prod und ips-test
 - Bekannt: neu aufgenommenes Skript erscheint auf dem Quellsystem bis Push + Prüfung als „im Repository gelöscht“ (Übergang)
 
+## v1.8.1 (07.12.2026)
+
+- „Skript ins Paket aufnehmen“ über Spalten-`onClick` der Kandidatenliste (Abschnitt Quellsystem dafür aus dem ExpansionPanel auf oberste Ebene geholt), Popup nur bei markierter Zeile
+- Im Clone umbenannte Datei (Groß-/Kleinschreibung bzw. gleicher Name+Ort) wird dem verknüpften Skript zugeordnet („filename changed“), Übernahme stellt FileList um
+- „Eintrag löschen“ für „nicht im Repository“ (nur FileList); Dateinamen-Vorschlag behält Groß-/Kleinschreibung, Eindeutigkeit ohne Groß-/Kleinschreibung
+- `dictionary.json` wird per `JSON_PRETTY_PRINT` mit 4 Leerzeichen geschrieben (Benutzer einverstanden, 07.12.2026)
+- WebHook-Prüfung: keine WebHooks, kein OAuth
+
 ## Bewusste Entscheidungen
 
 - `ReadAutoload()`/`WriteAutoload()` geben Fehler zusätzlich per `echo` aus – einmalig per Hand im Skript zur Initialisierung, `echo` ist dort das Mittel der Wahl (Benutzer, 06.12.2026)
