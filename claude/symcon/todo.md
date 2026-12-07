@@ -23,12 +23,12 @@ Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchs
 
 ## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
 Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
-- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): Sipgate (≈ 18), TractiveGPS.
+- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): TractiveGPS.
 - Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt, MySQL, ServerInfo.
 
 ## Geheimnisse in `LogMessage()` vermeiden
 Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Bei nächster Gelegenheit im jeweiligen Modul nachziehen.
-- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): Sipgate, TractiveGPS (IO).
+- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): TractiveGPS (IO).
 
 ## OAuth-state-Prüfung bei eigenem OAuth-Callback-Hook
 - NetatmoAircare: erledigt (v1.19).

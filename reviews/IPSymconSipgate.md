@@ -56,3 +56,8 @@ Status: offen / erledigt / verworfen
 - `/w0/devices` funktioniert auch unter Neo (getestet am 29.11.2026, Instanz mit `api_version` = Neo) → wird in beiden Modi abgefragt. Merke: Am Präfix `w0` lässt sich nicht ablesen, ob eine Adresse nur unter Classic geht (`/w0/phonelines` geht nur unter Classic, `/w0/devices` in beiden Modi); im Zweifel testen.
 - #4: `toE164()` ist jetzt `private` (Rückgabe `string|false`).
 - `IS_NODATA` zählt in `CheckStatus()` jetzt als wiederholbar (wie die übrigen Kommunikationsfehler).
+
+## Nachträge
+
+- **07.12.2026, v2.14**: Refresh-/Access-Token, OAuth-Code, OAuth-Antwort und `Authorization`-Header im Debug über `MaskSecrets()` (12 Stellen), `GetInformationFormAction(true)`. `LogMessage()` bei fehlender HTTP-Statuszeile enthielt die komplette OAuth-Antwort (Tokens) → nur noch URL (aktuelles Log ohne Treffer). Übrige `LogMessage()` unkritisch (`print_r($context)` = Resource-ID, API-URL ohne Query). CommonStubs `7eea3f4`.
+- **WebHooks/OAuth**: kein WebHook; Symcon-OAuth (`ProcessOAuthData()`), nur Debug geändert.
