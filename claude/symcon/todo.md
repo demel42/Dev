@@ -2,9 +2,6 @@
 
 Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorschlagen (im Rahmen der normalen Versions-/Commit-Regeln). Erledigtes austragen – nur offene Module auflisten, keine Erledigt-Listen sammeln. Technische Muster stehen in `wissen.md`.
 
-## Sicherungen der REVIEW-Bereinigung löschen
-`docs/REVIEW.md` ist aus allen Modul-Repos samt Historie entfernt (05.12.2026, Reviews jetzt in `/home/claude/Dev/reviews/`). Offen nur: Benutzer löscht `/root/review-cleanup-*` (macht er selbst, später).
-
 ## GitHub-Action `.github/workflows/style.yml` entfernen
 Beschluss 30.11.2026: Der Style-Check per GitHub-Action bringt nichts (Formatierung läuft lokal nach jeder PHP-Änderung, der Workflow fand nie etwas und wich vom lokalen Aufruf ab). Umsetzung: `git rm -r .github`, im CHANGELOG unter „interne Änderungen“: „GitHub-Action (Style-Check) entfernt“. CommonStubs ist bereinigt (`463fbb9`).
 Noch vorhanden in (Stand 05.12.2026) – jeweils beim nächsten Anfassen des Moduls miterledigen, kein eigener Durchgang:
