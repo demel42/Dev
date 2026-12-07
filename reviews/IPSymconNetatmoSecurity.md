@@ -52,3 +52,4 @@
 
 - **07.12.2026, v1.55.1**: Fremdzeichen: Konstante `IS_PRODUCTMISSING`, README (2×), `docs/processStreamURL.php`. WebHooks/OAuth seit v1.55 unverändert.
 - **07.12.2026, v1.55.2**: Erneuerung des Access-Token per eigenem Semaphor (`$this->TokenSemaphoreID`, `GetTokenSemaphoreTM()`; `SemaphoreID` bleibt für LastData); kein paralleles `AddWebhook` mehr bei KR_READY (Ursache 403 nach Neustart). WebHooks/OAuth geprüft: Hook-Code unverändert; beim OAuth-Login wird der Webhook jetzt in `FetchRefreshToken()` statt `FetchAccessToken()` registriert, Prüfungen (state, HMAC) unverändert.
+- **07.12.2026, v1.55.2#1**: `docs/processUrlChanged.php` protokolliert die VPN-URL nicht mehr (Zugriff auf den Kamera-Stream), nur noch die Änderung. WebHooks/OAuth unverändert.
