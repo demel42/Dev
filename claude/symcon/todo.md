@@ -27,7 +27,7 @@ Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchs
 
 ## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
 Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
-- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, Certwarden, OpenSprinkler, MySQL, NUTClient, ServerInfo.
+- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, OpenSprinkler, MySQL, NUTClient, ServerInfo.
 - Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt.
 
 ## Geheimnisse in `LogMessage()` vermeiden

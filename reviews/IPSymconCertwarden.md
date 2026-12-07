@@ -14,6 +14,11 @@
 | Loser Vergleich `!=` bei der Änderungserkennung | behoben: `(string) … !==` |
 | `!`-Negation und doppelter Kommentar | behoben |
 
+## Nachträge
+
+- **07.12.2026, v1.4** (`76d88d0`): Header `X-API-KEY` über `MaskSecrets()`; Antwort mit privatem Schlüssel im Debug nur als Länge, vollständig nur bei „Geheimnisse im Debug anzeigen“; `GetInformationFormAction(true)`. Kein `LogMessage()` im Modul. Fremdzeichen in der README ersetzt. CommonStubs `7eea3f4`.
+- **WebHooks/OAuth**: keine WebHooks, kein OAuth-Rückruf.
+
 ## Bewusste Entscheidungen
 
 - **Cert Warden ist maßgeblich.** Der WebServer erhält genau das, was Cert Warden liefert. Kommen keine Intermediates, wird `CertificateAuthority` geleert.
