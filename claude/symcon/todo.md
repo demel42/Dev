@@ -25,8 +25,8 @@ Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchs
 
 ## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
 Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
-- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, OpenSprinkler, MySQL, NUTClient, ServerInfo.
-- Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt.
+- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): Notice (≈ 20), Sipgate (≈ 18), TractiveGPS, OpenSprinkler, NUTClient, ServerInfo.
+- Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt, MySQL.
 
 ## Geheimnisse in `LogMessage()` vermeiden
 Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Bei nächster Gelegenheit im jeweiligen Modul nachziehen.

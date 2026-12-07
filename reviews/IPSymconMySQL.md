@@ -17,6 +17,11 @@
 | 8 | Konvention | README | Badge/Voraussetzung „6.0“, `compatibility.version` ist 6.2. | behoben (30.11.2026) |
 | 9 | Konvention | `.github/workflows/style.yml` | `actions/checkout@master`; `PHP_CS_FIXER_IGNORE_ENV` (laut 1.7) fehlt. | erledigt (30.11.2026): `.github` entfernt |
 
+## Nachträge
+
+- **07.12.2026, v1.17.1**: Geheimnisse im Debug geprüft – Passwort erscheint weder im Debug noch in `echo`-Meldungen (mysqli-Fehler nur „using password: YES“, `print_r($dbHandle)` ohne Zugangsdaten); kein `MaskSecrets()` nötig. CommonStubs `7eea3f4`.
+- **WebHooks/OAuth**: keine.
+
 ## Bewusste Entscheidungen
 
 - `echo` bei Fehlern in den öffentlichen Funktionen ist gewollt (Ausgabe im Meldungsfenster des aufrufenden Skripts), kein Ersatz durch `SendDebug`.
