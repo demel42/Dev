@@ -32,3 +32,8 @@
 - `SetMaxChargingCurrent()` ignoriert das Ergebnis von `checkAction()` (auskommentiertes `return`), weil die Überschuss-Steuerung die Funktion auch in der Betriebsart „Überschussladen“ aufruft; in der Visu ist die Aktion dann gesperrt.
 - Keine Zugangsdaten im Modul → `MaskSecrets()` nicht nötig; kein WebHook/OAuth.
 - Aktualisierungsintervall beim Laden < 5 s wird durch die Pause der Wallbox (gleicher Befehl ≥ 5 s) faktisch auf ~5 s gestreckt.
+
+## Nachträge
+
+- **07.12.2026, v1.21.1**: Übersetzung „aus“ mit kyrillischem s (U+0455) korrigiert; bestehendes Profil `KebaConnect.OperationMode` per `CheckModuleUpdate()`/`CompleteModuleUpdate()` (nur Bezeichnung, Icon/Farbe bleiben).
+- **WebHooks/OAuth**: keine.
