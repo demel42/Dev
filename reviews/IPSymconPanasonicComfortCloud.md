@@ -31,3 +31,7 @@
 - `LogMessage()` nur „Instance has no active gateway“ – keine Geheimnisse.
 - `ApiCallCollect()` speichert URLs ohne Query.
 - README: Properties der Geräte-Instanz unvollständig (u. a. `with_energy`, `combine_fan_with_nanoe`, Verzögerungen, `log_no_parent`) – bei Gelegenheit ergänzen.
+
+## Nachträge
+
+- **07.12.2026, v3.0#1**: nur CHANGELOG (4× „API“ mit kyrillischem І). Kein Code geändert, WebHooks/OAuth unverändert.
