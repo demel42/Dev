@@ -21,3 +21,8 @@
 
 - Fehlen Messwerte, bleiben die Variablen `Ping`/`Upload`/`Download` unverändert (kein 0-Wert); `LastTest` wird trotzdem gesetzt.
 - Keine WebHooks, kein OAuth; Debug-Ausgaben enthalten keine Zugangsdaten → `MaskSecrets()` nicht nötig.
+
+## Nachträge
+
+- **07.12.2026, v2.14.2**: GitHub-Action entfernt, Fremdzeichen in der README.
+- **WebHooks/OAuth**: keine.
