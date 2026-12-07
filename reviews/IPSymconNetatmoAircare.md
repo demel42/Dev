@@ -39,3 +39,7 @@
 - Scope `read_homecoach`, Endpunkt `/api/gethomecoachsdata` – gegen die Doku (JS-Seite) nicht automatisch prüfbar.
 - Verbindung „über IP-Symcon Connect“ ist als nicht funktionsfähig ausgewiesen; nur Fehler beheben (wie Weather).
 - HTTP 409 gilt als Erfolg (wie Weather, dort als offen geführt).
+
+## Nachträge
+
+- **07.12.2026, v1.19.1**: Konstante `IS_PRODUCTMISSING` (kyrillisches І) in `libs/local.php` korrigiert. WebHook/OAuth unverändert seit v1.19.
