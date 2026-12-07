@@ -22,3 +22,8 @@
 - Versions-Historie aus README nach `CHANGELOG.md` verschoben
 - GitHub-Action (Style-Check) entfernt, CommonStubs auf `463fbb9`
 - Build per `build-init` auf 50 gesetzt (49 Commits + 1)
+
+## Nachträge
+
+- **07.12.2026, v1.18.1**: Fremdzeichen in der README (`_Typ_`). CommonStubs `463fbb9` → `7eea3f4`; keine Geheimnisse im Debug, daher kein `GetInformationFormAction(true)`.
+- **WebHooks/OAuth**: keine.
