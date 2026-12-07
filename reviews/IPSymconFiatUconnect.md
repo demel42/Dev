@@ -36,3 +36,8 @@ Vergleich mit ioBroker.fiat (https://github.com/TA2k/ioBroker.fiat, 0.0.11 vom 2
 - Debug: im Normalfall maskiert (`MaskDebug()` = `MaskSecrets()` mit PIN base64 und Cognito-Token als `$secrets`, Feld `pin`), Cookie-Liste nur mit Namen; volle Ausgabe nur bei „Geheimnisse im Debug anzeigen“ (`GetUnmaskSecretsUntil() > 0`). Maskierung offline geprüft (05.12.2026), nicht mit echten Daten.
 - UID und VIN (in URL-Pfaden) gelten nicht als Geheimnis, werden nicht maskiert.
 - Feste API-Keys der App (`x-api-key`, `APIKey`) werden mitmaskiert (stehen ohnehin im Quelltext).
+
+## Nachträge
+
+- **07.12.2026, v1.11 (amend, `b75ac06`)**: Fremdzeichen in `actions/resetUpdateInterval.json` („Standardwert“). v1.11 war seit 05.12. committet, aber nicht gepusht.
+- **WebHooks/OAuth**: keine.
