@@ -13,7 +13,7 @@ Alle Git-Befehle mit `-c safe.directory='*'` (Verzeichnisse gehören `root`). Im
 - SSH-Key für `claude` vorhanden? (`ips-prod`: ja, `~/.ssh/id_ed25519_claude`, meldet sich als `demel42` an, also mit Schreibrechten. Sonst mit `ssh -T git@github.com` prüfen.)
 - Mit Key: Push-Sperre prüfen – `git config --global --get-all url.no_push.pushInsteadOf` muss **beide** Werte zeigen (`https://github.com` und `git@github.com:`). Fehlt einer, Bescheid geben (weiteren Wert nur mit `--add` setzen).
 - Remote-URLs (auch Submodule in `.git/config` und `.git/modules/*/config`) müssen `https://github.com/…` sein, nicht `git@github.com:…`. Nur maskiert ausgeben: `| sed -E 's#https://[^@]*@#https://***@#g'`.
-  - Taucht ein PAT/Token auf (`https://<token>@…`, `ghp_…`, `github_pat_…`): Bescheid geben, ohne den Token auszugeben. Ausnahme: `IPSymconAIOGateway` (GitLab, Zugangsdaten in `origin` bewusst so) – nicht melden.
+  - Taucht ein PAT/Token auf (`https://<token>@…`, `ghp_…`, `github_pat_…`): Bescheid geben, ohne den Token auszugeben.
 
 ## 2. Modul-Stand gegen Remote
 - Mit Key: `git -c safe.directory='*' fetch -q origin`, dann `status -sb` (`behind`?).
