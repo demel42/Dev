@@ -16,10 +16,6 @@
 - Boolean-Datenpunkte über `filter_var(…, FILTER_VALIDATE_BOOLEAN)` (`yes/on/true/1` → true, sonst false).
 - Properties `use_fields`/`add_fields` werden über `GetListProperty()` geprüft dekodiert.
 
-## Offen
-
-- `ExecuteLogin()`: Die Verbindung wird nach jeder Abfrage geschlossen, daher wirkt `LOGIN` nicht über die Abfrage hinaus (Verhalten der Architektur, bisher nicht geändert).
-
 ## Nachträge
 
 - **07.12.2026, v1.15**: Passwort im Debug (Login, NUT-Kommando `PASSWORD`) statt fest `***` über `MaskSecrets()`/`GetUnmaskSecretsUntil()`, `GetInformationFormAction(true)`. Kein `LogMessage()`. Fremdzeichen in der README. CommonStubs `7eea3f4`.
@@ -27,4 +23,5 @@
 
 ## Bewusste Entscheidungen
 
+- `ExecuteLogin()`/`ExecuteLogout()`: `LOGIN` gilt nur für die Verbindung eines Aufrufs (jeder PHP-Durchlauf öffnet/schließt die TCP-Verbindung). Für `SET`/`INSTCMD` nicht nötig (USERNAME/PASSWORD je Verbindung); dauerhafte Anmeldung wie `upsmon` bräuchte einen Client Socket als Parent – nicht vorgesehen (Entscheidung 07.12.2026). Im README beschrieben (v1.15).
 - `GetListProperty()` und `ConvertValue()` bleiben lokal im Modul, keine Verlagerung nach `CommonStubs` (Entscheidung 29.11.2026).
