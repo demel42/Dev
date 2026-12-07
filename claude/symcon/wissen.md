@@ -71,7 +71,7 @@ Muster: AutomowerConnect v3.14, `ParentCheck()` im Splitter. Der Splitter gibt d
 - Wird eine Hook-Seite per https aufgerufen (Connect `*.ipmagic.de`, Reverse-Proxy), blockiert der Browser nachgeladene `http://`-Inhalte (Mixed Content), z. B. lokale Kamera-Streams. Dann die öffentliche https-URL liefern (Muster: NetatmoSecurity Camera v1.55, `ProcessHookData`). Links, die ein Modul per `GetConnectUrl()` baut, führen auch im LAN über Connect – `X-Forwarded-For` ist dann die eigene externe IP.
 
 ## Formular: Listen in ExpansionPanel
-- Spalten-`onClick` einer `List` innerhalb eines `ExpansionPanel` in `GetFormActions()` wurde nicht ausgelöst (ScriptDeployment v1.8, 06.12.2026; dieselbe Liste auf oberster Ebene funktioniert). Ausweg: Auswahl per `Select` in einem `PopupButton`, Optionen per `UpdateFormField(…, 'options', json_encode(…))` aktualisieren.
+- Spalten-`onClick` einer `List` innerhalb eines `ExpansionPanel` in `GetFormActions()` wurde nicht ausgelöst (ScriptDeployment v1.8, 06.12.2026; dieselbe Liste auf oberster Ebene funktioniert). Ausweg: Auswahl per `Select` in einem `PopupButton`, Optionen per `UpdateFormField(…, 'options', json_encode(…))` aktualisieren. Besser (ScriptDeployment v1.8.1): die Liste auf oberste Ebene der Aktionen holen (Überschrift per `Label`), dann Spalten-`onClick` mit `json_encode($Liste)` und Aktions-Buttons erst bei markierter Zeile per `UpdateFormField(…, 'visible', …)` einblenden.
 
 ## Fremdzeichen (Homoglyphen)
 - Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen (kyrillisch, ostasiatisch, Bruchziffern, Buchstaben mit Diakritika wie „Ṯ“), sind nicht gewollt; bewusst nur z. B. griechische Zeichen in Formeln. Durchgang über alle Module abgeschlossen 07.12.2026.
