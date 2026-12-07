@@ -38,3 +38,7 @@
 
 - **`IPS_GetSnapshotChanges()`** ist laut Doku nur für den internen Gebrauch und soll später entfallen. Fehlt die Funktion, liefert der Check weiter Ergebnisse, nur ohne `messages/s`, `updates/s`, `logs/s`. Bei Wegfall auf einen anderen Weg umstellen.
 - **TLS ohne Zertifikatsprüfung** (`CURLOPT_SSL_VERIFYPEER/HOST = false`): Die Icinga-API nutzt üblicherweise ein selbst signiertes Zertifikat der Icinga-CA.
+
+## Nachträge
+
+- **07.12.2026, v1.18.2** (`7ac195f`): GitHub-Action entfernt, Fremdzeichen/Tippfehler in der README. `LogMessage()` geprüft: URL ohne Query, nichts zu tun. WebHook seit dem Review (v1.18, v1.18.1) nur in den Review-Fixes und der Warnung oben im Formular geändert – geprüft, kein Befund.
