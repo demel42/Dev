@@ -28,7 +28,7 @@ Alle Git-Befehle mit `-c safe.directory='*'` (Verzeichnisse gehören `root`). Im
 - Mit Key: `git -c safe.directory='*' -C libs/CommonStubs fetch -q origin`, dann `log --oneline HEAD..origin/main`.
 - Ohne Key: `git ls-remote https://github.com/demel42/CommonStubs.git refs/heads/main` mit `rev-parse HEAD` vergleichen; neue Commits über einen Bare-Clone per HTTPS im Scratchpad (`log --oneline <HEAD>..main`).
 - Aktuell: höchstens kurz erwähnen.
-- Zurück: Benutzer fragen, neue Commits nennen. Nur nach Zustimmung:
+- Zurück: **ohne Rückfrage aktualisieren** (Vereinbarung mit dem Benutzer, 07.12.2026: CommonStubs immer aktualisieren, wenn ein Modul angefasst wird); neue Commits nennen:
   - mit Key: `git -c safe.directory='*' -C libs/CommonStubs merge -q --ff-only origin/main`
   - ohne Key: `git -c safe.directory='*' -C libs/CommonStubs fetch -q https://github.com/demel42/CommonStubs.git main && git -c safe.directory='*' -C libs/CommonStubs merge -q --ff-only FETCH_HEAD`, danach `git -c safe.directory='*' -C libs/CommonStubs update-ref -m "fetch via https" refs/remotes/origin/main <sha>` – nur wenn `<sha>` = `ls-remote`-Ergebnis = neuer `HEAD` (sonst meldet `status` fälschlich „ahead“).
   - Submodul steht auf Branch `main` und bleibt dort; kein Fast-Forward möglich → abbrechen, nachfragen.

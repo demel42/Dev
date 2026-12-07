@@ -29,7 +29,7 @@
 - Kein `git stash`, kein `git checkout .`, kein `git reset --hard`, kein `git push` (außer ausdrücklich angewiesen; Ausnahme: Repo `/home/claude/Dev`).
 - **Kein `sed -i` und kein Edit-/Write-Tool auf bestehende Dateien im Modulordner** (neue Datei gehört dann `claude:claude`) → Skill `symcon-dateien-schreiben`.
 - **Kein `chmod 644`** auf Dateien mit ACL (`claude` verliert das Schreibrecht).
-- **Submodule** (`libs/CommonStubs`, `.style`) ohne ausdrückliche Anweisung nicht ändern – weder Dateien noch Commit-Pointer.
+- **Submodule** (`libs/CommonStubs`, `.style`) ohne ausdrückliche Anweisung nicht ändern – weder Dateien noch Commit-Pointer. Ausnahme: `libs/CommonStubs` beim Anfassen eines Moduls per Fast-Forward auf den neuesten Stand bringen (Skill `symcon-modul-start`).
 - Version/Build/Datum nur per `module-version.sh` und nur auf Anweisung; Commits nur auf Anweisung, jeden einzeln bestätigen lassen.
 - Backups einzelner Dateien nach `/tmp/`, nie `.bak` im Modulordner (Symcon scannt das Verzeichnis).
 
