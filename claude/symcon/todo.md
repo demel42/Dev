@@ -5,10 +5,10 @@ Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorsch
 ## GitHub-Action `.github/workflows/style.yml` entfernen
 Beschluss 30.11.2026: Der Style-Check per GitHub-Action bringt nichts (Formatierung läuft lokal nach jeder PHP-Änderung, der Workflow fand nie etwas und wich vom lokalen Aufruf ab). Umsetzung: `git rm -r .github`, im CHANGELOG unter „interne Änderungen“: „GitHub-Action (Style-Check) entfernt“. CommonStubs ist bereinigt (`463fbb9`).
 Noch vorhanden in (Stand 05.12.2026) – jeweils beim nächsten Anfassen des Moduls miterledigen, kein eigener Durchgang:
-- Bereits bearbeitet, werden demnächst wieder angefasst: Dyson, Icinga2, Luftdaten, MediolaServer, MieleAtHome, OpenWeatherMap, Solarwatt, Speedtest, StatusIndicatorMonitor, SyrConnect.
+- Bereits bearbeitet, werden demnächst wieder angefasst: Icinga2, Luftdaten, MediolaServer, MieleAtHome, OpenWeatherMap, Solarwatt, Speedtest, StatusIndicatorMonitor, SyrConnect.
 
 ## Fremdzeichen (Homoglyphen) in Texten und Code entfernen
-Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen, sind nicht gewollt (bewusst nur z. B. griechische Zeichen in Formeln). Gefunden per Scan aller Module (`*.md`, `*.php`, `*.json`, ohne Submodule) – ersetzen, Rest-Scan danach je Modul; Bezeichner im Code und Übersetzungsschlüssel überall einheitlich ändern. CHANGELOG: „Fix: Schreibfehler in der Dokumentation“ bzw. „interne Änderungen“. Erledigt: Certwarden (v1.4).
+Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen, sind nicht gewollt (bewusst nur z. B. griechische Zeichen in Formeln). Alle Fundstellen korrigieren (Freigabe des Benutzers, 07.12.2026) – beim Abarbeiten des jeweiligen Moduls, übrige Module danach. Gefunden per Scan aller Module (`*.md`, `*.php`, `*.json`, ohne Submodule) – ersetzen, Rest-Scan danach je Modul; Bezeichner im Code und Übersetzungsschlüssel überall einheitlich ändern. CHANGELOG: „Fix: Schreibfehler in der Dokumentation“ bzw. „interne Änderungen“. Erledigt: Certwarden (v1.4).
 - AutomowerConnect: `docs/GetRawData2GoogelMaps.php`, `docs/Position2GoogelMaps.php` („Ќoordinaten“)
 - FiatUconnect: `actions/resetUpdateInterval.json` („Standardwært“)
 - Icinga2: README (3×: „єs“, „Eѕ“, „æingeschränkt“)
@@ -32,7 +32,7 @@ Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Ben
 
 ## Geheimnisse in `LogMessage()` vermeiden
 Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Bei nächster Gelegenheit im jeweiligen Modul nachziehen.
-- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): Dyson (`libs/local.php`), GoogleMaps, Icinga2, Luftdaten (LuftdatenPublic), MediolaServer, MieleAtHome (Splitter), Sipgate, TractiveGPS (IO).
+- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): GoogleMaps, Icinga2, Luftdaten (LuftdatenPublic), MediolaServer, MieleAtHome (Splitter), Sipgate, TractiveGPS (IO).
 
 ## OAuth-state-Prüfung bei eigenem OAuth-Callback-Hook
 - NetatmoAircare: erledigt (v1.19).
