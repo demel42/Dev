@@ -30,3 +30,8 @@ Status: offen / erledigt / verworfen
 ## Bewusste Entscheidungen
 
 - GitHub-Action `.github/workflows/style.yml` entfernt (wie in CommonStubs); Formatierung lokal per `php-cs-fixer`
+
+## Nachträge
+
+- **07.12.2026, v1.12**: `pw=<md5>` (für die API gleichwertig zum Passwort) in jeder URL und vollständige Controller-Daten (`ja`: ggf. OTC-Token, MQTT-/E-Mail-Passwort, IFTTT-/Wetter-Key) im Debug → `MaskDebug()` (`MaskSecrets()` mit md5 und Feldern `pw`/`ifkey`/`key`) für URL, Antwort und 38 `print_r()`-Ausgaben; `GetInformationFormAction(true)`. Kein `LogMessage()`. Fremdzeichen in `module.php`, README, CHANGELOG. CommonStubs `7eea3f4`.
+- **WebHooks/OAuth**: keine.
