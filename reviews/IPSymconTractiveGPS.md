@@ -20,3 +20,8 @@
 - Track-Historie nur bei aktivem Logging der Variable `Position`.
 - `AC_ReAggregateVariable()` bleibt vorerst drin: ohne Neuaggregation ist das Archiv nicht vollständig wie erwartet (siehe Befund 1).
 - Live-Einträge von `Position` bleiben neben der Historie im Archiv: redundant, aber inhaltlich korrekt (letzte bekannte Position zur Abrufzeit); Weglassen würde den aktuellen Wert einfrieren, nachträgliches Löschen wäre wegen asynchronem Logging fehleranfällig.
+
+## Nachträge
+
+- **07.12.2026, v1.21**: IO: Passwort (`platform_token` in den Postdata), Access-Token (Antwort, `params`, new/clear) und `authorization`-Header im Debug über `MaskSecrets()` (6 Stellen), `GetInformationFormAction(true)`. `LogMessage()` geprüft: API-URLs ohne Query – nichts zu tun. Fremdzeichen: Konstante `IS_DEVICEMISSING`, Übersetzungsschlüssel `__variableprofile__`, „Breitengrad“, `docs/Position2GoogelMaps.php`. CommonStubs `7eea3f4`.
+- **WebHooks/OAuth**: keine.

@@ -3,24 +3,23 @@
 Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorschlagen (im Rahmen der normalen Versions-/Commit-Regeln). Erledigtes austragen – nur offene Module auflisten, keine Erledigt-Listen sammeln. Technische Muster stehen in `wissen.md`.
 
 ## Fremdzeichen (Homoglyphen) in Texten und Code entfernen
-Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen, sind nicht gewollt (bewusst nur z. B. griechische Zeichen in Formeln). Alle Fundstellen korrigieren (Freigabe des Benutzers, 07.12.2026) – beim Abarbeiten des jeweiligen Moduls, übrige Module danach. Gefunden per Scan aller Module (`*.md`, `*.php`, `*.json`, ohne Submodule) – ersetzen, Rest-Scan danach je Modul; Bezeichner im Code und Übersetzungsschlüssel überall einheitlich ändern. CHANGELOG: „Fix: Schreibfehler in der Dokumentation“ bzw. „interne Änderungen“. Erledigt: Certwarden (v1.4), Icinga2 (v1.18.2), MediolaServer (v1.26.1), Notice (v1.17), NUTClient (v1.15), OpenSprinkler (v1.12), OpenWeatherMap (v2.20.1), Solarwatt (v1.6.1), Speedtest (v2.14.2), SyrConnect (v1.3.1).
+Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen, sind nicht gewollt (bewusst nur z. B. griechische Zeichen in Formeln). Alle Fundstellen korrigieren (Freigabe des Benutzers, 07.12.2026) – beim Abarbeiten des jeweiligen Moduls, übrige Module danach. Gefunden per Scan aller Module (`*.md`, `*.php`, `*.json`, ohne Submodule) – ersetzen, Rest-Scan danach je Modul; Bezeichner im Code und Übersetzungsschlüssel überall einheitlich ändern. CHANGELOG: „Fix: Schreibfehler in der Dokumentation“ bzw. „interne Änderungen“. Erledigt: Certwarden (v1.4), Icinga2 (v1.18.2), MediolaServer (v1.26.1), Notice (v1.17), NUTClient (v1.15), OpenSprinkler (v1.12), OpenWeatherMap (v2.20.1), Solarwatt (v1.6.1), Speedtest (v2.14.2), SyrConnect (v1.3.1), TractiveGPS (v1.21).
 - AutomowerConnect: `docs/GetRawData2GoogelMaps.php`, `docs/Position2GoogelMaps.php` („Ќoordinaten“)
 - FiatUconnect: `actions/resetUpdateInterval.json` („Standardwært“)
 - KebaConnect: `libs/translation.json` („auѕ“, sichtbar im Formular)
-- NetatmoAircare, NetatmoSecurity, NetatmoWeather, TractiveGPS: Konstante `…MISSІNG` (kyrillisches І) in `libs/local.php` (NetatmoWeather auch `NetatmoWeatherDevice/module.php`); README NetatmoSecurity (2×), NetatmoWeather; NetatmoSecurity `docs/processStreamURL.php`
+- NetatmoAircare, NetatmoSecurity, NetatmoWeather: Konstante `…MISSІNG` (kyrillisches І) in `libs/local.php` (NetatmoWeather auch `NetatmoWeatherDevice/module.php`); README NetatmoSecurity (2×), NetatmoWeather; NetatmoSecurity `docs/processStreamURL.php`
 - PanasonicComfortCloud: CHANGELOG (4× „APІ“)
-- PowrPilot, TractiveGPS: `libs/translation.json` Schlüssel `__variableprofile。_`; PowrPilot, Pulsecounter: README („Ṯyp“); TractiveGPS auch `TractiveGpsDevice/translation.json` („Breіtengrad“), `docs/Position2GoogelMaps.php`
+- PowrPilot: `libs/translation.json` Schlüssel `__variableprofile。_`; PowrPilot, Pulsecounter: README („Ṯyp“)
 - WaremaWMS: CHANGELOG („mehㄦere“), `WaremaWMSIO/module.php` Z. 713 („1..2⅘4“ im Kommentar)
 - Unauffällig/gewollt: `Ø Wind` (OpenWeatherMap), `Σ` (KebaConnect), `→`, `™`, `●`, Emojis, geschützte Leerzeichen.
 
 ## Geheimnisse im Debug ausblenden (`MaskSecrets()`)
 Jeweils prüfen, ob wirklich Geheimnisse ausgegeben werden; Sonderfälle dem Benutzer zeigen (Skill `symcon-review`). Setzt CommonStubs ≥ `3f10864` voraus.
-- Bereits reviewt, nacharbeiten (grobe Zählung der Stellen): TractiveGPS.
 - Ohne Treffer (nichts zu tun): HomematicUtilities, IntegrityCheck, PowrPilot, Pulsecounter, Syslog, Weatherman, Wiffi, Solarwatt, MySQL, ServerInfo.
 
 ## Geheimnisse in `LogMessage()` vermeiden
 Log-Meldungen (v. a. bei HTTP-Fehlern) dürfen keine Geheimnisse enthalten (URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Bei nächster Gelegenheit im jeweiligen Modul nachziehen.
-- Kandidaten (Grep auf `LogMessage(` mit `$url`/`$header`/`$postdata`/`$cdata`/`$token` …, noch nicht im Einzelnen geprüft): TractiveGPS (IO).
+- Alle Kandidaten geprüft (07.12.2026); bei neuen Modulen/Änderungen weiter beachten.
 
 ## OAuth-state-Prüfung bei eigenem OAuth-Callback-Hook
 - NetatmoAircare: erledigt (v1.19).
