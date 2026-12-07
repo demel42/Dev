@@ -32,3 +32,8 @@
 - IO-Fehler: Token < 15 min gültig → sofort erneuern; sonst 5 min auf Reconnect des IO warten, dann erneuern + IO neu aufsetzen (Neustart nur, wenn der Token unverändert blieb), Wiederholung 5/10/20/40/60 min. Die Erneuerung 60 s nach „IO wieder aktiv“ entfällt.
 - Retry nach fehlgeschlagener Token-Erneuerung: 5 Minuten (`RenewTimer`); ohne Refresh-Token (OAuth) wird der Timer gestoppt.
 - `do_ActionCall()`/`do_ProgramCall()` zu `do_PutCall()` zusammengelegt.
+
+## Nachträge
+
+- **07.12.2026, v2.14.1** (`046f482`): Splitter `do_HttpRequest()`: Token-Abruf `/thirdparty/token` hat `client_secret`/`username`/`password` in der Query; die URL stand bei jedem Fehler vollständig im Log und immer unmaskiert im Debug → Log nur noch Basis-URL ohne Query, Debug über `MaskSecrets()`. Aktuelles Symcon-Log ohne Treffer. GitHub-Action entfernt. Device: `LogMessage()` unkritisch.
+- **WebHooks/OAuth**: kein WebHook; Symcon-OAuth (`ProcessOAuthData()`) seit dem Review (v2.14) unverändert.
