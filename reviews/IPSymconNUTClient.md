@@ -20,6 +20,11 @@
 
 - `ExecuteLogin()`: Die Verbindung wird nach jeder Abfrage geschlossen, daher wirkt `LOGIN` nicht über die Abfrage hinaus (Verhalten der Architektur, bisher nicht geändert).
 
+## Nachträge
+
+- **07.12.2026, v1.15**: Passwort im Debug (Login, NUT-Kommando `PASSWORD`) statt fest `***` über `MaskSecrets()`/`GetUnmaskSecretsUntil()`, `GetInformationFormAction(true)`. Kein `LogMessage()`. Fremdzeichen in der README. CommonStubs `7eea3f4`.
+- **WebHooks/OAuth**: keine.
+
 ## Bewusste Entscheidungen
 
 - `GetListProperty()` und `ConvertValue()` bleiben lokal im Modul, keine Verlagerung nach `CommonStubs` (Entscheidung 29.11.2026).
