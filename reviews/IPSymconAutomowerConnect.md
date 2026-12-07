@@ -35,3 +35,4 @@
 - `MaskSecrets()` maskiert auch `Authorization-Provider: husqvarna` (Teilwort `auth`) – harmlos, belassen.
 - IO-Fehler: Token < 15 min gültig → sofort erneuern; sonst 5 min auf Reconnect des IO warten, dann erneuern + IO neu aufsetzen, Wiederholung 5/10/20/40/60 min. Die Erneuerung 60 s nach „IO wieder aktiv“ entfällt.
 - Retry nach fehlgeschlagener Token-Erneuerung: 5 Minuten (`RenewTimer`); ohne Refresh-Token (OAuth) wird der Timer gestoppt.
+| 18 | Splitter | `ProcessOAuthData()`: Aufruf des OAuth-Endpunkts über Connect ohne bzw. mit ungültigem `code` verwarf Access- und Refresh-Token (Instanz „nicht angemeldet“) – Störung von außen möglich, kein Datenabfluss; gefunden 07.12.2026 bei der WebHook-Prüfung (Modul hat sonst keinen Hook) | erledigt (3.15): bestehende Anmeldung bleibt, vorheriger Status wird wiederhergestellt, Vermerk in den Modul-Aktivitäten; ungetestet (kein echter Fehl-Rückruf) |
