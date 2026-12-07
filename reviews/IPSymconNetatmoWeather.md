@@ -38,3 +38,7 @@
 - Webhook: `device_event` liefert die Messwerte von Basis- und Außenmodul (getestet 01.12.2026); Feldnamen von Wind-/Regenmesser und Innenmodul unbekannt (unbekannte Felder werden einmalig protokolliert)
 - IO: HTTP 409 gilt als Erfolg (Bedeutung bei Netatmo unklar, läuft seit Jahren – bewusst so gelassen)
 - IO: Verbindung „über IP-Symcon Connect“ weiterhin nicht funktionsfähig
+
+## Nachträge
+
+- **07.12.2026, v1.54.1**: Fremdzeichen: Konstante `IS_STATIONMISSING` (3 Stellen), README. WebHooks/OAuth seit v1.54 unverändert.
