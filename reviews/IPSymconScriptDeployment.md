@@ -29,6 +29,7 @@
 - Im Clone umbenannte Datei (Groß-/Kleinschreibung bzw. gleicher Name+Ort) wird dem verknüpften Skript zugeordnet („filename changed“), Übernahme stellt FileList um
 - „Eintrag löschen“ für „nicht im Repository“ (nur FileList); Dateinamen-Vorschlag behält Groß-/Kleinschreibung, Eindeutigkeit ohne Groß-/Kleinschreibung
 - `dictionary.json` wird per `JSON_PRETTY_PRINT` mit 4 Leerzeichen geschrieben (Benutzer einverstanden, 07.12.2026)
+- Quellsystem-Bereich wieder ExpansionPanel (Listen im ColumnLayout, Laden beim Aufklappen), vorgemerkte Skripte in der oberen Liste mit „Vormerkung entfernen“, Listen bis 20 Zeilen – vom Benutzer getestet
 - WebHook-Prüfung: keine WebHooks, kein OAuth
 
 ## Bewusste Entscheidungen
