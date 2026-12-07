@@ -21,6 +21,10 @@
 | 11 | Stil | `isset() ? :` statt `??`, `!in_array`. | Hinweis | behoben |
 | 12 | README/Repo | Versionsangabe 6.0 statt 6.2, Signatur `GetDistanceMatrix` fehlte, Tippfehler, veraltete Preisangaben; Historie im README; `.github/workflows/style.yml`; `build` = 0. | Hinweis | behoben: README, `CHANGELOG.md`, `.github/` entfernt, `build-init` → 138 |
 
+## Nachträge
+
+- **07.12.2026**: `LogMessage()` geprüft – keine URL, kein Key, keine Antwortdaten im Log; nichts zu tun.
+
 ## Bewusste Entscheidungen / offen
 
 - `GenerateStaticMap()` funktioniert weiterhin auch ohne API-Key (laut README akzeptiert Google das teilweise).
