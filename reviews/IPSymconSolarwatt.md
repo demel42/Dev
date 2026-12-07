@@ -24,3 +24,8 @@
 ## Bewusste Entscheidungen
 
 - `UpdateStatus` bleibt nicht öffentlich (nur `IPS_RequestAction`).
+
+## Nachträge
+
+- **07.12.2026, v1.6.1**: GitHub-Action entfernt, weiches Trennzeichen/Tippfehler in der README.
+- **WebHooks/OAuth**: keine.

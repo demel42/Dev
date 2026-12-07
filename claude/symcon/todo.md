@@ -5,10 +5,10 @@ Beim Anfassen eines betroffenen Moduls darauf hinweisen und die Umsetzung vorsch
 ## GitHub-Action `.github/workflows/style.yml` entfernen
 Beschluss 30.11.2026: Der Style-Check per GitHub-Action bringt nichts (Formatierung läuft lokal nach jeder PHP-Änderung, der Workflow fand nie etwas und wich vom lokalen Aufruf ab). Umsetzung: `git rm -r .github`, im CHANGELOG unter „interne Änderungen“: „GitHub-Action (Style-Check) entfernt“. CommonStubs ist bereinigt (`463fbb9`).
 Noch vorhanden in (Stand 05.12.2026) – jeweils beim nächsten Anfassen des Moduls miterledigen, kein eigener Durchgang:
-- Bereits bearbeitet, werden demnächst wieder angefasst: Solarwatt, Speedtest, StatusIndicatorMonitor, SyrConnect.
+- Bereits bearbeitet, werden demnächst wieder angefasst: Speedtest, StatusIndicatorMonitor, SyrConnect.
 
 ## Fremdzeichen (Homoglyphen) in Texten und Code entfernen
-Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen, sind nicht gewollt (bewusst nur z. B. griechische Zeichen in Formeln). Alle Fundstellen korrigieren (Freigabe des Benutzers, 07.12.2026) – beim Abarbeiten des jeweiligen Moduls, übrige Module danach. Gefunden per Scan aller Module (`*.md`, `*.php`, `*.json`, ohne Submodule) – ersetzen, Rest-Scan danach je Modul; Bezeichner im Code und Übersetzungsschlüssel überall einheitlich ändern. CHANGELOG: „Fix: Schreibfehler in der Dokumentation“ bzw. „interne Änderungen“. Erledigt: Certwarden (v1.4), Icinga2 (v1.18.2), MediolaServer (v1.26.1), Notice (v1.17), NUTClient (v1.15), OpenSprinkler (v1.12), OpenWeatherMap (v2.20.1).
+Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen, sind nicht gewollt (bewusst nur z. B. griechische Zeichen in Formeln). Alle Fundstellen korrigieren (Freigabe des Benutzers, 07.12.2026) – beim Abarbeiten des jeweiligen Moduls, übrige Module danach. Gefunden per Scan aller Module (`*.md`, `*.php`, `*.json`, ohne Submodule) – ersetzen, Rest-Scan danach je Modul; Bezeichner im Code und Übersetzungsschlüssel überall einheitlich ändern. CHANGELOG: „Fix: Schreibfehler in der Dokumentation“ bzw. „interne Änderungen“. Erledigt: Certwarden (v1.4), Icinga2 (v1.18.2), MediolaServer (v1.26.1), Notice (v1.17), NUTClient (v1.15), OpenSprinkler (v1.12), OpenWeatherMap (v2.20.1), Solarwatt (v1.6.1).
 - AutomowerConnect: `docs/GetRawData2GoogelMaps.php`, `docs/Position2GoogelMaps.php` („Ќoordinaten“)
 - FiatUconnect: `actions/resetUpdateInterval.json` („Standardwært“)
 - KebaConnect: `libs/translation.json` („auѕ“, sichtbar im Formular)
@@ -16,7 +16,6 @@ Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchs
 - Speedtest: README 1×
 - PanasonicComfortCloud: CHANGELOG (4× „APІ“)
 - PowrPilot, TractiveGPS: `libs/translation.json` Schlüssel `__variableprofile。_`; PowrPilot, Pulsecounter: README („Ṯyp“); TractiveGPS auch `TractiveGpsDevice/translation.json` („Breіtengrad“), `docs/Position2GoogelMaps.php`
-- Solarwatt: README (weiches Trennzeichen U+00AD)
 - SyrConnect: `libs/local.php` Z. 102 (`ºC` mit Ordinalzeichen statt `°`, sichtbar im Profil)
 - WaremaWMS: CHANGELOG („mehㄦere“), `WaremaWMSIO/module.php` Z. 713 („1..2⅘4“ im Kommentar)
 - Unauffällig/gewollt: `Ø Wind` (OpenWeatherMap), `Σ` (KebaConnect), `→`, `™`, `●`, Emojis, geschützte Leerzeichen.
