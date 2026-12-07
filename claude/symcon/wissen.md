@@ -10,6 +10,11 @@
 ## Timer
 - Symcon-Timer (`RegisterTimer`/`MaintainTimer`) gehen bei einem Neustart verloren. Was weiterlaufen muss (Ablauf einer Stummschaltung, laufende Sequenz), aus gespeichertem Zustand (Attribut, Variable) in `ApplyChanges()` bzw. bei `KR_READY` wiederherstellen oder verwerfen (Beispiel: NetatmoSecurity Detector `RestoreMuteRelease`).
 
+## Semaphoren
+- Benutzer (07.12.2026): Parallele Zugriffe (Timer, `RequestAction`, `IPS_RunScriptText`, WebHook laufen in eigenen Threads) gern per `IPS_SemaphoreEnter()`/`IPS_SemaphoreLeave()` absichern, Freigabe per `try`/`finally`.
+- Name: `__CLASS__`, bzw. `__CLASS__ . '_' . $this->InstanceID`, wenn die Instanz mehrfach vorkommen kann oder dürfte (z. B. ein IO je Konto). Ein zweiter Semaphor in derselben Instanz bekommt einen Zusatz (z. B. `_token`), damit sich lange und kurze Sperren nicht gegenseitig blockieren.
+- Beispiel: Erneuerung des Access-Token (NetatmoWeather/Security/Aircare-IO, `GetApiAccessToken()`): Beim Start erneuerten Timer und `AddWebhook` den Token parallel, Netatmo verwarf den zuerst geholten → 403.
+
 ## Buffer vs. Attribute
 - Buffer (`SetBuffer`/`GetBuffer`): nur im Speicher, weg bei Neustart/Reload. Nur für Flüchtiges/Caches (z. B. Feiertags-Cache in SwitchtimeDetermination, `UnmaskSecretsUntil`, `moduleActivity`).
 - Attributes: überstehen Neustarts, häufige Änderungen unkritisch (`settings.json` wird ohnehin zyklisch geschrieben); aber nicht zu groß werden lassen.
