@@ -66,3 +66,8 @@ Muster: AutomowerConnect v3.14, `ParentCheck()` im Splitter. Der Splitter gibt d
 
 ## Formular: Listen in ExpansionPanel
 - Spalten-`onClick` einer `List` innerhalb eines `ExpansionPanel` in `GetFormActions()` wurde nicht ausgelöst (ScriptDeployment v1.8, 06.12.2026; dieselbe Liste auf oberster Ebene funktioniert). Ausweg: Auswahl per `Select` in einem `PopupButton`, Optionen per `UpdateFormField(…, 'options', json_encode(…))` aktualisieren.
+
+## Fremdzeichen (Homoglyphen)
+- Benutzer (07.12.2026): Zeichen aus anderen Alphabeten, die wie lateinische Buchstaben aussehen (kyrillisch, ostasiatisch, Bruchziffern, Buchstaben mit Diakritika wie „Ṯ“), sind nicht gewollt; bewusst nur z. B. griechische Zeichen in Formeln. Durchgang über alle Module abgeschlossen 07.12.2026.
+- Prüfen bei Änderungen: `grep -n -P '[\x{0370}-\x{052F}\x{1E00}-\x{1EFF}\x{2150}-\x{218F}\x{3000}-\x{312F}\x{00AD}]' $(git -c safe.directory='*' ls-files '*.md' '*.php' '*.json')` – gewollt sind u. a. `Ø`, `Σ`, `→`, `™`, `●`, Emojis.
+- Bezeichner (Konstanten) und Übersetzungsschlüssel überall einheitlich ändern; betrifft eine Übersetzung ein bestehendes Variablenprofil, per `CompleteModuleUpdate()` nachziehen (Muster: KebaConnect v1.21.1, SyrConnect v1.3.1).

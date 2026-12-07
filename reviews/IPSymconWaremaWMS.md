@@ -29,3 +29,8 @@
 - Keine Zugangsdaten (nur Host im LAN, HTTP) → keine Geheimnisse im Debug, kein `MaskSecrets()` nötig.
 - `LogMessage()` im IO gibt die URL (Host + WMS-Kommando) aus – keine Geheimnisse.
 - Keine WebHooks, kein OAuth.
+
+## Nachträge
+
+- **07.12.2026, v2.5#1**: Fremdzeichen: Kommentar Befehlszähler in `WaremaWMSIO/module.php` („1..254“, wie im Code), CHANGELOG („mehrere“).
+- **WebHooks/OAuth**: keine.
