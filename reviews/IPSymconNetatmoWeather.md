@@ -42,3 +42,4 @@
 ## Nachträge
 
 - **07.12.2026, v1.54.1**: Fremdzeichen: Konstante `IS_STATIONMISSING` (3 Stellen), README. WebHooks/OAuth seit v1.54 unverändert.
+- **07.12.2026, v1.54.2**: Erneuerung des Access-Token per Semaphor (`$this->SemaphoreID`, `GetSemaphoreTM()`); kein paralleles `AddWebhook` mehr bei KR_READY (Ursache 403 nach Neustart). WebHooks/OAuth geprüft: `ProcessHookData()`/`/event` (HMAC) und `/oauth` (state) unverändert.

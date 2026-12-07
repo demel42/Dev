@@ -43,3 +43,4 @@
 ## Nachträge
 
 - **07.12.2026, v1.19.1**: Konstante `IS_PRODUCTMISSING` (kyrillisches І) in `libs/local.php` korrigiert. WebHook/OAuth unverändert seit v1.19.
+- **07.12.2026, v1.19.2**: Erneuerung des Access-Token per Semaphor (`$this->SemaphoreID`, statisch `$semaphoreTM`); Webhook nach Neustart über den ersten Datenabruf (nur Developer-Key), kein paralleles `AddWebhook`. WebHook/OAuth geprüft: unverändert.
