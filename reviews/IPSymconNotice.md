@@ -34,6 +34,12 @@
 | G | niedrig | NoticeEvent `ShowNoticeDetails()` | kein Fallback auf subject/message/severity bei Recovery (anders als `Notify()`) | behoben |
 | H | Stil | diverse | `!`-Negation (NoticeBase:297, :1885), ungeprüfte `json_decode`, `isset()?:` statt `??` | behoben |
 
+## Nachträge
+
+- **07.12.2026, v1.17**: 25 Debug-Ausgaben (Parameter, Empfänger, Ziele, Script-Ergebnisse, ungültiges Params-JSON) über `MaskSecrets()` – `script_params`/Empfänger-Params können Tokens der Zustell-Scripte enthalten; `GetInformationFormAction(true)` in allen drei Modulen. `LogMessage()` ohne Parameter – nichts zu tun. Fremdzeichen in der README. CommonStubs `7eea3f4`.
+- **WebHooks/OAuth**: keine.
+- Offen weiterhin: E (HTML-Box ohne Escaping, bewusst).
+
 ## Bewusste Entscheidungen
 
 - Test-Button Kachel-Visu nutzt `TargetID` = 1: Objekt-ID 1 ist (seit Symcon 8) der Platzhalter für „ungültig“, 0 ist die Wurzel des Objektbaums, reale IDs liegen in 10000–59999.
