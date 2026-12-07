@@ -23,6 +23,11 @@
 | TLS: `CURLOPT_SSL_VERIFYPEER/VERIFYHOST = false`; mitgeliefertes DigiCert-Bundle passt nicht mehr (Server: Google Trust Services) | Prüfung an (CA-Bundle von Symcon, `curl.cainfo`), abschaltbar per Property `ssl_verify`; im Betrieb testen. `libs/certs/` entfernt |
 | Land „Österreich“ hatte den Wert `AU` (ISO: `AT`) | behoben; Umstellung bestehender Instanzen per `CheckModuleUpdate()`/`CompleteModuleUpdate()` (nur bei `AU`); ips-prod nutzt `DE` |
 
+## Nachträge
+
+- **07.12.2026, v2.23.1**: GitHub-Action (Style-Check) entfernt. `LogMessage()` geprüft: nur feste URL ohne Query bzw. keine Daten – nichts zu tun.
+- **WebHooks/OAuth**: keine WebHooks, kein OAuth-Rückruf.
+
 ## Bewusste Entscheidungen
 
 - **Automatischer Anmeldeschritt 1** (nur Konfigurator): Fehlt der Token, startet `getDeviceList()` beim Öffnen des Konfigurators selbst Schritt 1 (Mail mit Code), höchstens alle 5 Minuten; danach Status „Anmeldung nicht bestätigt“ bis Schritt 2. Bleibt so, ist jetzt in den Modul-Aktivitäten sichtbar.
