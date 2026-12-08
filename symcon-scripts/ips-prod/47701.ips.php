@@ -7,7 +7,7 @@ require_once IPS_GetScriptFile(GetLocalConfig('GLOBAL_HELPER'));
 function RunDeviceGroup(int $grpID, string $value)
 {
     if (IPS_ObjectExists($grpID) == false) {
-        IPS_LogMessage(__FUNCTION__ . ' grpID ' . $grpID . ' not found');
+        IPS_LogMessage(__FUNCTION__, 'grpID ' . $grpID . ' not found');
         return false;
     }
     $grp = IPS_GetName($grpID);
