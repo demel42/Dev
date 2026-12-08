@@ -13,4 +13,5 @@ Die Scripts selbst sind nicht versioniert; dieser Spiegel ist die Historie.
 ## Regeln
 
 - Systemspezifische Angaben (IPs, Hosts, Benutzer, Passwörter, Tokens …) gehören in die zentrale Konfiguration 36325 (`GetLocalConfig()`), nicht in einzelne Scripts – gilt für produktiv genutzte Scripts; Probier-Scripts dürfen Details enthalten. Offene Fundstellen: `~/Dev/reviews/scripts/lokale-konfiguration.md`.
+- Objekt-IDs: in Ereignis-/Aktions-Scripts in Ordnung; Scripts mit übergreifender Bedeutung (v. a. die der ScriptDeployment-Pakete, die verteilt werden) ohne feste IDs – über `GetLocalConfig()`.
 - 36325 wird per `__autoload.php` in jedes Script geladen: Fehler dort legen alle Scripts lahm. Wichtigstes Hilfs-Script: 15814 (`GLOBAL_HELPER`).
