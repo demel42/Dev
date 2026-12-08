@@ -1,10 +1,11 @@
 # Symcon-Scripts (Spiegel)
 
-Kopie der Symcon-Scripts (`/var/lib/symcon/scripts/*.ips.php`, nur oberste Ebene) je Rechner unter `<hostname>/`.
+Kopie der Symcon-Scripts (`/var/lib/symcon/scripts/*.ips.php`, nur oberste Ebene, dazu `__autoload.php`) je Rechner unter `<hostname>/`.
 Die Scripts selbst sind nicht versioniert; dieser Spiegel ist die Historie.
 
 - Aktualisieren: `~/Dev/bin/symcon-scripts-sync.sh ["Commit-Message"]` – kopiert und committet (kein Push).
 - **Vor jeder Änderung an einem Script** spiegeln, damit der Vorher-Stand festgehalten ist; danach erneut spiegeln.
 - Enthält Zugangsdaten im Klartext → nur in diesem privaten Repo.
 - Nicht gespiegelt: Ablaufpläne (`*.ips.json`), Unterverzeichnisse (`jpgraph/`, `deleted/`), `__generated.inc.php`.
+- Katalog (statisch, nur aus den Dateien): `php ~/Dev/bin/symcon-scripts-catalog.php ~/Dev/symcon-scripts/<hostname> > ~/Dev/symcon-scripts/katalog-<hostname>.md` – Helfer, Funktionen samt Verwendung, Script-Aufrufe, IDs je Script. Name, Baum-Pfad, Ereignisse folgen mit MCP-Zugang (ips-prod ab Symcon 9.1).
 - Reviews: `~/Dev/reviews/scripts/`.
