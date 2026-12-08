@@ -285,7 +285,7 @@ function HM_DimmerSetLevel($instID, $level)
     return $r;
 }
 
-// ********* Thermostat (HM-CC-RT-DN, HmIP-BWTH, HmIP-eTRV-2, HmIP-eTRV-E, HmIP-WTH-1, HmIP-WTH-2)
+// ********* Thermostat (HmIP-BWTH, HmIP-eTRV-2, HmIP-eTRV-E, HmIP-WTH-1, HmIP-WTH-2)
 
 // Darstellung des Thermostat-Betriebsmodus
 function HM_ThermoMode2Str($mode)
@@ -316,45 +316,6 @@ function HM_ThermoSetMode($instID, $mode)
     $r = false;
     $type = Util_Gerate2Typ($instID);
     switch ($type) {
-        case 'HM-CC-RT-DN':
-            $chan1 = HM_GetInstanceForChannel($instID, '1');
-            switch ($mode) {
-                case 'auto':
-                    $time_start = microtime(true);
-                    $r = @RequestAction(IPS_GetObjectIDByIdent('AUTO_MODE', $chan1), true);
-                    $duration = round(microtime(true) - $time_start, 2);
-                    if ($r == false) {
-                        // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . ') failed after ' . $duration . 's' . PHP_EOL;
-                        $n = HM_PauseWrites();
-                        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan1) . '\\AUTO_MODE, true) failed after ' . $duration . 's, paused ' . $n . 's');
-                    }
-                    break;
-                case 'manu':
-                    $f = GetValueFloat(IPS_GetObjectIDByIdent('SET_TEMPERATURE', $chan1));
-                    $time_start = microtime(true);
-                    $r = @RequestAction(IPS_GetObjectIDByIdent('MANU_MODE', $chan1), $f);
-                    $duration = round(microtime(true) - $time_start, 2);
-                    if ($r == false) {
-                        // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . ') failed after ' . $duration . 's' . PHP_EOL;
-                        $n = HM_PauseWrites();
-                        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan1) . '\\MANU_MODE, ' . $f . ') failed after ' . $duration . 's, paused ' . $n . 's');
-                    }
-                    break;
-                case 'boost':
-                    $time_start = microtime(true);
-                    $r = @RequestAction(IPS_GetObjectIDByIdent('BOOST_MODE', $chan1), true);
-                    $duration = round(microtime(true) - $time_start, 2);
-                    if ($r == false) {
-                        echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . ') failed after ' . $duration . 's' . PHP_EOL;
-                        $n = HM_PauseWrites();
-                        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan1) . '\\BOOST_MODE, true) failed after ' . $duration . 's, paused ' . $n . 's');
-                    }
-                    break;
-                default:
-                    // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . '): unsupported mode \'' . $mode . '\'' . PHP_EOL;
-                    break;
-            }
-            break;
         case 'HmIP-BWTH':
         case 'HmIP-eTRV-2':
         case 'HmIP-eTRV-E':
@@ -399,11 +360,6 @@ function HM_ThermoGetMode($instID)
 {
     $type = Util_Gerate2Typ($instID);
     switch ($type) {
-        case 'HM-CC-RT-DN':
-            $chan1 = HM_GetInstanceForChannel($instID, '1');
-            $mode = GetValueInteger(IPS_GetObjectIDByIdent('SET_POINT_MODE', $chan1));
-            $mode = HM_ThermoMode2Str($mode);
-            break;
         case 'HmIP-BWTH':
         case 'HmIP-eTRV-2':
         case 'HmIP-eTRV-E':
@@ -427,17 +383,6 @@ function HM_ThermoSetTemperature($instID, $value)
     $r = false;
     $type = Util_Gerate2Typ($instID);
     switch ($type) {
-        case 'HM-CC-RT-DN':
-            $chan1 = HM_GetInstanceForChannel($instID, '1');
-            $time_start = microtime(true);
-            $r = @RequestAction(IPS_GetObjectIDByIdent('MANU_MODE', $chan1), $value);
-            $duration = round(microtime(true) - $time_start, 2);
-            if ($r == false) {
-                // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . ') failed after ' . $duration . 's' . PHP_EOL;
-                $n = HM_PauseWrites();
-                IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan1) . '\\MANU_MODE, ' . $value . ') failed after ' . $duration . 's, paused ' . $n . 's');
-            }
-            break;
         case 'HmIP-BWTH':
         case 'HmIP-eTRV-2':
         case 'HmIP-eTRV-E':
@@ -486,11 +431,6 @@ function HM_ThermoToggleBoost($instID)
     $r = false;
     $type = Util_Gerate2Typ($chan1);
     switch ($type) {
-        case 'HM-CC-RT-DN':
-            $mode = HM_ThermoGetMode($chan1);
-            $new_mode = $mode == 'boost' ? 'manu' : 'boost';
-            $r = HM_ThermoSetMode($chan1, $new_mode);
-            break;
         case 'HmIP-BWTH':
         case 'HmIP-eTRV-2':
         case 'HmIP-eTRV-E':
@@ -641,7 +581,7 @@ function HM_ShutterStepUp($instID)
     $chan3 = HM_GetInstanceForChannel($instID, '3');
     $chan4 = HM_GetInstanceForChannel($instID, '4');
     $level = GetValueFloat(IPS_GetObjectIDByIdent('LEVEL', $chan3));
-    $level = $level >= 0.05 ? $level - 0.05 : 0;
+    $level = $level <= 0.95 ? $level + 0.05 : 1.00;
     $time_start = microtime(true);
     $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan4), $level);
     $duration = round(microtime(true) - $time_start, 2);
@@ -658,7 +598,7 @@ function HM_ShutterStepDown($instID)
     $chan3 = HM_GetInstanceForChannel($instID, '3');
     $chan4 = HM_GetInstanceForChannel($instID, '4');
     $level = GetValueFloat(IPS_GetObjectIDByIdent('LEVEL', $chan3));
-    $level = $level <= 0.95 ? $level + 0.05 : 1.00;
+    $level = $level >= 0.05 ? $level - 0.05 : 0;
     $time_start = microtime(true);
     $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan4), $level);
     $duration = round(microtime(true) - $time_start, 2);
@@ -907,7 +847,6 @@ function DeviceRequest(int $objID, string $value, string &$msg)
                         break;
                 }
                 break;
-            case 'HM-CC-RT-DN':
             case 'HmIP-BWTH':
             case 'HmIP-eTRV-2':
             case 'HmIP-eTRV-E':
