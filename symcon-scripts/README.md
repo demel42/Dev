@@ -9,3 +9,8 @@ Die Scripts selbst sind nicht versioniert; dieser Spiegel ist die Historie.
 - Nicht gespiegelt: Ablaufpläne (`*.ips.json`), Unterverzeichnisse (`jpgraph/`, `deleted/`), `__generated.inc.php`.
 - Katalog (statisch, nur aus den Dateien): `php ~/Dev/bin/symcon-scripts-catalog.php ~/Dev/symcon-scripts/<hostname> > ~/Dev/symcon-scripts/katalog-<hostname>.md` – Helfer, Funktionen samt Verwendung, Script-Aufrufe, IDs je Script. Name, Baum-Pfad, Ereignisse folgen mit MCP-Zugang (ips-prod ab Symcon 9.1).
 - Reviews: `~/Dev/reviews/scripts/`.
+
+## Regeln
+
+- Systemspezifische Angaben (IPs, Hosts, Benutzer, Passwörter, Tokens …) gehören in die zentrale Konfiguration 36325 (`GetLocalConfig()`), nicht in einzelne Scripts. Offene Fundstellen: `~/Dev/reviews/scripts/lokale-konfiguration.md`.
+- 36325 wird per `__autoload.php` in jedes Script geladen: Fehler dort legen alle Scripts lahm. Wichtigstes Hilfs-Script: 15814 (`GLOBAL_HELPER`).
