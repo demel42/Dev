@@ -1,6 +1,6 @@
 # Symcon-Scripts (ips-prod): systemspezifische Angaben außerhalb der zentralen Konfiguration
 
-Regel (Benutzer, 08.12.2026): Systemspezifische Angaben (IP-Adressen, Hosts, URLs der eigenen Installation, Benutzer, Passwörter, Tokens …) gehören in die zentrale Konfiguration **36325** (`GetLocalConfig()`), nicht in die einzelnen Scripts.
+Regel (Benutzer, 08.12.2026): Systemspezifische Angaben (IP-Adressen, Hosts, URLs der eigenen Installation, Benutzer, Passwörter, Tokens …) gehören in die zentrale Konfiguration **36325** (`GetLocalConfig()`), nicht in die einzelnen Scripts. Gilt für produktiv genutzte Scripts; Scripts zum Ausprobieren dürfen solche Details enthalten. Welche der Fundstellen Probier-Scripts sind, ist noch offen (Name/Auslöser erst mit MCP auf ips-prod sichtbar).
 
 Stand 08.12.2026, gesucht im Spiegel `~/Dev/symcon-scripts/ips-prod` (Werte bewusst nicht aufgeführt).
 
