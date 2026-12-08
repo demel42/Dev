@@ -1,0 +1,123 @@
+<?php
+
+declare(strict_types=1);
+
+$tstamp = time();
+
+echo date('Y-m-d H:i:s', $tstamp) . PHP_EOL;
+
+echo gmdate('Y-m-d H:i:s', $tstamp) . PHP_EOL;
+
+return;
+
+$dt = '2024-11-08 17:16:40';
+$ts = strtotime($dt);
+
+echo 'ts=' . $ts . ', dt=' . date('Y-m-d H:i:s', $ts) . PHP_EOL;
+$utc_ts = 1731086200000 / 1000;
+
+echo $utc_ts . PHP_EOL;
+echo $ts + date('Z') . PHP_EOL;
+
+echo $ts - $utc_ts;
+
+/*
+import datetime
+import random
+import string
+import hashlib
+import logging
+
+now = datetime.datetime.now()
+timestamp = now.strftime("%Y-%m-%d %H:%M:%S")
+date = datetime.datetime.strptime(timestamp, '%Y-%m-%d %H:%M:%S')
+timestamp_ms = str(int(date.replace(tzinfo=datetime.timezone.utc).timestamp() * 1000))
+
+print(now)
+print(timestamp)
+print(date)
+print(timestamp_ms)
+
+
+2024-11-08 17:16:40.814431
+2024-11-08 17:16:40
+2024-11-08 17:16:40
+1731086200000
+ */
+
+return;
+
+/*
+
+import datetime
+import random
+import string
+import hashlib
+import logging
+
+timestamp = 1731057425
+token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkJqVVViNE9vazFrajlKWmd6SWQ4eSJ9.eyJodHRwczovL2RpZ2l0YWwucGFuYXNvbmljLmNvbSI6eyJsYXN0X2xvZ2luX3Byb3ZpZGVyIjoiYXV0aDAiLCJwZHBfdXNlcl9pZCI6IjA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJwcm92aWRlciI6IlBhbmFzb25pYyBJRCIsInNvY2lhbF9vbmx5IjpmYWxzZSwidXNlcl9jb3VudHJ5IjoiREUiLCJ1c2VyX2lkIjoiREVYMTAwNDI4NTYxIiwidXNlcl9zdGF0dXMiOiJ2YWxpZCJ9LCJpc3MiOiJodHRwczovL2F1dGhnbGIuZGlnaXRhbC5wYW5hc29uaWMuY29tLyIsInN1YiI6ImF1dGgwfDA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJhdWQiOlsiaHR0cHM6Ly9kaWdpdGFsLnBhbmFzb25pYy5jb20vWG15NnhJWUlpdE14bmdqQjJySHZsbTZIU0RObmFNSngvYXBpL3YxLyIsImh0dHBzOi8vcGRwYXV0aGdsYi1hMS5wYW5hc29uaWMuYXV0aDAuY29tL3VzZXJpbmZvIl0sImlhdCI6MTczMTA1NzUzNywiZXhwIjoxNzMxMTQzOTM3LCJzY29wZSI6Im9wZW5pZCBjb21mb3J0Y2xvdWQuY29udHJvbCBhMncuY29udHJvbCBvZmZsaW5lX2FjY2VzcyIsImF6cCI6IlhteTZ4SVlJaXRNeG5nakIyckh2bG02SFNETm5hTUp4In0.lRofX6Mf6lXevfZU18tkCEfCoJqHeKIXBFnFo16iBeTT6Y7hVxqZXWFDtFNMnryZ78dhLmtXt2dR3A2aWjTeWFGv-mXKjy-5WvWO7SxhbIof3fQEz5yaEZTymH_stnl41vGTwjJ1dJdcPK064vmax0oV8xlsr20HhpDcGUSXMm_1as4WdkJqq9jKj92ys6J7f831OCPVQwbvOMqUYmEooMmewCBtkqaK5BFHq_J9yVwWSKYNRwM8kVkC-pDqWL9Qg8NM8XRM-VUb-SOugfoyaEeoKJTJJHq21jywii2a1Wz_t07dfywHXIkDbKt2aDR8PWCv1gNDHwnFTOsg1NbeWg"
+
+date = datetime.datetime.strptime(timestamp, '%Y-%m-%d %H:%M:%S')
+timestamp_ms = str(int(date.timestamp() * 1000))
+
+components = [
+    'Comfort Cloud'.encode('utf-8'),
+    '521325fb2dd486bf4831b47644317fca'.encode('utf-8'),
+    timestamp_ms.encode('utf-8'),
+    'Bearer '.encode('utf-8'),
+    token.encode('utf-8')
+]
+
+input_buffer = b''.join(components)
+hash_obj = hashlib.sha256()
+hash_obj.update(input_buffer)
+hash_str = hash_obj.hexdigest()
+
+result = hash_str[:9] + 'cfc' + hash_str[9:]
+print( result)
+
+
+
+Comfort Cloud521325fb2dd486bf4831b47644317fca1731059148000Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkJqVVViNE9vazFrajlKWmd6SWQ4eSJ9.eyJodHRwczovL2RpZ2l0YWwucGFuYXNvbmljLmNvbSI6eyJsYXN0X2xvZ2luX3Byb3ZpZGVyIjoiYXV0aDAiLCJwZHBfdXNlcl9pZCI6IjA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJwcm92aWRlciI6IlBhbmFzb25pYyBJRCIsInNvY2lhbF9vbmx5IjpmYWxzZSwidXNlcl9jb3VudHJ5IjoiREUiLCJ1c2VyX2lkIjoiREVYMTAwNDI4NTYxIiwidXNlcl9zdGF0dXMiOiJ2YWxpZCJ9LCJpc3MiOiJodHRwczovL2F1dGhnbGIuZGlnaXRhbC5wYW5hc29uaWMuY29tLyIsInN1YiI6ImF1dGgwfDA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJhdWQiOlsiaHR0cHM6Ly9kaWdpdGFsLnBhbmFzb25pYy5jb20vWG15NnhJWUlpdE14bmdqQjJySHZsbTZIU0RObmFNSngvYXBpL3YxLyIsImh0dHBzOi8vcGRwYXV0aGdsYi1hMS5wYW5hc29uaWMuYXV0aDAuY29tL3VzZXJpbmZvIl0sImlhdCI6MTczMTA1NzUzNywiZXhwIjoxNzMxMTQzOTM3LCJzY29wZSI6Im9wZW5pZCBjb21mb3J0Y2xvdWQuY29udHJvbCBhMncuY29udHJvbCBvZmZsaW5lX2FjY2VzcyIsImF6cCI6IlhteTZ4SVlJaXRNeG5nakIyckh2bG02SFNETm5hTUp4In0.lRofX6Mf6lXevfZU18tkCEfCoJqHeKIXBFnFo16iBeTT6Y7hVxqZXWFDtFNMnryZ78dhLmtXt2dR3A2aWjTeWFGv-mXKjy-5WvWO7SxhbIof3fQEz5yaEZTymH_stnl41vGTwjJ1dJdcPK064vmax0oV8xlsr20HhpDcGUSXMm_1as4WdkJqq9jKj92ys6J7f831OCPVQwbvOMqUYmEooMmewCBtkqaK5BFHq_J9yVwWSKYNRwM8kVkC-pDqWL9Qg8NM8XRM-VUb-SOugfoyaEeoKJTJJHq21jywii2a1Wz_t07dfywHXIkDbKt2aDR8PWCv1gNDHwnFTOsg1NbeWg'
+Comfort Cloud521325fb2dd486bf4831b47644317fca1731057425000Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkJqVVViNE9vazFrajlKWmd6SWQ4eSJ9.eyJodHRwczovL2RpZ2l0YWwucGFuYXNvbmljLmNvbSI6eyJsYXN0X2xvZ2luX3Byb3ZpZGVyIjoiYXV0aDAiLCJwZHBfdXNlcl9pZCI6IjA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJwcm92aWRlciI6IlBhbmFzb25pYyBJRCIsInNvY2lhbF9vbmx5IjpmYWxzZSwidXNlcl9jb3VudHJ5IjoiREUiLCJ1c2VyX2lkIjoiREVYMTAwNDI4NTYxIiwidXNlcl9zdGF0dXMiOiJ2YWxpZCJ9LCJpc3MiOiJodHRwczovL2F1dGhnbGIuZGlnaXRhbC5wYW5hc29uaWMuY29tLyIsInN1YiI6ImF1dGgwfDA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJhdWQiOlsiaHR0cHM6Ly9kaWdpdGFsLnBhbmFzb25pYy5jb20vWG15NnhJWUlpdE14bmdqQjJySHZsbTZIU0RObmFNSngvYXBpL3YxLyIsImh0dHBzOi8vcGRwYXV0aGdsYi1hMS5wYW5hc29uaWMuYXV0aDAuY29tL3VzZXJpbmZvIl0sImlhdCI6MTczMTA1NzUzNywiZXhwIjoxNzMxMTQzOTM3LCJzY29wZSI6Im9wZW5pZCBjb21mb3J0Y2xvdWQuY29udHJvbCBhMncuY29udHJvbCBvZmZsaW5lX2FjY2VzcyIsImF6cCI6IlhteTZ4SVlJaXRNeG5nakIyckh2bG02SFNETm5hTUp4In0.lRofX6Mf6lXevfZU18tkCEfCoJqHeKIXBFnFo16iBeTT6Y7hVxqZXWFDtFNMnryZ78dhLmtXt2dR3A2aWjTeWFGv-mXKjy-5WvWO7SxhbIof3fQEz5yaEZTymH_stnl41vGTwjJ1dJdcPK064vmax0oV8xlsr20HhpDcGUSXMm_1as4WdkJqq9jKj92ys6J7f831OCPVQwbvOMqUYmEooMmewCBtkqaK5BFHq_J9yVwWSKYNRwM8kVkC-pDqWL9Qg8NM8XRM-VUb-SOugfoyaEeoKJTJJHq21jywii2a1Wz_t07dfywHXIkDbKt2aDR8PWCv1gNDHwnFTOsg1NbeWg
+
+a0f4d583ecfc289ecafe37aedcd8f1f6ce52c6459fbfa0e017ac464c325ce2ba358
+
+
+>> print(timestamp_ms)
+1731059148000
+>>> print(timestamp)
+2024-11-08 10:45:48
+
+
+ */
+
+$timestamp = 1731059148;
+$token = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkJqVVViNE9vazFrajlKWmd6SWQ4eSJ9.eyJodHRwczovL2RpZ2l0YWwucGFuYXNvbmljLmNvbSI6eyJsYXN0X2xvZ2luX3Byb3ZpZGVyIjoiYXV0aDAiLCJwZHBfdXNlcl9pZCI6IjA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJwcm92aWRlciI6IlBhbmFzb25pYyBJRCIsInNvY2lhbF9vbmx5IjpmYWxzZSwidXNlcl9jb3VudHJ5IjoiREUiLCJ1c2VyX2lkIjoiREVYMTAwNDI4NTYxIiwidXNlcl9zdGF0dXMiOiJ2YWxpZCJ9LCJpc3MiOiJodHRwczovL2F1dGhnbGIuZGlnaXRhbC5wYW5hc29uaWMuY29tLyIsInN1YiI6ImF1dGgwfDA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJhdWQiOlsiaHR0cHM6Ly9kaWdpdGFsLnBhbmFzb25pYy5jb20vWG15NnhJWUlpdE14bmdqQjJySHZsbTZIU0RObmFNSngvYXBpL3YxLyIsImh0dHBzOi8vcGRwYXV0aGdsYi1hMS5wYW5hc29uaWMuYXV0aDAuY29tL3VzZXJpbmZvIl0sImlhdCI6MTczMTA1NzUzNywiZXhwIjoxNzMxMTQzOTM3LCJzY29wZSI6Im9wZW5pZCBjb21mb3J0Y2xvdWQuY29udHJvbCBhMncuY29udHJvbCBvZmZsaW5lX2FjY2VzcyIsImF6cCI6IlhteTZ4SVlJaXRNeG5nakIyckh2bG02SFNETm5hTUp4In0.lRofX6Mf6lXevfZU18tkCEfCoJqHeKIXBFnFo16iBeTT6Y7hVxqZXWFDtFNMnryZ78dhLmtXt2dR3A2aWjTeWFGv-mXKjy-5WvWO7SxhbIof3fQEz5yaEZTymH_stnl41vGTwjJ1dJdcPK064vmax0oV8xlsr20HhpDcGUSXMm_1as4WdkJqq9jKj92ys6J7f831OCPVQwbvOMqUYmEooMmewCBtkqaK5BFHq_J9yVwWSKYNRwM8kVkC-pDqWL9Qg8NM8XRM-VUb-SOugfoyaEeoKJTJJHq21jywii2a1Wz_t07dfywHXIkDbKt2aDR8PWCv1gNDHwnFTOsg1NbeWg';
+
+$components = [
+    'Comfort Cloud',
+    '521325fb2dd486bf4831b47644317fca',
+    strval($timestamp * 1000),
+    'Bearer ' . $token,
+];
+
+$buf = '';
+foreach ($components as $c) {
+    $buf .= mb_convert_encoding($c, 'ISO-8859-1', 'UTF-8');
+}
+echo $buf . PHP_EOL;
+
+$buf = mb_convert_encoding(implode('', $components), 'ISO-8859-1', 'UTF-8');
+$s = hash('sha256', implode('', $components));
+
+$c = substr($s, 0, 9) . 'cfc' . substr($s, 9);
+$x = 'Comfort Cloud521325fb2dd486bf4831b47644317fca1731059148000Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkJqVVViNE9vazFrajlKWmd6SWQ4eSJ9.eyJodHRwczovL2RpZ2l0YWwucGFuYXNvbmljLmNvbSI6eyJsYXN0X2xvZ2luX3Byb3ZpZGVyIjoiYXV0aDAiLCJwZHBfdXNlcl9pZCI6IjA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJwcm92aWRlciI6IlBhbmFzb25pYyBJRCIsInNvY2lhbF9vbmx5IjpmYWxzZSwidXNlcl9jb3VudHJ5IjoiREUiLCJ1c2VyX2lkIjoiREVYMTAwNDI4NTYxIiwidXNlcl9zdGF0dXMiOiJ2YWxpZCJ9LCJpc3MiOiJodHRwczovL2F1dGhnbGIuZGlnaXRhbC5wYW5hc29uaWMuY29tLyIsInN1YiI6ImF1dGgwfDA4Y2ViNGVkNDgxN2NmOWY2ZTg3YWJlYzIwM2NlMzYxYzA0ZDU0MDlkNzJjZTFlNjRjZWE4YWU1MzA2MjI2MjgiLCJhdWQiOlsiaHR0cHM6Ly9kaWdpdGFsLnBhbmFzb25pYy5jb20vWG15NnhJWUlpdE14bmdqQjJySHZsbTZIU0RObmFNSngvYXBpL3YxLyIsImh0dHBzOi8vcGRwYXV0aGdsYi1hMS5wYW5hc29uaWMuYXV0aDAuY29tL3VzZXJpbmZvIl0sImlhdCI6MTczMTA1NzUzNywiZXhwIjoxNzMxMTQzOTM3LCJzY29wZSI6Im9wZW5pZCBjb21mb3J0Y2xvdWQuY29udHJvbCBhMncuY29udHJvbCBvZmZsaW5lX2FjY2VzcyIsImF6cCI6IlhteTZ4SVlJaXRNeG5nakIyckh2bG02SFNETm5hTUp4In0.lRofX6Mf6lXevfZU18tkCEfCoJqHeKIXBFnFo16iBeTT6Y7hVxqZXWFDtFNMnryZ78dhLmtXt2dR3A2aWjTeWFGv-mXKjy-5WvWO7SxhbIof3fQEz5yaEZTymH_stnl41vGTwjJ1dJdcPK064vmax0oV8xlsr20HhpDcGUSXMm_1as4WdkJqq9jKj92ys6J7f831OCPVQwbvOMqUYmEooMmewCBtkqaK5BFHq_J9yVwWSKYNRwM8kVkC-pDqWL9Qg8NM8XRM-VUb-SOugfoyaEeoKJTJJHq21jywii2a1Wz_t07dfywHXIkDbKt2aDR8PWCv1gNDHwnFTOsg1NbeWg';
+
+//$s = hash('sha256', $buf);
+
+echo 'new="' . $c . '"' . PHP_EOL;
+
+echo 'org="a0f4d583ecfc289ecafe37aedcd8f1f6ce52c6459fbfa0e017ac464c325ce2ba358"' . PHP_EOL;
+
