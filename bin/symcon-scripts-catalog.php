@@ -5,7 +5,11 @@ declare(strict_types=1);
 // Statischer Katalog der gespiegelten Symcon-Scripts (nur aus den Dateien,
 // ohne Laufzeitdaten wie Name, Baum-Pfad, Ereignisse).
 //
-//   php symcon-scripts-catalog.php <spiegel-ordner> > katalog.md
+//   php symcon-scripts-catalog.php <spiegel-ordner> [<script-deployment-ordner>] > katalog.md
+//
+// Mit dem ScriptDeployment-Ordner (z. B. /space/symcon/script-deployment) werden
+// die Scripts der Pakete per Inhalt zugeordnet (Paket, Name, Ort aus
+// <paket>/clone/dictionary.json).
 //
 // Basis: __autoload.php -> "Basisfunktionen" (GetLocalConfig) -> *_HELPER.
 
@@ -15,6 +19,8 @@ if ($dir == '' || is_dir($dir) == false) {
     exit(1);
 }
 
+$deployDir = rtrim($argv[2] ?? '', '/');
+
 $files = glob($dir . '/*.ips.php');
 sort($files, SORT_NATURAL);
 
@@ -22,6 +28,35 @@ $src = [];
 foreach ($files as $f) {
     $id = (int) basename($f, '.ips.php');
     $src[$id] = (string) file_get_contents($f);
+}
+
+// Zuordnung zu ScriptDeployment-Paketen per Inhalt
+$deploy = [];   // id => [paket, name, ort]
+$deployCount = [];
+if ($deployDir != '' && is_dir($deployDir)) {
+    $norm = fn (string $c) => sha1(trim(str_replace("\r\n", "\n", $c)));
+    $byHash = [];
+    foreach ($src as $id => $code) {
+        $byHash[$norm($code)][] = $id;
+    }
+    foreach (glob($deployDir . '/*/clone/dictionary.json') as $dictFile) {
+        $pkg = basename(dirname(dirname($dictFile)));
+        $dict = @json_decode((string) file_get_contents($dictFile), true);
+        if ($dict == false) {
+            continue;
+        }
+        foreach ((array) ($dict['files'] ?? []) as $e) {
+            $fn = dirname($dictFile) . '/files/' . ($e['filename'] ?? '');
+            if (is_file($fn) == false) {
+                continue;
+            }
+            $ids = $byHash[$norm((string) file_get_contents($fn))] ?? [];
+            foreach ($ids as $id) {
+                $deploy[$id] = [$pkg, (string) ($e['name'] ?? ''), (string) ($e['location'] ?? ''), count($ids) > 1];
+            }
+            $deployCount[$pkg] = ($deployCount[$pkg] ?? 0) + (count($ids) > 0 ? 1 : 0);
+        }
+    }
 }
 
 // Code ohne Kommentare und Strings (für Funktionsaufrufe/IDs)
@@ -165,6 +200,13 @@ $out[] = '';
 $out[] = '- Scripts: ' . count($info) . ', Zeilen gesamt: ' . array_sum(array_column($info, 'lines'));
 $out[] = '- Einstieg: `__autoload.php` → Basisfunktionen ' . ($baseID != 0 ? $baseID : '?') . ' (`GetLocalConfig()`)';
 $out[] = '- Scripts mit eigenen Funktionen: ' . count($libIDs);
+if ($deployDir != '') {
+    $parts = [];
+    foreach ($deployCount as $pkg => $n) {
+        $parts[] = $pkg . ' ' . $n;
+    }
+    $out[] = '- Per Inhalt ScriptDeployment-Paketen zugeordnet: ' . count($deploy) . ' (' . implode(', ', $parts) . '); übrige = lokale Scripts (Ereignis-/Aktions-, Probier-Scripts …) oder vom Paket abweichend';
+}
 $out[] = '';
 
 $out[] = '## Helfer (aus `GetLocalConfig`)';
@@ -183,6 +225,9 @@ $out[] = 'Verwendung = Anzahl anderer Scripts, die die Funktion aufrufen (ohne d
 $out[] = '';
 foreach ($libIDs as $lid) {
     $name = $helperByID[$lid] ?? ($lid == $baseID ? 'Basisfunktionen' : '');
+    if (isset($deploy[$lid])) {
+        $name .= ($name != '' ? ' – ' : '') . $deploy[$lid][1] . ' (' . $deploy[$lid][0] . ')';
+    }
     $out[] = '### ' . $lid . ($name != '' ? ' – ' . $name : '');
     $out[] = '';
     $parts = [];
@@ -216,12 +261,14 @@ $out[] = '## Alle Scripts';
 $out[] = '';
 $out[] = 'Spalten: Helfer = eingebundene `*_HELPER`; Konfig = weitere `GetLocalConfig`-Idents; `$_IPS` = verwendete Schlüssel (Hinweis auf Auslöser); IDs = Zahlen 10000–59999 im Code (vermutlich Objekt-IDs); Sem = `IPS_SemaphoreEnter`; Ausg = `echo`/`print_r`/`var_dump`.';
 $out[] = '';
-$out[] = '| ID | Zeilen | Hinweis | Helfer | Konfig | `$_IPS` | Fkt | IDs | Sem | Ausg |';
-$out[] = '|---|---|---|---|---|---|---|---|---|---|';
+$out[] = '| ID | Paket | Name / Ort | Zeilen | Hinweis | Helfer | Konfig | `$_IPS` | Fkt | IDs | Sem | Ausg |';
+$out[] = '|---|---|---|---|---|---|---|---|---|---|---|---|';
 foreach ($info as $id => $i) {
     $short = array_map(fn ($h) => preg_replace('/_HELPER$/', '', $h), $i['helpers']);
     $hint = str_replace('|', '\\|', (preg_match('/^.{0,50}/u', $i['hint'], $hm) === 1 && $hm[0] != $i['hint'] ? $hm[0] . '…' : $i['hint']));
-    $out[] = '| ' . $id . ' | ' . $i['lines'] . ' | ' . $hint . ' | ' . implode(', ', $short) . ' | ' . str_replace('|', '\\|', implode(', ', $i['config'])) . ' | ' . implode(', ', $i['ips']) . ' | ' . count($i['funcs']) . ' | ' . $fmtIDs($i['ids'], 6) . ' | ' . ($i['sema'] ? 'x' : '') . ' | ' . ($i['echo'] ? 'x' : '') . ' |';
+    $d = $deploy[$id] ?? null;
+    $dName = $d != null ? str_replace('|', '\\|', $d[1] . ' · ' . str_replace('Scripte\\', '', $d[2])) . ($d[3] ? ' (mehrdeutig)' : '') : '';
+    $out[] = '| ' . $id . ' | ' . ($d[0] ?? '') . ' | ' . $dName . ' | ' . $i['lines'] . ' | ' . $hint . ' | ' . implode(', ', $short) . ' | ' . str_replace('|', '\\|', implode(', ', $i['config'])) . ' | ' . implode(', ', $i['ips']) . ' | ' . count($i['funcs']) . ' | ' . $fmtIDs($i['ids'], 6) . ' | ' . ($i['sema'] ? 'x' : '') . ' | ' . ($i['echo'] ? 'x' : '') . ' |';
 }
 $out[] = '';
 
