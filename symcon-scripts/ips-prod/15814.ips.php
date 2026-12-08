@@ -85,14 +85,16 @@ function HM_GetInstanceForChannel($instID, $channel)
     $search = $addr . ':' . $channel;
     $ret = false;
     $instIDs = IPS_GetInstanceListByModuleID('{EE4A81C6-5C90-4DB7-AD2F-F6BBD521412E}');  // HomeMatic
-    foreach ($instIDs as $instID) {
-        $a = IPS_GetProperty($instID, 'Address');
-        if (IPS_GetProperty($instID, 'Address') == $search) {
-            $ret = $instID;
+    foreach ($instIDs as $id) {
+        if (IPS_GetProperty($id, 'Address') == $search) {
+            $ret = $id;
             break;
         }
     }
-    return $instID;
+    if ($ret === false) {
+        IPS_LogMessage(__FUNCTION__, 'no instance for ' . $search . ' (' . HM_PrintTarget($instID) . ')');
+    }
+    return $ret;
 }
 
 function HM_PrintTarget($instID)
@@ -553,12 +555,12 @@ function HM_ThermoSetWindowState($instID, $state)
         case 'HmIP-WTH-1':
         case 'HmIP-WTH-2':
             $time_start = microtime(true);
-            $r = @HM_WriteValueInteger($target, 'WINDOW_STATE', $state);
+            $r = @HM_WriteValueInteger($chan1, 'WINDOW_STATE', $state);
             $duration = round(microtime(true) - $time_start, 2);
             if ($r == false) {
                 // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . ') failed after ' . $duration . 's' . PHP_EOL;
                 $n = HM_PauseWrites();
-                IPS_LogMessage(__FUNCTION__, 'HM_WriteValueInteger(' . HM_PrintTarget($chan1) . '\\WINDOW_STATE, $state) failed after ' . $duration . 's, paused ' . $n . 's');
+                IPS_LogMessage(__FUNCTION__, 'HM_WriteValueInteger(' . HM_PrintTarget($chan1) . '\\WINDOW_STATE, ' . $state . ') failed after ' . $duration . 's, paused ' . $n . 's');
             }
             break;
         default:
@@ -624,7 +626,7 @@ function HM_ShutterMove($instID, $level)
     }
     $c_level = $level * 0.01;
     $time_start = microtime(true);
-    $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan4), $level);
+    $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan4), $c_level);
     $duration = round(microtime(true) - $time_start, 2);
     if ($r == false) {
         // echo __FUNCTION__ . '(' . HM_PrintTarget($chan4) . ') failed after ' . $duration . 's' . PHP_EOL;
@@ -835,7 +837,7 @@ function DeviceRequest(int $objID, string $value, string &$msg)
                 }
                 break;
             case VARIABLETYPE_STRING:
-                $action_ok = @SetValue($value);
+                $action_ok = @SetValueString($objID, $value);
                 $msg .= '\'' . $value . '\'';
         }
     } else {
