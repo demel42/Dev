@@ -1,6 +1,6 @@
 # Symcon-Scripts (Spiegel)
 
-Kopie der Symcon-Scripts (`/var/lib/symcon/scripts/*.ips.php`, nur oberste Ebene, dazu `__autoload.php`) je Rechner unter `<hostname>/`.
+Kopie der Symcon-Scripts (`/var/lib/symcon/scripts/*.ips.php` und Ablaufpläne `*.ips.json`, nur oberste Ebene, dazu `__autoload.php`) je Rechner unter `<hostname>/`.
 Die Scripts selbst sind nicht versioniert; dieser Spiegel ist die Historie.
 
 - Aktualisieren: `~/Dev/bin/symcon-scripts-sync.sh ["Commit-Message"]` – kopiert und committet (kein Push).
@@ -8,7 +8,7 @@ Die Scripts selbst sind nicht versioniert; dieser Spiegel ist die Historie.
 - **Ändern eines Scripts**: Benutzer schließt es vorher im Editor der Konsole (ein offener Editor überschreibt die Datei beim Ausführen/Speichern mit dem alten Stand; kein Reload, nur Schließen und neu Öffnen). Kopie im Scratchpad bearbeiten, `php -l`, `cat kopie > datei` (Verzeichnis für `claude` nur `r-x`, Dateien `rw-`). Symcon übernimmt die Änderung sofort.
 - Testscript: 46344 („Claude review“ / „test“).
 - Enthält Zugangsdaten im Klartext → nur in diesem privaten Repo.
-- Nicht gespiegelt: Ablaufpläne (`*.ips.json`), Unterverzeichnisse (`jpgraph/`, `deleted/`), `__generated.inc.php`.
+- Nicht gespiegelt: Unterverzeichnisse (`jpgraph/`, `deleted/`), `__generated.inc.php`.
 - Katalog (statisch, nur aus den Dateien): `php ~/Dev/bin/symcon-scripts-catalog.php ~/Dev/symcon-scripts/<hostname> /space/symcon/script-deployment > ~/Dev/symcon-scripts/katalog-<hostname>.md` – Paket/Name/Ort aus ScriptDeployment (per Inhalt zugeordnet), Helfer, Funktionen samt Verwendung, Script-Aufrufe, IDs je Script. Name, Baum-Pfad, Ereignisse folgen mit MCP-Zugang (ips-prod ab Symcon 9.1).
 - Reviews: `~/Dev/reviews/scripts/`.
 

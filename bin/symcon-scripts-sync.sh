@@ -1,5 +1,5 @@
 #!/bin/bash
-# Spiegelt die Symcon-Scripts (*.ips.php direkt im Scripts-Ordner, dazu __autoload.php) nach
+# Spiegelt die Symcon-Scripts (*.ips.php und Ablaufpläne *.ips.json direkt im Scripts-Ordner, dazu __autoload.php) nach
 # ~/Dev/symcon-scripts/<hostname>/ und committet Änderungen.
 #
 #   symcon-scripts-sync.sh [Commit-Message]
@@ -16,9 +16,9 @@ MSG="${1:-Scripts $(hostname): Stand $(date '+%d.%m.%Y %H:%M')}"
 
 mkdir -p "$DST"
 
-# nur *.ips.php der obersten Ebene (+ __autoload.php als Einstieg), Rechte/Besitzer nicht übernehmen
+# nur *.ips.php und *.ips.json der obersten Ebene (+ __autoload.php als Einstieg), Rechte/Besitzer nicht übernehmen
 rsync -rt --delete --no-perms --no-owner --no-group --chmod=F644 \
-    --include='*.ips.php' --include='__autoload.php' --exclude='*' \
+    --include='*.ips.php' --include='*.ips.json' --include='__autoload.php' --exclude='*' \
     "$SRC/" "$DST/"
 
 cd "$REPO"
