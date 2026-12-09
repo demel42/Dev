@@ -1,0 +1,681 @@
+{
+    "strategy": {
+        "execution": 0,
+        "error": 3,
+        "errorRetries": 1
+    },
+    "actions": [
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 11553
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 31848
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 10085
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 39660
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 49912
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 31938
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 43677
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 52904
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 45747
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 48476
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 10074
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 23940
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 52669
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 54112
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 36398
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 57448
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 20994
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 14045
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 42756
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 28881
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 51578
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 44350
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 14901
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 40786
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 44364
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 28556
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 32157
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 24852
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 12882
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 21495
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
+                "TARGET": 13244
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 59589
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 21246
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 47338
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 49097
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 45491
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 26849
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 21753
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 32388
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 20417
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 12823
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 29491
+            }
+        },
+        {
+            "actionID": "{8890EA75-8C45-E218-27F5-345E11E3666C}",
+            "parameters": {
+                "DURATION": 500,
+                "UNIT": 1,
+                "TARGET": -1
+            }
+        }
+    ]
+}
