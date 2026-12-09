@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 require_once IPS_GetScriptFile(GetLocalConfig('GLOBAL_HELPER'));
 
-$TEST_MODE = true;        // true: nur ausgeben, nichts anlegen
+$TEST_MODE = false;       // true: nur ausgeben, nichts anlegen
 $TARGET_PARENT = 15677;   // Kategorie „Claude review“
 
 // Gruppe => generischer Befehl (Stand 46313/41273 vom 09.12.2026)
