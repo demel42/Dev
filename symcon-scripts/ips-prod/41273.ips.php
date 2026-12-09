@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 require_once IPS_GetScriptFile(GetLocalConfig('GLOBAL_HELPER'));
-require_once IPS_GetScriptFile(GetLocalConfig('DEVICEGROUP_HELPER'));
 
 $scriptName = IPS_GetName($_IPS['SELF']) . '(' . $_IPS['SELF'] . ')';
 $scriptInfo = IPS_GetName(IPS_GetParent($_IPS['SELF'])) . '\\' . IPS_GetName($_IPS['SELF']);
@@ -15,7 +14,7 @@ if ($_IPS['SENDER'] == 'Variable') {
     $msg = '';
     if ($state) {
         Notice_TriggerRule(54532, 'CO-Melder (Wohnzimmer) hat ausgelöst', $name, 'alert', []);
-        RunDeviceGroup(28927, 'moveup');
+        IPS_RunScript(59964); // Ablaufplan „Gruppe Rolladen öffnen“
         SMTP_SendMail(24332, 'CO-Melder (Wohnzimmer) hat ausgelöst', 'Auslösung von: ' . $name);
         $msg = ' => ausgelöst';
     }
