@@ -14,7 +14,6 @@ if (function_exists('GetLocalConfig') == false) {
             'EVENT_HELPER'              => 26218,
             'INVENTORY_HELPER'          => 31726,
             'SECURITY_HELPER'           => 45320,
-            'DEVICEGROUP_HELPER'        => 47701,
             'IMAP_HELPER'               => 35032,
             'JPGRAPH_HELPER'            => 46763,
         ];
