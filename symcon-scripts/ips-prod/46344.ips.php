@@ -20,6 +20,13 @@ $groups = [
     28927 => 'moveup',
 ];
 
+// Kombinierte Ablaufpläne: mehrere Gruppen nacheinander in einem Plan (gegen parallele
+// Funklast); Reihenfolge = Reihenfolge der Schaltung
+$combined = [
+    'Alarm Rauchmelder' => [[23621, 'on'], [50641, 'on'], [13501, 'on'], [28927, 'moveup']],
+];
+$combinedSuffix = ['(ein)', '(aus)'];
+
 // zu jedem Befehl wird auch ein Ablaufplan für die Gegenrichtung erzeugt
 $opposite = ['on' => 'off', 'moveup' => 'movedown'];
 
@@ -148,26 +155,34 @@ function BuildStep(int $objID, string $cmd, string &$info)
     return $step;
 }
 
-$jobs = [];
+$jobs = [];   // [Name des Ablaufplans, [[Gruppe, Befehl], …]]
 foreach ($groups as $grpID => $cmd) {
-    $jobs[] = [$grpID, $cmd];
+    $grpName = IPS_ObjectExists($grpID) ? IPS_GetName($grpID) : (string) $grpID;
+    $jobs[] = ['Gruppe ' . $grpName . ' (' . $cmd . ')', [[$grpID, $cmd]]];
     if (isset($opposite[$cmd])) {
-        $jobs[] = [$grpID, $opposite[$cmd]];
+        $jobs[] = ['Gruppe ' . $grpName . ' (' . $opposite[$cmd] . ')', [[$grpID, $opposite[$cmd]]]];
     }
+}
+foreach ($combined as $name => $parts) {
+    $jobs[] = [$name . ' ' . $combinedSuffix[0], $parts];
+    $back = [];
+    foreach ($parts as [$grpID, $cmd]) {
+        $back[] = [$grpID, $opposite[$cmd] ?? $cmd];
+    }
+    $jobs[] = [$name . ' ' . $combinedSuffix[1], $back];
 }
 
 $errors = 0;
-foreach ($jobs as [$grpID, $cmd]) {
+foreach ($jobs as [$flowName, $parts]) {
+    echo '=== ' . $flowName . PHP_EOL;
+    $steps = [];
+    foreach ($parts as [$grpID, $cmd]) {
     if (IPS_ObjectExists($grpID) == false) {
         echo '!! Gruppe ' . $grpID . ' existiert nicht' . PHP_EOL;
         $errors++;
         continue;
     }
-    $grpName = IPS_GetName($grpID);
-    $flowName = 'Gruppe ' . $grpName . ' (' . $cmd . ')';
-    echo '=== ' . $flowName . ' – Gruppe ' . $grpID . PHP_EOL;
-
-    $steps = [];
+    echo '  -- Gruppe ' . IPS_GetName($grpID) . ' (' . $grpID . '): ' . $cmd . PHP_EOL;
     foreach (IPS_GetChildrenIDs($grpID) as $chldID) {
         $objID = $chldID;
         if (IPS_GetObject($chldID)['ObjectType'] == OBJECTTYPE_LINK) {
@@ -185,6 +200,7 @@ foreach ($jobs as [$grpID, $cmd]) {
             echo '   !!  ' . $info . ': ' . $r . PHP_EOL;
             $errors++;
         }
+    }
     }
 
     $content = [
