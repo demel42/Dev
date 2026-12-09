@@ -6,12 +6,16 @@ declare(strict_types=1);
 // Seit Modulversion 1.4 stehen die Aktionen in „time_definitions“; „actions“ ist ein Rest
 // der Migration (enthält z. T. noch PHP-Code mit ExecuteDeviceRequest) und wird nicht ausgeführt.
 
-$TEST_MODE = true;   // true: nur anzeigen, nichts ändern
+$TEST_MODE = false;  // true: nur anzeigen, nichts ändern
+$ONLY = [57502];      // nur diese Instanzen (leer = alle); 57502 = Test-Kopie
 
 $moduleID = '{A7DF41FE-B7D0-391E-5D9C-10F3659F06AC}'; // SwitchtimeDetermination
 
 $n = 0;
 foreach (IPS_GetInstanceListByModuleID($moduleID) as $instID) {
+    if ($ONLY != [] && in_array($instID, $ONLY) == false) {
+        continue;
+    }
     $old = (string) IPS_GetProperty($instID, 'actions');
     $actions = @json_decode($old, true);
     $cnt = is_array($actions) ? count($actions) : -1;
