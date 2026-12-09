@@ -88,13 +88,22 @@ function BuildStep(int $objID, string $cmd, string &$info)
         }
         $instID = $objID;
         $ident = 'STATE';
+        $step = null;
         if (@IPS_GetObjectIDByIdent($ident, $instID) == false) {
             $chanID = HM_GetInstanceForChannel($objID, $dimmerTypes[$type]);
             if ($chanID !== false && @IPS_GetObjectIDByIdent($ident, $chanID) != false) {
                 $instID = $chanID;
+            } elseif ($chanID !== false && @IPS_GetObjectIDByIdent('LEVEL', $chanID) != false) {
+                // Ersatz: kein STATE vorhanden → LEVEL am Dimmer-Kanal
+                $instID = $chanID;
+                $ident = 'LEVEL';
+                $info .= ' (Ersatz LEVEL, kein STATE)';
+                $step = MakeStep($instID, $ident, ACT_VALUE_PERCENT, ['PERCENT_VALUE' => $cmd == 'on' ? 100 : 0]);
             }
         }
-        $step = MakeStep($instID, $ident, ACT_VALUE_BOOL, ['VALUE' => $cmd == 'on']);
+        if ($step === null) {
+            $step = MakeStep($instID, $ident, ACT_VALUE_BOOL, ['VALUE' => $cmd == 'on']);
+        }
     } elseif (in_array($type, $shutterTypes)) {
         $map = ['moveup' => 100, 'movedown' => 0];
         if (isset($map[$cmd]) == false) {
@@ -119,6 +128,9 @@ function BuildStep(int $objID, string $cmd, string &$info)
         return 'Variable ' . $varID . ' hat keine Aktion';
     }
     $info .= ' → ' . $instID . '\\' . $ident;
+    $inner = json_decode($step['parameters']['ACTION'], true);
+    $params = $inner['parameters'] + ['TARGET' => $varID, 'PARENT' => $_IPS['SELF'], 'ENVIRONMENT' => 'FlowScript'];
+    $info .= PHP_EOL . '         = ' . trim(IPS_GetActionReadableCode($inner['actionID'], $params));
     return $step;
 }
 
@@ -157,7 +169,7 @@ foreach ($groups as $grpID => $cmd) {
     $json = json_encode($content, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
     if ($TEST_MODE) {
-        echo $json . PHP_EOL;
+        echo '   (' . count($steps) . ' Schritte)' . PHP_EOL;
         continue;
     }
     if (count($steps) == 0) {
