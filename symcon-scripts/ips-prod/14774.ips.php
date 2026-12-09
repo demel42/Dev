@@ -7,7 +7,7 @@ declare(strict_types=1);
 // der Migration (enthält z. T. noch PHP-Code mit ExecuteDeviceRequest) und wird nicht ausgeführt.
 
 $TEST_MODE = false;  // true: nur anzeigen, nichts ändern
-$ONLY = [57502];      // nur diese Instanzen (leer = alle); 57502 = Test-Kopie
+$ONLY = [];           // nur diese Instanzen (leer = alle); 57502 (Test-Kopie) bereits erledigt
 
 $moduleID = '{A7DF41FE-B7D0-391E-5D9C-10F3659F06AC}'; // SwitchtimeDetermination
 
