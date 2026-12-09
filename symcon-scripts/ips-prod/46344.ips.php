@@ -25,7 +25,10 @@ $groups = [
 $combined = [
     'Alarm Rauchmelder' => [[23621, 'on'], [50641, 'on'], [13501, 'on'], [28927, 'moveup']],
 ];
-$combinedSuffix = ['(ein)', '(aus)'];
+$combinedSuffix = ['an', 'aus'];
+
+// Bezeichnung der Richtung im Namen des Ablaufplans
+$label = ['on' => 'an', 'off' => 'aus', 'moveup' => 'öffnen', 'movedown' => 'schließen'];
 
 // zu jedem Befehl wird auch ein Ablaufplan für die Gegenrichtung erzeugt
 $opposite = ['on' => 'off', 'moveup' => 'movedown'];
@@ -158,22 +161,26 @@ function BuildStep(int $objID, string $cmd, string &$info)
 $jobs = [];   // [Name des Ablaufplans, [[Gruppe, Befehl], …]]
 foreach ($groups as $grpID => $cmd) {
     $grpName = IPS_ObjectExists($grpID) ? IPS_GetName($grpID) : (string) $grpID;
-    $jobs[] = ['Gruppe ' . $grpName . ' (' . $cmd . ')', [[$grpID, $cmd]]];
+    $cmds = [$cmd];
     if (isset($opposite[$cmd])) {
-        $jobs[] = ['Gruppe ' . $grpName . ' (' . $opposite[$cmd] . ')', [[$grpID, $opposite[$cmd]]]];
+        $cmds[] = $opposite[$cmd];
+    }
+    foreach ($cmds as $c) {
+        // dritter Eintrag: alter Name (vor der Umbenennung am 09.12.2026)
+        $jobs[] = ['Gruppe ' . $grpName . ' ' . ($label[$c] ?? $c), [[$grpID, $c]], 'Gruppe ' . $grpName . ' (' . $c . ')'];
     }
 }
 foreach ($combined as $name => $parts) {
-    $jobs[] = [$name . ' ' . $combinedSuffix[0], $parts];
+    $jobs[] = [$name . ' ' . $combinedSuffix[0], $parts, ''];
     $back = [];
     foreach ($parts as [$grpID, $cmd]) {
         $back[] = [$grpID, $opposite[$cmd] ?? $cmd];
     }
-    $jobs[] = [$name . ' ' . $combinedSuffix[1], $back];
+    $jobs[] = [$name . ' ' . $combinedSuffix[1], $back, ''];
 }
 
 $errors = 0;
-foreach ($jobs as [$flowName, $parts]) {
+foreach ($jobs as [$flowName, $parts, $oldName]) {
     echo '=== ' . $flowName . PHP_EOL;
     $steps = [];
     foreach ($parts as [$grpID, $cmd]) {
@@ -218,6 +225,13 @@ foreach ($jobs as [$flowName, $parts]) {
         continue;
     }
     $flowID = @IPS_GetObjectIDByName($flowName, $TARGET_PARENT);
+    if ($flowID == false && $oldName != '') {
+        $flowID = @IPS_GetObjectIDByName($oldName, $TARGET_PARENT);
+        if ($flowID != false) {
+            IPS_SetName($flowID, $flowName);
+            echo '   umbenannt: ' . $flowID . ' (vorher „' . $oldName . '“)' . PHP_EOL;
+        }
+    }
     if ($flowID == false) {
         $flowID = IPS_CreateScript(1);
         IPS_SetName($flowID, $flowName);
