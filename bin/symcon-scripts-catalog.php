@@ -21,6 +21,17 @@ if ($dir == '' || is_dir($dir) == false) {
 
 $deployDir = rtrim($argv[2] ?? '', '/');
 
+// Scripts unter der Kategorie „Test“ (test-<hostname>.txt neben dem Spiegel-Ordner)
+$testIDs = [];
+$testFile = dirname($dir) . '/test-' . basename($dir) . '.txt';
+if (is_file($testFile)) {
+    foreach (file($testFile) as $l) {
+        if (preg_match('/^\s*(\d+)\s*$/', $l, $m) === 1) {
+            $testIDs[(int) $m[1]] = true;
+        }
+    }
+}
+
 $files = glob($dir . '/*.ips.php');
 sort($files, SORT_NATURAL);
 
@@ -205,6 +216,7 @@ if ($deployDir != '') {
     foreach ($deployCount as $pkg => $n) {
         $parts[] = $pkg . ' ' . $n;
     }
+    $out[] = '- Unter Kategorie „Test“ (nicht produktiv, nicht prüfen): ' . count(array_intersect_key($testIDs, $info)) . ' (Spalte „Test“ = T; Liste: `' . basename($testFile) . '`)';
     $out[] = '- Per Inhalt ScriptDeployment-Paketen zugeordnet: ' . count($deploy) . ' (' . implode(', ', $parts) . '); übrige = lokale Scripts (Ereignis-/Aktions-, Probier-Scripts …) oder vom Paket abweichend';
 }
 $out[] = '';
@@ -261,14 +273,14 @@ $out[] = '## Alle Scripts';
 $out[] = '';
 $out[] = 'Spalten: Helfer = eingebundene `*_HELPER`; Konfig = weitere `GetLocalConfig`-Idents; `$_IPS` = verwendete Schlüssel (Hinweis auf Auslöser); IDs = Zahlen 10000–59999 im Code (vermutlich Objekt-IDs); Sem = `IPS_SemaphoreEnter`; Ausg = `echo`/`print_r`/`var_dump`.';
 $out[] = '';
-$out[] = '| ID | Paket | Name / Ort | Zeilen | Hinweis | Helfer | Konfig | `$_IPS` | Fkt | IDs | Sem | Ausg |';
-$out[] = '|---|---|---|---|---|---|---|---|---|---|---|---|';
+$out[] = '| ID | Test | Paket | Name / Ort | Zeilen | Hinweis | Helfer | Konfig | `$_IPS` | Fkt | IDs | Sem | Ausg |';
+$out[] = '|---|---|---|---|---|---|---|---|---|---|---|---|---|';
 foreach ($info as $id => $i) {
     $short = array_map(fn ($h) => preg_replace('/_HELPER$/', '', $h), $i['helpers']);
     $hint = str_replace('|', '\\|', (preg_match('/^.{0,50}/u', $i['hint'], $hm) === 1 && $hm[0] != $i['hint'] ? $hm[0] . '…' : $i['hint']));
     $d = $deploy[$id] ?? null;
     $dName = $d != null ? str_replace('|', '\\|', $d[1] . ' · ' . str_replace('Scripte\\', '', $d[2])) . ($d[3] ? ' (mehrdeutig)' : '') : '';
-    $out[] = '| ' . $id . ' | ' . ($d[0] ?? '') . ' | ' . $dName . ' | ' . $i['lines'] . ' | ' . $hint . ' | ' . implode(', ', $short) . ' | ' . str_replace('|', '\\|', implode(', ', $i['config'])) . ' | ' . implode(', ', $i['ips']) . ' | ' . count($i['funcs']) . ' | ' . $fmtIDs($i['ids'], 6) . ' | ' . ($i['sema'] ? 'x' : '') . ' | ' . ($i['echo'] ? 'x' : '') . ' |';
+    $out[] = '| ' . $id . ' | ' . (isset($testIDs[$id]) ? 'T' : '') . ' | ' . ($d[0] ?? '') . ' | ' . $dName . ' | ' . $i['lines'] . ' | ' . $hint . ' | ' . implode(', ', $short) . ' | ' . str_replace('|', '\\|', implode(', ', $i['config'])) . ' | ' . implode(', ', $i['ips']) . ' | ' . count($i['funcs']) . ' | ' . $fmtIDs($i['ids'], 6) . ' | ' . ($i['sema'] ? 'x' : '') . ' | ' . ($i['echo'] ? 'x' : '') . ' |';
 }
 $out[] = '';
 

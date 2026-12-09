@@ -10,6 +10,7 @@ Die Scripts selbst sind nicht versioniert; dieser Spiegel ist die Historie.
 - Enthält Zugangsdaten im Klartext → nur in diesem privaten Repo.
 - Nicht gespiegelt: Unterverzeichnisse (`jpgraph/`, `deleted/`), `__generated.inc.php`.
 - Katalog (statisch, nur aus den Dateien): `php ~/Dev/bin/symcon-scripts-catalog.php ~/Dev/symcon-scripts/<hostname> /space/symcon/script-deployment > ~/Dev/symcon-scripts/katalog-<hostname>.md` – Paket/Name/Ort aus ScriptDeployment (per Inhalt zugeordnet), Helfer, Funktionen samt Verwendung, Script-Aufrufe, IDs je Script. Name, Baum-Pfad, Ereignisse folgen mit MCP-Zugang (ips-prod ab Symcon 9.1).
+- Test-Scripts (Kategorie 24369, nicht prüfen): `~/Dev/bin/symcon-scripts-testlist.py > ~/Dev/symcon-scripts/test-<hostname>.txt` (liest nur die Baumstruktur aus `settings.json`); der Katalog kennzeichnet sie (Spalte „Test“). Vor Katalog/Analyse neu erzeugen.
 - Reviews: `~/Dev/reviews/scripts/`.
 
 ## Regeln
