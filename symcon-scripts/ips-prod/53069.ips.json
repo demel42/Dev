@@ -1,0 +1,16 @@
+{
+    "strategy": {
+        "execution": 0,
+        "error": 0,
+        "errorRetries": 0
+    },
+    "actions": [
+        {
+            "actionID": "{FCE37F48-DA3F-45DD-AC77-71343792CC2D}",
+            "parameters": {
+                "VALUE": 0,
+                "TARGET": 46109
+            }
+        }
+    ]
+}

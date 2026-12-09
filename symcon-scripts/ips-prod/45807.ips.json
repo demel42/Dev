@@ -1,0 +1,16 @@
+{
+    "strategy": {
+        "execution": 0,
+        "error": 0,
+        "errorRetries": 0
+    },
+    "actions": [
+        {
+            "actionID": "{75C67945-BE11-5965-C569-602D43F84269}",
+            "parameters": {
+                "VALUE": false,
+                "TARGET": 25655
+            }
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "strategy": {
+        "execution": 0,
+        "error": 0,
+        "errorRetries": 0
+    },
+    "actions": [
+        {
+            "actionID": "{FCE37F48-DA3F-45DD-AC77-71343792CC2D}",
+            "parameters": {
+                "VALUE": false,
+                "TARGET": 21067
+            }
+        },
+        {
+            "actionID": "{FCE37F48-DA3F-45DD-AC77-71343792CC2D}",
+            "parameters": {
+                "VALUE": false,
+                "TARGET": 42241
+            }
+        },
+        {
+            "actionID": "{FCE37F48-DA3F-45DD-AC77-71343792CC2D}",
+            "parameters": {
+                "VALUE": false,
+                "TARGET": 38239
+            }
+        }
+    ]
+}

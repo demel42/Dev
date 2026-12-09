@@ -1,0 +1,17 @@
+{
+    "strategy": {
+        "execution": 0,
+        "error": 1,
+        "errorRetries": 0
+    },
+    "actions": [
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "STATE",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":true}}",
+                "TARGET": 50089
+            }
+        }
+    ]
+}

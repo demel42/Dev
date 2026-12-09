@@ -1,0 +1,17 @@
+{
+    "strategy": {
+        "execution": 0,
+        "error": 1,
+        "errorRetries": 0
+    },
+    "actions": [
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "LEVEL",
+                "ACTION": "{\"actionID\":\"{F25466DC-917D-4D81-979F-82494B559340}\",\"parameters\":{\"PERCENT_VALUE\":80}}",
+                "TARGET": 39660
+            }
+        }
+    ]
+}

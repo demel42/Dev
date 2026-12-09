@@ -1,0 +1,95 @@
+{
+    "strategy": {
+        "execution": 0,
+        "error": 0,
+        "errorRetries": 0
+    },
+    "actions": [
+        {
+            "actionID": "{257DBB55-AC69-496E-029A-7F9FA068D60B}",
+            "parameters": {
+                "CONDITION": "[{\"id\":0,\"parentID\":0,\"operation\":0,\"rules\":{\"variable\":[{\"id\":0,\"variableID\":58038,\"comparison\":0,\"value\":false,\"type\":0}],\"date\":[],\"time\":[],\"dayOfTheWeek\":[]}}]",
+                "TARGET": -1,
+                "ACTIONS": [
+                    {
+                        "actionID": "{897EEE0C-2707-6508-397F-C3A1333FAD44}",
+                        "parameters": {
+                            "ACTIVE": true,
+                            "TARGET": 18171
+                        }
+                    },
+                    {
+                        "actionID": "{E9CC54F3-19B5-E3E2-B6BC-A02065C1FC85}",
+                        "parameters": {
+                            "VARIABLE": 52254,
+                            "NOTICE_BASE": 25019,
+                            "SUCCEED_LOG": "{LOCATION1} ({LOCATION2}) => {VALUE}",
+                            "FAILURE_LOG": "Fehler: {LOCATION1} ({LOCATION2}) => {VALUE} fehlgeschlagen",
+                            "TARGET": 39923
+                        }
+                    },
+                    {
+                        "actionID": "{897EEE0C-2707-6508-397F-C3A1333FAD44}",
+                        "parameters": {
+                            "ACTIVE": true,
+                            "TARGET": 39260
+                        }
+                    },
+                    {
+                        "actionID": "{E9CC54F3-19B5-E3E2-B6BC-A02065C1FC85}",
+                        "parameters": {
+                            "VARIABLE": 23819,
+                            "NOTICE_BASE": 25019,
+                            "SUCCEED_LOG": "{LOCATION1} ({LOCATION2}) => {VALUE}",
+                            "FAILURE_LOG": "Fehler: {LOCATION1} ({LOCATION2}) => {VALUE} fehlgeschlagen",
+                            "TARGET": 35826
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "actionID": "{257DBB55-AC69-496E-029A-7F9FA068D60B}",
+            "parameters": {
+                "CONDITION": "[{\"id\":0,\"parentID\":0,\"operation\":0,\"rules\":{\"variable\":[{\"id\":0,\"variableID\":58038,\"comparison\":0,\"value\":true,\"type\":0}],\"date\":[],\"time\":[],\"dayOfTheWeek\":[]}}]",
+                "TARGET": -1,
+                "ACTIONS": [
+                    {
+                        "actionID": "{897EEE0C-2707-6508-397F-C3A1333FAD44}",
+                        "parameters": {
+                            "ACTIVE": false,
+                            "TARGET": 18171
+                        }
+                    },
+                    {
+                        "actionID": "{E9CC54F3-19B5-E3E2-B6BC-A02065C1FC85}",
+                        "parameters": {
+                            "VARIABLE": 37710,
+                            "NOTICE_BASE": 25019,
+                            "SUCCEED_LOG": "{LOCATION1} ({LOCATION2}) => {VALUE}",
+                            "FAILURE_LOG": "Fehler: {LOCATION1} ({LOCATION2}) => {VALUE} fehlgeschlagen",
+                            "TARGET": 39923
+                        }
+                    },
+                    {
+                        "actionID": "{897EEE0C-2707-6508-397F-C3A1333FAD44}",
+                        "parameters": {
+                            "ACTIVE": false,
+                            "TARGET": 39260
+                        }
+                    },
+                    {
+                        "actionID": "{E9CC54F3-19B5-E3E2-B6BC-A02065C1FC85}",
+                        "parameters": {
+                            "VARIABLE": 39502,
+                            "NOTICE_BASE": 25019,
+                            "SUCCEED_LOG": "{LOCATION1} ({LOCATION2}) => {VALUE}",
+                            "FAILURE_LOG": "Fehler: {LOCATION1} ({LOCATION2}) => {VALUE} fehlgeschlagen",
+                            "TARGET": 35826
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}
