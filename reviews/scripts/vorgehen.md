@@ -35,3 +35,10 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 - **46313** startet 53218, **41273** startet 59964; DEVICEGROUP_HELPER dort nicht mehr eingebunden (09.12.2026).
 - Der Benutzer hat Generator und Ablaufpläne im Baum verschoben; neues Testscript 14774.
 - Nächstes (→ b): DEVICEGROUP_HELPER 47701, `DeviceRequest()`, `ExecuteDeviceRequest()`, `ExecuteScheduledAction()` und die damit unbenutzten `HM_*`-Funktionen in 15814 entfernen; 12125, 39545, 36142 binden 47701 noch ein bzw. erwähnen ihn.
+
+### Fundstellen außerhalb der Scripts (09.12.2026, settings.json gezielt durchsucht)
+- `ExecuteDeviceRequest()` wird von **6 Instanzen des eigenen Moduls SwitchtimeDetermination** aufgerufen (Aktion „PHP-Code ausführen“ mit `require_once IPS_GetScriptFile(15814)`): 11237 Garten.Leuchtturm (22226), 14355 Wohnzimmer.Anrichte Licht (47073), 41017 Garten.Poller Grillplatz (13244), 49323 Garten.Lichterkette Zaun (21926), 54512 Flur.Nachtlicht (44350), 55598 Garten.Poller Vorplatz (**13244** – vermutlich falsch, Poller Vorplatz ist 21495).
+  → `ExecuteDeviceRequest()`/`DeviceRequest()` sind damit noch in Gebrauch. Ablösung: in den Instanzen die Aktion „Statusvariable schalten“ (`STATE`) statt PHP-Code.
+- `ExecuteScheduledAction()`, `RunDeviceGroup()`, `DEVICEGROUP_HELPER`: keine Fundstellen.
+- 36142 (Gas-Melder Heizung) band DEVICEGROUP_HELPER noch ein, nachdem der Eintrag in 36325 entfernt war → Abbruch beim nächsten Lauf.
+- Alarm-Test (53218/31496) bereitet der Benutzer in den nächsten Tagen vor.
