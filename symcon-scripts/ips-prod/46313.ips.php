@@ -13,7 +13,6 @@ if ($state) {
     RunDeviceGroup(23621, 'on');
     RunDeviceGroup(50641, 'on');
     RunDeviceGroup(13501, 'on');
-    RunDeviceGroup(36906, 'light.on');
     RunDeviceGroup(28927, 'moveup');
     SMTP_SendMail(24332, 'Rauchmelder-Auslösung', 'ein Rauchmelder hat ausgelöst');
 } else {
