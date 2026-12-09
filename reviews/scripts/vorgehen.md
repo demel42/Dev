@@ -36,9 +36,9 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 - Der Benutzer hat Generator und Ablaufpläne im Baum verschoben; neues Testscript 14774.
 - Nächstes (→ b): DEVICEGROUP_HELPER 47701, `DeviceRequest()`, `ExecuteDeviceRequest()`, `ExecuteScheduledAction()` und die damit unbenutzten `HM_*`-Funktionen in 15814 entfernen; 12125, 39545, 36142 binden 47701 noch ein bzw. erwähnen ihn.
 
-### Fundstellen außerhalb der Scripts (09.12.2026, settings.json gezielt durchsucht)
-- `ExecuteDeviceRequest()` wird von **6 Instanzen des eigenen Moduls SwitchtimeDetermination** aufgerufen (Aktion „PHP-Code ausführen“ mit `require_once IPS_GetScriptFile(15814)`): 11237 Garten.Leuchtturm (22226), 14355 Wohnzimmer.Anrichte Licht (47073), 41017 Garten.Poller Grillplatz (13244), 49323 Garten.Lichterkette Zaun (21926), 54512 Flur.Nachtlicht (44350), 55598 Garten.Poller Vorplatz (**13244** – vermutlich falsch, Poller Vorplatz ist 21495).
-  → `ExecuteDeviceRequest()`/`DeviceRequest()` sind damit noch in Gebrauch. Ablösung: in den Instanzen die Aktion „Statusvariable schalten“ (`STATE`) statt PHP-Code.
-- `ExecuteScheduledAction()`, `RunDeviceGroup()`, `DEVICEGROUP_HELPER`: keine Fundstellen.
+### Fundstellen außerhalb der Scripts (09.12.2026, settings.json gezielt durchsucht) – korrigiert
+- `ExecuteDeviceRequest()` steht in 6 Instanzen von **SwitchtimeDetermination** (11237, 14355, 41017, 49323, 54512, 55598), aber nur in der **alten Eigenschaft `actions`** – Rest der Migration auf v1.4, die die Aktionen nach `time_definitions[].actions` übernommen, `actions` aber nicht geleert hat. **Wird nicht ausgeführt.** Ausgeführt werden Notice-Schaltaktionen (`NOTICE_BASE`, `SUCCEED_LOG`, `FAILURE_LOG`) auf die `STATE`-Variablen; Ziele stimmen (55598 → 34288 Poller Vorplatz – Verdacht auf Kopierfehler war falsch).
+  → Vorschlag für das Modul SwitchtimeDetermination: in `Migrate()` die alte Eigenschaft `actions` leeren (in einer Sitzung im Modul klären).
+- Damit unbenutzt: `ExecuteDeviceRequest()`, `ExecuteScheduledAction()`, `DeviceRequest()`, `RunDeviceGroup()`/47701 → entfernen bei b).
 - 36142 (Gas-Melder Heizung) band DEVICEGROUP_HELPER noch ein, nachdem der Eintrag in 36325 entfernt war → Abbruch beim nächsten Lauf.
 - Alarm-Test (53218/31496) bereitet der Benutzer in den nächsten Tagen vor.
