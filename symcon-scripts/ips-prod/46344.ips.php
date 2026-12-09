@@ -10,6 +10,7 @@ require_once IPS_GetScriptFile(GetLocalConfig('GLOBAL_HELPER'));
 
 $TEST_MODE = false;       // true: nur ausgeben, nichts anlegen
 $TARGET_PARENT = 15677;   // Kategorie „Claude review“
+$WAIT_MS = 500;           // Pause nach jedem Schaltbefehl (Duty Cycle HM/HmIP), wie von Hand in 12617
 
 // Gruppe => generischer Befehl (Stand 46313/41273 vom 09.12.2026)
 $groups = [
@@ -34,6 +35,7 @@ const ACT_SWITCH_STATUS = '{E616C2B2-A827-1712-4AE0-841C57B3DD74}'; // Statusvar
 const ACT_VALUE_BOOL = '{46B65CA6-3098-4982-9A6C-B89DADBB0A96}';    // Schalten auf Wert (bool)
 const ACT_VALUE_PERCENT = '{F25466DC-917D-4D81-979F-82494B559340}'; // Schalten auf Wert (Prozent)
 const ACT_VALUE_ENUM = '{FCE37F48-DA3F-45DD-AC77-71343792CC2D}';    // Schalten auf Wert (Aufzählung)
+const ACT_WAIT = '{8890EA75-8C45-E218-27F5-345E11E3666C}';          // Warten
 
 // Schritt „Statusvariable schalten“ wie in den vorhandenen Ablaufplänen
 function MakeStep(int $instID, string $ident, string $actionID, array $params): array
@@ -175,6 +177,9 @@ foreach ($jobs as [$grpID, $cmd]) {
         $r = BuildStep($objID, $cmd, $info);
         if (is_array($r)) {
             $steps[] = $r;
+            if ($WAIT_MS > 0) {
+                $steps[] = ['actionID' => ACT_WAIT, 'parameters' => ['DURATION' => $WAIT_MS, 'UNIT' => 1, 'TARGET' => -1]];
+            }
             echo '   ok  ' . $info . PHP_EOL;
         } else {
             echo '   !!  ' . $info . ': ' . $r . PHP_EOL;
