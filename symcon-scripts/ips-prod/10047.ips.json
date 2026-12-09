@@ -9,7 +9,7 @@
             "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
             "parameters": {
                 "IDENT": "STATE",
-                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":false}}",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":false}}",
                 "TARGET": 23064
             }
         },
@@ -25,7 +25,7 @@
             "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
             "parameters": {
                 "IDENT": "STATE",
-                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":true}}",
+                "ACTION": "{\"actionID\":\"{46B65CA6-3098-4982-9A6C-B89DADBB0A96}\",\"parameters\":{\"VALUE\":true}}",
                 "TARGET": 23064
             }
         }
