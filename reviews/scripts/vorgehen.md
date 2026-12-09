@@ -21,3 +21,10 @@ Aufrufe von `RunDeviceGroup()` (47701):
 
 Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) und einem generischen Befehl einen Ablaufplan. Je Gerät ein Schritt „Statusvariable schalten“ (`{E616C2B2-A827-1712-4AE0-841C57B3DD74}`, Parameter `TARGET` = Instanz, `IDENT`, `ACTION` = Wert setzen `{46B65CA6-3098-4982-9A6C-B89DADBB0A96}` mit `VALUE`) – dasselbe Muster wie im vorhandenen Ablaufplan 33148.
 - **Netatmo entfällt** (Benutzer, 09.12.2026): Die Netatmo-Aufrufe in `DeviceRequest()` können raus; der Generator braucht keine Netatmo-Behandlung.
+
+### Stand 09.12.2026
+- Generator in 46344 (Kategorie „Claude review“). Erzeugt je Gruppe einen Ablaufplan und **immer auch die Gegenrichtung** (Anweisung Benutzer): Leuchten/Poller `STATE` true/false, Dimmer ebenfalls über `STATE`, Rollläden `CONTROL` (1 auf, 0 stop, −1 ab).
+- Der alte Dimmer in der Garderobe hat `STATE` über die Normierung bekommen (38435/28136).
+- 12617 „Gruppe Poller (on)“ ist angelegt und vom Benutzer getestet: beide Poller geschaltet.
+- Ablaufpläne liegen zunächst unter 15677; der Benutzer verschiebt sie. Nach dem Generator-Lauf werden sie von Hand gepflegt, die Gruppen-Kategorien entfallen.
+- Danach: 46313 und 41273 auf `IPS_RunScript(<Ablaufplan>)` umstellen, dann DEVICEGROUP_HELPER, `DeviceRequest()` & Co. entfernen (→ b).
