@@ -12,7 +12,7 @@ $TEST_MODE = false;  // true: nur anzeigen, nichts ändern
 $ONLY = [40928];     // nur diese Objekte (leer = alle)
 
 $ENUM = '{183D3E6B-6D4C-8D9A-9995-0455D657EFB3}';
-$BOOL = '{EB576D63-7AC4-1E04-6D84-82B46A34A0F2}';
+$BOOL = '{EB576D63-A0CE-828D-A826-FB65D5241AD9}';
 
 function isBoolVar(int $id): bool
 {
