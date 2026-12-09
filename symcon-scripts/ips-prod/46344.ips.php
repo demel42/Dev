@@ -81,13 +81,20 @@ function BuildStep(int $objID, string $cmd, string &$info)
         $ident = 'STATE';
         $step = MakeStep($instID, $ident, ACT_VALUE_BOOL, ['VALUE' => $cmd == 'on']);
     } elseif (isset($dimmerTypes[$type])) {
-        $map = ['on' => 70, 'off' => 0];
-        if (isset($map[$cmd]) == false) {
+        // Dimmer haben eine bool-Variable STATE (Ein/Aus, setzt intern den Level):
+        // zuerst an der verlinkten Instanz, sonst am Dimmer-Kanal suchen
+        if (in_array($cmd, ['on', 'off']) == false) {
             return 'Befehl ' . $cmd . ' für Dimmer nicht unterstützt';
         }
-        $instID = HM_GetInstanceForChannel($objID, $dimmerTypes[$type]);
-        $ident = 'LEVEL';
-        $step = $instID === false ? false : MakeStep($instID, $ident, ACT_VALUE_PERCENT, ['PERCENT_VALUE' => $map[$cmd]]);
+        $instID = $objID;
+        $ident = 'STATE';
+        if (@IPS_GetObjectIDByIdent($ident, $instID) == false) {
+            $chanID = HM_GetInstanceForChannel($objID, $dimmerTypes[$type]);
+            if ($chanID !== false && @IPS_GetObjectIDByIdent($ident, $chanID) != false) {
+                $instID = $chanID;
+            }
+        }
+        $step = MakeStep($instID, $ident, ACT_VALUE_BOOL, ['VALUE' => $cmd == 'on']);
     } elseif (in_array($type, $shutterTypes)) {
         $map = ['moveup' => 100, 'movedown' => 0];
         if (isset($map[$cmd]) == false) {
