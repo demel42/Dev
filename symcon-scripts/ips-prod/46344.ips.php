@@ -19,6 +19,9 @@ $groups = [
     28927 => 'moveup',
 ];
 
+// zu jedem Befehl wird auch ein Ablaufplan für die Gegenrichtung erzeugt
+$opposite = ['on' => 'off', 'moveup' => 'movedown'];
+
 $switchTypes = [
     'HM-LC-Sw1-FM', 'HM-LC-Sw2-FM', 'HM-LC-Sw2PBU-FM', 'HM-LC-Sw4-Ba-PCB',
     'HmIP-BS2', 'HmIP-BSM', 'HmIP-FSI16', 'HmIP-FSM', 'HmIP-FSM16',
@@ -143,8 +146,16 @@ function BuildStep(int $objID, string $cmd, string &$info)
     return $step;
 }
 
-$errors = 0;
+$jobs = [];
 foreach ($groups as $grpID => $cmd) {
+    $jobs[] = [$grpID, $cmd];
+    if (isset($opposite[$cmd])) {
+        $jobs[] = [$grpID, $opposite[$cmd]];
+    }
+}
+
+$errors = 0;
+foreach ($jobs as [$grpID, $cmd]) {
     if (IPS_ObjectExists($grpID) == false) {
         echo '!! Gruppe ' . $grpID . ' existiert nicht' . PHP_EOL;
         $errors++;
