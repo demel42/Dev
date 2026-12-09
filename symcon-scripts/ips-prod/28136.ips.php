@@ -7,8 +7,7 @@ require_once IPS_GetScriptFile(GetLocalConfig('HM_INSTANCE_REVISE_HELPER'));
 // HM_ExtractNormalize('HmIP-XXXX', 'xxxxxxxxxxxxxx', true);
 
 /* HM-LC-Dim1TPBU-FM */
-// 
-HM_Normalize('HM-LC-Dim1TPBU-FM', 'QEQ0342340', 'Lichtschiene'); // Garderobe
+// HM_Normalize('HM-LC-Dim1TPBU-FM', 'QEQ0342340', 'Lichtschiene'); // Garderobe
 
 /* HM-LC-Sw4-Ba-PCB */
 // HM_Normalize('HM-LC-Sw4-Ba-PCB', 'OEQ1048777', 'Trafo', [ 1 => 'Trafo#1 - Feinstaubsensor' ]); // Schuppen
