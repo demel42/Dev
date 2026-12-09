@@ -13,10 +13,10 @@ $TARGET_PARENT = 15677;   // Kategorie „Claude review“
 
 // Gruppe => generischer Befehl (Stand 46313/41273 vom 09.12.2026)
 $groups = [
-    // 23621 => 'on',
-    // 50641 => 'on',
-    13501 => 'on',          // erst nur Poller (zum Testen)
-    // 28927 => 'moveup',
+    23621 => 'on',
+    50641 => 'on',
+    13501 => 'on',          // Poller: am 09.12.2026 erzeugt (12617) und getestet
+    28927 => 'moveup',
 ];
 
 $switchTypes = [
