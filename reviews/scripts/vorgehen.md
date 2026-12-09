@@ -28,3 +28,10 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 - 12617 „Gruppe Poller (on)“ ist angelegt und vom Benutzer getestet: beide Poller geschaltet.
 - Ablaufpläne liegen zunächst unter 15677; der Benutzer verschiebt sie. Nach dem Generator-Lauf werden sie von Hand gepflegt, die Gruppen-Kategorien entfallen.
 - Danach: 46313 und 41273 auf `IPS_RunScript(<Ablaufplan>)` umstellen, dann DEVICEGROUP_HELPER, `DeviceRequest()` & Co. entfernen (→ b).
+
+### Stand 09.12.2026, später
+- Ablaufpläne mit 500 ms Pause nach jedem Schaltbefehl (Duty Cycle HM/HmIP, Muster des Benutzers in 12617), Namen „… an/aus/öffnen/schließen“:
+  Gruppen: Aussenleuchten 22596/22203, Innenleuchten 43344/14497, Poller 12617/43564, Rolladen 59964 (öffnen)/31286 (schließen); kombiniert: **Alarm Rauchmelder an 53218 / aus 31496** (42 Geräte nacheinander – nicht mehrere Pläne parallel starten, wegen der Funklast).
+- **46313** startet 53218, **41273** startet 59964; DEVICEGROUP_HELPER dort nicht mehr eingebunden (09.12.2026).
+- Der Benutzer hat Generator und Ablaufpläne im Baum verschoben; neues Testscript 14774.
+- Nächstes (→ b): DEVICEGROUP_HELPER 47701, `DeviceRequest()`, `ExecuteDeviceRequest()`, `ExecuteScheduledAction()` und die damit unbenutzten `HM_*`-Funktionen in 15814 entfernen; 12125, 39545, 36142 binden 47701 noch ein bzw. erwähnen ihn.

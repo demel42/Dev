@@ -6,7 +6,7 @@ Die Scripts selbst sind nicht versioniert; dieser Spiegel ist die Historie.
 - Aktualisieren: `~/Dev/bin/symcon-scripts-sync.sh ["Commit-Message"]` – kopiert und committet (kein Push).
 - **Zu Beginn jeder Sitzung, vor jeder Analyse und vor jeder Änderung** spiegeln – die Scripts ändern sich laufend (lebendes System), damit der Vorher-Stand festgehalten ist; danach erneut spiegeln.
 - **Ändern eines Scripts**: Benutzer schließt es vorher im Editor der Konsole (ein offener Editor überschreibt die Datei beim Ausführen/Speichern mit dem alten Stand; kein Reload, nur Schließen und neu Öffnen). Kopie im Scratchpad bearbeiten, `php -l`, `cat kopie > datei` (Verzeichnis für `claude` nur `r-x`, Dateien `rw-`). Symcon übernimmt die Änderung sofort.
-- Testscript: 46344 („Claude review“ / „test“).
+- Testscript: 14774 (46344 = Generator der Ablaufpläne für die Gruppenschaltung).
 - Enthält Zugangsdaten im Klartext → nur in diesem privaten Repo.
 - Nicht gespiegelt: Unterverzeichnisse (`jpgraph/`, `deleted/`), `__generated.inc.php`.
 - Katalog (statisch, nur aus den Dateien): `php ~/Dev/bin/symcon-scripts-catalog.php ~/Dev/symcon-scripts/<hostname> /space/symcon/script-deployment > ~/Dev/symcon-scripts/katalog-<hostname>.md` – Paket/Name/Ort aus ScriptDeployment (per Inhalt zugeordnet), Helfer, Funktionen samt Verwendung, Script-Aufrufe, IDs je Script. Name, Baum-Pfad, Ereignisse folgen mit MCP-Zugang (ips-prod ab Symcon 9.1).
