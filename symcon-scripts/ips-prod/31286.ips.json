@@ -1,0 +1,97 @@
+{
+    "strategy": {
+        "execution": 0,
+        "error": 3,
+        "errorRetries": 1
+    },
+    "actions": [
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 59589
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 21246
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 47338
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 49097
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 45491
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 26849
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 21753
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 32388
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 20417
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 12823
+            }
+        },
+        {
+            "actionID": "{E616C2B2-A827-1712-4AE0-841C57B3DD74}",
+            "parameters": {
+                "IDENT": "CONTROL",
+                "ACTION": "{\"actionID\":\"{FCE37F48-DA3F-45DD-AC77-71343792CC2D}\",\"parameters\":{\"VALUE\":-1}}",
+                "TARGET": 29491
+            }
+        }
+    ]
+}
