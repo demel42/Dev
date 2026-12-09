@@ -30,6 +30,7 @@ $shutterTypes = ['HmIP-BROLL', 'HmIP-BROLL-2', 'HmIP-FROLL'];
 const ACT_SWITCH_STATUS = '{E616C2B2-A827-1712-4AE0-841C57B3DD74}'; // Statusvariable schalten (Instanz + Ident)
 const ACT_VALUE_BOOL = '{46B65CA6-3098-4982-9A6C-B89DADBB0A96}';    // Schalten auf Wert (bool)
 const ACT_VALUE_PERCENT = '{F25466DC-917D-4D81-979F-82494B559340}'; // Schalten auf Wert (Prozent)
+const ACT_VALUE_ENUM = '{FCE37F48-DA3F-45DD-AC77-71343792CC2D}';    // Schalten auf Wert (Aufzählung)
 
 // Schritt „Statusvariable schalten“ wie in den vorhandenen Ablaufplänen
 function MakeStep(int $instID, string $ident, string $actionID, array $params): array
@@ -105,13 +106,21 @@ function BuildStep(int $objID, string $cmd, string &$info)
             $step = MakeStep($instID, $ident, ACT_VALUE_BOOL, ['VALUE' => $cmd == 'on']);
         }
     } elseif (in_array($type, $shutterTypes)) {
-        $map = ['moveup' => 100, 'movedown' => 0];
+        // Rollladen über CONTROL (-1 = ab/schließen, 0 = stop, 1 = auf/öffnen):
+        // zuerst an der verlinkten Instanz, sonst an Kanal 4
+        $map = ['moveup' => 1, 'stop' => 0, 'movedown' => -1];
         if (isset($map[$cmd]) == false) {
             return 'Befehl ' . $cmd . ' für Rollladen nicht unterstützt';
         }
-        $instID = HM_GetInstanceForChannel($objID, '4');
-        $ident = 'LEVEL';
-        $step = $instID === false ? false : MakeStep($instID, $ident, ACT_VALUE_PERCENT, ['PERCENT_VALUE' => $map[$cmd]]);
+        $instID = $objID;
+        $ident = 'CONTROL';
+        if (@IPS_GetObjectIDByIdent($ident, $instID) == false) {
+            $chanID = HM_GetInstanceForChannel($objID, '4');
+            if ($chanID !== false) {
+                $instID = $chanID;
+            }
+        }
+        $step = MakeStep($instID, $ident, ACT_VALUE_ENUM, ['VALUE' => $map[$cmd]]);
     } else {
         return 'Gerätetyp ' . $type . ' nicht unterstützt';
     }
