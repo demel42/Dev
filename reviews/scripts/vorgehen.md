@@ -42,3 +42,9 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 - Damit unbenutzt: `ExecuteDeviceRequest()`, `ExecuteScheduledAction()`, `DeviceRequest()`, `RunDeviceGroup()`/47701 → entfernen bei b).
 - 36142 (Gas-Melder Heizung) band DEVICEGROUP_HELPER noch ein, nachdem der Eintrag in 36325 entfernt war → Abbruch beim nächsten Lauf.
 - Alarm-Test (53218/31496) bereitet der Benutzer in den nächsten Tagen vor.
+
+### SwitchtimeDetermination – Aktionen (09.12.2026)
+- Konsole meldet bei einigen Instanzen „Aktion passt nicht zum Ziel“: Die Schaltzeit-Aktion ist „Schalten auf Wert mit Protokoll“ in der **Enum-Variante** ({183D3E6B…}, `profileIsEnum`), das Ziel ist aber eine bool-Variable mit Darstellung „Schalter“ (60AE6B26). Läuft trotzdem (`IPS_RunAction()` prüft die Bedingungen nicht). Korrektur durch den Benutzer in der Konsole: **bool-Variante** ({EB576D63…}) wählen.
+  Betroffen: 14355 (→40980), 41017 (→55484), 49323 (→23869), 55598 (→34288), 57502 Test-Kopie (→34288), vermutlich 54512 (→41311). Rollladen-Instanzen (`CONTROL`, `HM.ShutterControl`) passen.
+- Alte Eigenschaft `actions` (Rest der Migration auf v1.4): Script in 14774 leert sie in allen Instanzen (`'[]'` + `IPS_ApplyChanges`) – zunächst Testmodus.
+- **Für das Modul SwitchtimeDetermination** (eigene Sitzung im Modul): in `Migrate()` die alte Eigenschaft `actions` nach der Übernahme leeren.
