@@ -50,3 +50,7 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 - **Für das Modul SwitchtimeDetermination** (eigene Sitzung im Modul): in `Migrate()` die alte Eigenschaft `actions` nach der Übernahme leeren.
 - 09.12.2026: Enum-Variante → bool-Variante ({EB576D63-A0CE-828D-A826-FB65D5241AD9}) per 14774 umgestellt, wo das Ziel bool ist: Wochenpläne 40928, 15521, 27445, 58564 (Ziel = Elternobjekt) und Schaltzeiten 14355, 41017, 49323, 55598, 57502 – je 2 Aktionen, geprüft in settings.json, keine Fehler im Log. Enum-Variante bleibt nur bei Rollläden (`CONTROL`), dort korrekt.
 - 09.12.2026: systemweite Prüfung `bin/symcon-action-check.py` fand 13 weitere unpassende Aktionen (Enum-Varianten von „Auf Wert schalten/setzen“ auf bool-Ziele mit neuer Darstellung). Umgestellt: Ablaufpläne 45807 (Test), 10047, 55458, 57920, 36865, 51024 direkt in der Datei; Wochenpläne 25755, 33449, 38909 per 14774. Danach: 0 unpassend, 1271 passend.
+
+### b) 15814 bereinigt (10.12.2026 07:17)
+- Entfernt (15 Funktionen, −462 Zeilen, 37.727 → 19.906 Bytes): DeviceRequest, ExecuteDeviceRequest, ExecuteScheduledAction, GetScheduledActionName; HM_DimmerBrighter/Darker/SetLevel, HM_ThermoSetTemperature, HM_ShutterMove/StepUp/StepDown (nur von DeviceRequest genutzt); HM_SwitchPowerToggle/Status, HM_ThermoToggleBoost, HM_ShutterCreateExtraVariables (ungenutzt; Letzteres in 40470 vorhanden). Behalten auf Wunsch: Util_IpInNet. Diff: `15814-b.diff`.
+- Offen: 47701 löscht der Benutzer in Symcon; Generator 46344 nutzt DeviceRequest nicht mehr produktiv (Test).
