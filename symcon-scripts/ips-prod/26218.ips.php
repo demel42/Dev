@@ -20,6 +20,7 @@ function Event_CreateTrigger4Script(int $scrID, int $varID)
         }
         $evn = IPS_GetEvent($id);
         if ($evn['EventType'] == EVENTTYPE_TRIGGER && $evn['TriggerVariableID'] == $varID) {
+            $evnID = $id;
             $fnd = true;
             break;
         }
@@ -48,6 +49,7 @@ function Event_CreateCyclic4Script(int $scrID, array $def)
         }
         $evn = IPS_GetEvent($id);
         if ($evn['EventType'] == EVENTTYPE_CYCLIC) {
+            $evnID = $id;
             $fnd = true;
             break;
         }

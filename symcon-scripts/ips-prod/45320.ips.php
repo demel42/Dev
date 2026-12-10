@@ -213,15 +213,16 @@ function Security_CheckGroup($grpName)
                 $visu = $roomVisu[$roomID];
                 $floorName = $visu['floorName'];
             } else {
-                $floorName = 'unknown';
-                $visu[$roomID] = [
+                $room = IPS_GetObject($roomID);
+                $visu = [
                     'floorId'   => 0,
                     'floorPos'  => 0,
                     'floorName' => 'unbekannt',
-                    'roomPos'   => $room['ObjectID'],
+                    'roomId'    => $roomID,
                     'roomPos'   => $room['ObjectPosition'],
                     'roomName'  => $room['ObjectName'],
                 ];
+                $floorName = $visu['floorName'];
             }
 
             $visu['grpId'] = $grp['ObjectID'];
