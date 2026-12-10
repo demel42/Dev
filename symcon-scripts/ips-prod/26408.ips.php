@@ -79,8 +79,14 @@ function PresentationTemplate_Extract(string $name, bool $write2file)
     $s .= PHP_EOL;
     $s .= 'declare(strict_types=1);' . PHP_EOL;
     $s .= PHP_EOL;
-    $s .= '// Darstellung: ' . PresentationTemplate_Caption($templ['PresentationID']) . PHP_EOL;
-    $s .= '$setting = ' . PresentationTemplate_Export($setting, 0) . ';' . PHP_EOL;
+    $export = PresentationTemplate_Export($setting, 0);
+    $caption = PresentationTemplate_Caption($templ['PresentationID']);
+    if ($caption != '') {
+        // Name der Darstellung als Kommentar hinter die GUID
+        $line = "'PresentationID' => " . var_export($templ['PresentationID'], true) . ',';
+        $export = str_replace($line, $line . ' // ' . $caption, $export);
+    }
+    $s .= '$setting = ' . $export . ';' . PHP_EOL;
     $s .= PHP_EOL;
     $s .= 'echo json_encode($setting);' . PHP_EOL;
 
