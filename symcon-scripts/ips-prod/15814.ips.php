@@ -137,27 +137,6 @@ function HM_SwitchPowerOff($instID)
     return $r;
 }
 
-function HM_SwitchPowerToggle($instID)
-{
-    $state = GetValueBoolean(IPS_GetObjectIDByIdent('STATE', $instID));
-    $new_state = !$state;
-    $time_start = microtime(true);
-    $r = @RequestAction(IPS_GetObjectIDByIdent('STATE', $instID), $new_state);
-    $duration = round(microtime(true) - $time_start, 2);
-    if ($r == false) {
-        // echo __FUNCTION__ . '(' . HM_PrintTarget($instID) . ') failed after ' . $duration . 's' . PHP_EOL;
-        $n = HM_PauseWrites();
-        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($instID) . '\\STATE, ' . bool2str($new_state) . ') failed after ' . $duration . 's, paused ' . $n . 's');
-    }
-    return $r;
-}
-
-function HM_SwitchPowerStatus($instID)
-{
-    $state = GetValueBoolean(IPS_GetObjectIDByIdent('STATE', $instID));
-    return $state;
-}
-
 function HM_SwitchPowerPulse($instID, $delay)
 {
     $time_start = microtime(true);
@@ -215,65 +194,6 @@ function HM_DimmerOff($instID)
 {
     $chan = HM_Dimmer_InstID4Level($instID);
     $level = 0;
-    $time_start = microtime(true);
-    $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan), $level);
-    $duration = round(microtime(true) - $time_start, 2);
-    if ($r == false) {
-        // echo __FUNCTION__ . '(' . HM_PrintTarget($chan) . ') failed after ' . $duration . 's' . PHP_EOL;
-        $n = HM_PauseWrites();
-        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan) . '\\LEVEL, ' . $level . ') failed after ' . $duration . 's, paused ' . $n . 's');
-    }
-    return $r;
-}
-
-function HM_DimmerBrighter($instID)
-{
-    $chan = HM_Dimmer_InstID4Level($instID);
-    $level = GetValueFloat(IPS_GetObjectIDByIdent('LEVEL', $chan));
-    $level = round($level, 1) + 0.1;
-    if ($level > 1) {
-        $level = 1;
-    }
-    $time_start = microtime(true);
-    $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan), $level);
-    $duration = round(microtime(true) - $time_start, 2);
-    if ($r == false) {
-        // echo __FUNCTION__ . '(' . HM_PrintTarget($chan) . ') failed after ' . $duration . 's' . PHP_EOL;
-        $n = HM_PauseWrites();
-        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan) . '\\LEVEL, ' . $level . ') failed after ' . $duration . 's, paused ' . $n . 's');
-    }
-    return $r;
-}
-
-function HM_DimmerDarker($instID)
-{
-    $chan = HM_Dimmer_InstID4Level($instID);
-    $level = GetValueFloat(IPS_GetObjectIDByIdent('LEVEL', $chan));
-    $level = round($level, 1) - 0.1;
-    if ($level < 0) {
-        $level = 0;
-    }
-    $time_start = microtime(true);
-    $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan), $level);
-    $duration = round(microtime(true) - $time_start, 2);
-    if ($r == false) {
-        // echo __FUNCTION__ . '(' . HM_PrintTarget($chan) . ') failed after ' . $duration . 's' . PHP_EOL;
-        $n = HM_PauseWrites();
-        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan) . '\\LEVEL, ' . $level . ') failed after ' . $duration . 's, paused ' . $n . 's');
-    }
-    return $r;
-}
-
-function HM_DimmerSetLevel($instID, $level)
-{
-    $chan = HM_Dimmer_InstID4Level($instID);
-    $level = round($level / 100, 2);
-    if ($level < 0) {
-        $level = 0;
-    }
-    if ($level > 1) {
-        $level = 1;
-    }
     $time_start = microtime(true);
     $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan), $level);
     $duration = round(microtime(true) - $time_start, 2);
@@ -377,42 +297,6 @@ function HM_ThermoGetMode($instID)
     return $mode;
 }
 
-// Temperatur setzen
-function HM_ThermoSetTemperature($instID, $value)
-{
-    $r = false;
-    $type = Util_Gerate2Typ($instID);
-    switch ($type) {
-        case 'HmIP-BWTH':
-        case 'HmIP-eTRV-2':
-        case 'HmIP-eTRV-E':
-        case 'HmIP-WTH-1':
-        case 'HmIP-WTH-2':
-            $chan1 = HM_GetInstanceForChannel($instID, '1');
-            $time_start = microtime(true);
-            $r = @RequestAction(IPS_GetObjectIDByIdent('SET_POINT_TEMPERATURE', $chan1), $value);
-            $duration = round(microtime(true) - $time_start, 2);
-            if ($r == false) {
-                // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . ') failed after ' . $duration . 's' . PHP_EOL;
-                $n = HM_PauseWrites();
-                IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan1) . '\\SET_POINT_TEMPERATURE, ' . $value . ') failed after ' . $duration . 's, paused ' . $n . 's');
-            }
-            $time_start = microtime(true);
-            $r = @RequestAction(IPS_GetObjectIDByIdent('SET_POINT_MODE', $chan1), 1);
-            $duration = round(microtime(true) - $time_start, 2);
-            if ($r == false) {
-                // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . ') failed after ' . $duration . 's' . PHP_EOL;
-                $n = HM_PauseWrites();
-                IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan1) . '\\SET_POINT_MODE, 1) failed after ' . $duration . 's, paused ' . $n . 's');
-            }
-            break;
-        default:
-            // echo __FUNCTION__ . '(' . HM_PrintTarget($instID) . '): unsupported type \'' . $type . '\'' . PHP_EOL;
-            break;
-    }
-    return $r;
-}
-
 // Sicherstellen, das nur "manu" oder "boost" eingestellt ist
 function HM_ThermoAdjustMode($instID)
 {
@@ -422,36 +306,6 @@ function HM_ThermoAdjustMode($instID)
         HM_ThermoSetMode($instID, $new_mode);
         IPS_LogMessage(__FUNCTION__ . '(' . $_IPS['SELF'] . ')', 'instID=' . $instID . ', mode=' . $mode . ' => ' . $new_mode);
     }
-}
-
-// Umschalten zwischen "boost" und "manu"
-function HM_ThermoToggleBoost($instID)
-{
-    $chan1 = HM_GetInstanceForChannel($instID, '1');
-    $r = false;
-    $type = Util_Gerate2Typ($chan1);
-    switch ($type) {
-        case 'HmIP-BWTH':
-        case 'HmIP-eTRV-2':
-        case 'HmIP-eTRV-E':
-        case 'HmIP-WTH-1':
-        case 'HmIP-WTH-2':
-            $boost = GetValueBoolean(IPS_GetObjectIDByIdent('BOOST_MODE', $chan1));
-            $new_boost = !$boost;
-            $time_start = microtime(true);
-            $r = @RequestAction(IPS_GetObjectIDByIdent('BOOST_MODE', $chan1), $new_boost);
-            $duration = round(microtime(true) - $time_start, 2);
-            if ($r == false) {
-                // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . ') failed after ' . $duration . 's' . PHP_EOL;
-                $n = HM_PauseWrites();
-                IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan1) . '\\BOOST_MODE, ' . bool2str($new_boost) . ') failed after ' . $duration . 's, paused ' . $n . 's');
-            }
-            break;
-        default:
-            // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . '): unsupported type \'' . $type . '\'' . PHP_EOL;
-            break;
-    }
-    return $r;
 }
 
 // Betriebsmodus setzen
@@ -556,60 +410,6 @@ function HM_ShutterStop($instID)
     return $r;
 }
 
-function HM_ShutterMove($instID, $level)
-{
-    $chan4 = HM_GetInstanceForChannel($instID, '4');
-    if ($level < 0) {
-        $level = 0;
-    } elseif ($level > 100) {
-        $level = 100;
-    }
-    $c_level = $level * 0.01;
-    $time_start = microtime(true);
-    $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan4), $c_level);
-    $duration = round(microtime(true) - $time_start, 2);
-    if ($r == false) {
-        // echo __FUNCTION__ . '(' . HM_PrintTarget($chan4) . ') failed after ' . $duration . 's' . PHP_EOL;
-        $n = HM_PauseWrites();
-        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan4) . '\\LEVEL, ' . $c_level . ') failed after ' . $duration . 's, paused ' . $n . 's');
-    }
-    return $r;
-}
-
-function HM_ShutterStepUp($instID)
-{
-    $chan3 = HM_GetInstanceForChannel($instID, '3');
-    $chan4 = HM_GetInstanceForChannel($instID, '4');
-    $level = GetValueFloat(IPS_GetObjectIDByIdent('LEVEL', $chan3));
-    $level = $level <= 0.95 ? $level + 0.05 : 1.00;
-    $time_start = microtime(true);
-    $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan4), $level);
-    $duration = round(microtime(true) - $time_start, 2);
-    if ($r == false) {
-        // echo __FUNCTION__ . '(' . HM_PrintTarget($chan4) . ') failed after ' . $duration . 's' . PHP_EOL;
-        $n = HM_PauseWrites();
-        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan4) . '\\LEVEL, ' . $level . ') failed after ' . $duration . 's, paused ' . $n . 's');
-    }
-    return $r;
-}
-
-function HM_ShutterStepDown($instID)
-{
-    $chan3 = HM_GetInstanceForChannel($instID, '3');
-    $chan4 = HM_GetInstanceForChannel($instID, '4');
-    $level = GetValueFloat(IPS_GetObjectIDByIdent('LEVEL', $chan3));
-    $level = $level >= 0.05 ? $level - 0.05 : 0;
-    $time_start = microtime(true);
-    $r = @RequestAction(IPS_GetObjectIDByIdent('LEVEL', $chan4), $level);
-    $duration = round(microtime(true) - $time_start, 2);
-    if ($r == false) {
-        // echo __FUNCTION__ . '(' . HM_PrintTarget($chan4) . ') failed after ' . $duration . 's' . PHP_EOL;
-        $n = HM_PauseWrites();
-        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan4) . '\\LEVEL, ' . $level . ') failed after ' . $duration . 's, paused ' . $n . 's');
-    }
-    return $r;
-}
-
 function HM_ShutterSyncLevel($instID)
 {
     $chan3 = HM_GetInstanceForChannel($instID, '3');
@@ -634,33 +434,6 @@ function HM_ShutterSyncLevel($instID)
                 IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan4) . '\\LEVEL, ' . $actual_level . ') failed after ' . $duration . 's, paused ' . $n . 's');
             }
         }
-    }
-}
-
-function HM_ShutterCreateExtraVariables($instID)
-{
-    $chan4 = HM_GetInstanceForChannel($instID, '4');
-
-    $action = @IPS_GetObjectIDByName('IPS.SetValue', GetLocalConfig('Aktions-Scripte'));
-
-    $varID = @IPS_GetObjectIDByIdent('MINIMUM_LEVEL', $chan4);
-    if ($varID == false) {
-        $varID = IPS_CreateVariable(VARIABLETYPE_FLOAT);
-        IPS_SetName($varID, 'minimale Rolladenhöhe');
-        IPS_SetParent($varID, $chan4);
-        IPS_SetIdent($varID, 'MINIMUM_LEVEL');
-        IPS_SetVariableCustomProfile($varID, 'HM.ShutterPosition.Reversed');
-        IPS_SetVariableCustomAction($varID, $action);
-    }
-
-    $varID = @IPS_GetObjectIDByIdent('MINIMUM_LEVEL_ACTIVE', $chan4);
-    if ($varID == false) {
-        $varID = IPS_CreateVariable(VARIABLETYPE_BOOLEAN);
-        IPS_SetName($varID, 'minimale Rolladenhöhe beachten');
-        IPS_SetParent($varID, $chan4);
-        IPS_SetIdent($varID, 'MINIMUM_LEVEL_ACTIVE');
-        IPS_SetVariableCustomProfile($varID, 'Local.JaNein');
-        IPS_SetVariableCustomAction($varID, $action);
     }
 }
 
@@ -729,244 +502,9 @@ function HM_DecodeQr($qr)
 
 // ********* allgemeine Geräte-Hilfsfunktionen *********
 
-function DeviceRequest(int $objID, string $value, string &$msg)
-{
-    $msg .= ' => ';
-
-    $check_ok = true;
-    $action_ok = true;
-
-    $value = strtolower($value);
-
-    $obj = IPS_GetObject($objID);
-    if ($obj['ObjectType'] == OBJECTTYPE_VARIABLE) {
-        $var = IPS_GetVariable($objID);
-        switch ($var['VariableType']) {
-            case VARIABLETYPE_BOOLEAN:
-                switch ($value) {
-                    case 'on':
-                        $action_ok = @SetValueBoolean($objID, true);
-                        $msg .= 'ein';
-                        break;
-                    case 'off':
-                        $action_ok = @SetValueBoolean($objID, false);
-                        $msg .= 'aus';
-                        break;
-                    default:
-                        $msg .= 'Fehler (Wert=' . $value . ')';
-                        $check_ok = false;
-                        break;
-                }
-                break;
-            case VARIABLETYPE_INTEGER:
-                if (is_numeric($value) && $value > 0) {
-                    $action_ok = @SetValueInteger($objID, (int) $value);
-                    $msg .= $value;
-                } else {
-                    $msg .= 'Fehler (Wert=' . $value . ')';
-                    $check_ok = false;
-                }
-                break;
-            case VARIABLETYPE_FLOAT:
-                if (is_numeric($value) && $value > 0) {
-                    SetValueFloat($objID, (float) $value);
-                    $msg .= $value;
-                } else {
-                    $msg .= 'Fehler (Wert=' . $value . ')';
-                    $check_ok = false;
-                }
-                break;
-            case VARIABLETYPE_STRING:
-                $action_ok = @SetValueString($objID, $value);
-                $msg .= '\'' . $value . '\'';
-        }
-    } else {
-        $type = Util_Gerate2Typ($objID);
-        if ($type == false) {
-            $inst = IPS_GetInstance($objID);
-            $type = $inst['ModuleInfo']['ModuleID'];
-        }
-
-        switch ($type) {
-            case 'HM-LC-Sw1-FM':
-            case 'HM-LC-Sw2-FM':
-            case 'HM-LC-Sw2PBU-FM':
-            case 'HmIP-BS2':
-            case 'HmIP-BSM':
-            case 'HmIP-FSI16':
-            case 'HmIP-FSM':
-            case 'HmIP-FSM16':
-            case 'HmIP-PCBS':
-            case 'HmIP-PCBS-BAT':
-            case 'HmIP-PS':
-            case 'HmIP-PSM':
-            case 'HmIP-PSM-2':
-                switch ($value) {
-                    case 'on':
-                        $action_ok = HM_SwitchPowerOn($objID);
-                        $msg .= 'ein';
-                        break;
-                    case 'off':
-                        $action_ok = HM_SwitchPowerOff($objID);
-                        $msg .= 'aus';
-                        break;
-                    default:
-                        $msg .= 'Fehler (Wert=' . $value . ')';
-                        $check_ok = false;
-                        break;
-                }
-                break;
-            case 'HM-LC-Dim1TPBU-FM':
-            case 'HmIP-BDT':
-            case 'HmIP-FDT':
-                switch ($value) {
-                    case 'on':
-                        HM_DimmerOn($objID);
-                        $msg .= 'ein';
-                        break;
-                    case 'off':
-                        HM_DimmerOff($objID);
-                        $msg .= 'aus';
-                        break;
-                    case 'dimup':
-                        HM_DimmerBrighter($objID);
-                        $msg .= 'heller';
-                        break;
-                    case 'dimdown':
-                        HM_DimmerDarker($objID);
-                        $msg .= 'dunkler';
-                        break;
-                    default:
-                        if (is_numeric($value)) {
-                            HM_DimmerSetLevel($objID, $value);
-                            $msg .= $value . '%';
-                        } else {
-                            $msg .= 'Fehler (Wert=' . $value . ')';
-                            $check_ok = false;
-                        }
-                        break;
-                }
-                break;
-            case 'HmIP-BWTH':
-            case 'HmIP-eTRV-2':
-            case 'HmIP-eTRV-E':
-            case 'HmIP-WTH-1':
-            case 'HmIP-WTH-2':
-                if (is_numeric($value) && $value > 0) {
-                    $action_ok = HM_ThermoSetTemperature($objID, $value);
-                    $msg .= $value . '°';
-                } else {
-                    $msg .= 'Fehler (Wert=' . $value . ')';
-                    $check_ok = false;
-                }
-                break;
-            case 'HmIP-BROLL':
-            case 'HmIP-BROLL-2':
-            case 'HmIP-FROLL':
-                switch ($value) {
-                    case 'moveup':
-                        $action_ok = HM_ShutterMoveUp($objID);
-                        $msg .= 'hoch';
-                        break;
-                    case 'movedown':
-                        $action_ok = HM_ShutterMoveDown($objID);
-                        $msg .= 'runter';
-                        break;
-                    case 'stepup':
-                        $action_ok = HM_ShutterStepUp($objID);
-                        $msg .= 'Schritt hoch';
-                        break;
-                    case 'stepdown':
-                        $action_ok = HM_ShutterStepDown($objID);
-                        $msg .= 'Schritt runter';
-                        break;
-                    case 'stop':
-                        $action_ok = HM_ShutterStop($objID);
-                        $msg .= 'anhalten';
-                        break;
-                    default:
-                        if (is_numeric($value)) {
-                            HM_ShutterMove($objID, $value);
-                            $msg .= $value . '%';
-                        } else {
-                            $msg .= 'Fehler (Wert=' . $value . ')';
-                            $check_ok = false;
-                        }
-                        break;
-                }
-                break;
-            case '{06D589CF-7789-44B1-A0EC-6F51428352E6}': // NetatmoSecurityCamera
-                switch ($value) {
-                    case 'light.on':
-                        NetatmoSecurity_SwitchLight($objID, true);
-                        $msg .= 'Licht ein';
-                        break;
-                    case 'light.off':
-                        NetatmoSecurity_SwitchLight($objID, false);
-                        $msg .= 'Licht aus';
-                        break;
-                    case 'camera.on':
-                        NetatmoSecurity_SwitchCamera($objID, true);
-                        $msg .= 'Kamera ein';
-                        break;
-                    case 'camera.off':
-                        NetatmoSecurity_SwitchCamera($objID, false);
-                        $msg .= 'Kamera aus';
-                        break;
-                }
-                break;
-            default:
-                $msg .= 'Fehler (unbekannter Gerätetyp=' . $type . ')';
-                $check_ok = false;
-                break;
-        }
-    }
-
-    if ($action_ok == false) {
-        $msg .= ' (fehlgeschlagen)';
-    }
-
-    return $check_ok && $action_ok;
-}
-
-function GetScheduledActionName($eventID, $actionID)
-{
-    $r = IPS_GetEvent($eventID);
-    if ($r != false) {
-        foreach ($r['ScheduleActions'] as $ac) {
-            if ($ac['ID'] == $actionID) {
-                return $ac['Name'];
-            }
-        }
-    }
-    return false;
-}
-
 function GetNoticeBase()
 {
     return GetLocalConfig('NoticeBase');
-}
-
-function ExecuteDeviceRequest($devID, $value)
-{
-    if (is_int($value) && IPS_ObjectExists($value)) {
-        $value = GetValue($value);
-    }
-
-    $msg = IPS_GetName(IPS_GetParent($devID)) . '.' . IPS_GetName($devID);
-    $r = DeviceRequest($devID, (string) $value, $msg);
-    Notice_Log(GetNoticeBase(), $msg, $r ? 'info' : 'warn', []);
-}
-
-function ExecuteScheduledAction($devID, $varID, $env)
-{
-    $msg = IPS_GetName(IPS_GetParent($devID)) . '.' . IPS_GetName($devID);
-    $r = DeviceRequest($devID, (string) GetValue($varID), $msg);
-    Notice_Log(GetNoticeBase(), $msg, $r ? 'info' : 'warn', []);
-
-    $eventInfo = IPS_GetName(IPS_GetParent($env['EVENT'])) . '\\' . IPS_GetName($env['EVENT']);
-    $actionName = GetScheduledActionName($env['EVENT'], $env['ACTION']);
-    IPS_LogMessage($env['EVENT'], $eventInfo . ': ' . $actionName . ' => ' . ($r ? 'ok' : 'fail'));
 }
 
 function CreateVariable(int $parent, string $ident, string $name, int $varType, string $varProf, int $action, int $pos)
