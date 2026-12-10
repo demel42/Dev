@@ -26,6 +26,31 @@ function PresentationTemplate_Find(string $name, string $presentationID = '')
     return $r;
 }
 
+// Felder, die die Konsole (Symcon 9) in den Intervallen mitspeichert, die IPS_SetTemplateValues() (Symcon 10) aber ablehnt
+// ("Der Eintrag im Parameter INTERVALS enthält unbekannte Unterparameter")
+function PresentationTemplate_Clean(array $values)
+{
+    $dropKeys = ['ColorDisplay', 'ContentColorDisplay'];
+    if (isset($values['INTERVALS']) && is_string($values['INTERVALS'])) {
+        $intervals = @json_decode($values['INTERVALS'], true);
+        if (is_array($intervals)) {
+            $changed = false;
+            foreach ($intervals as $i => $interval) {
+                foreach ($dropKeys as $key) {
+                    if (is_array($interval) && array_key_exists($key, $interval)) {
+                        unset($intervals[$i][$key]);
+                        $changed = true;
+                    }
+                }
+            }
+            if ($changed) {
+                $values['INTERVALS'] = json_encode($intervals, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            }
+        }
+    }
+    return $values;
+}
+
 function PresentationTemplate_Caption(string $presentationID)
 {
     $presV = @json_decode(IPS_GetPresentations(), true);
@@ -72,7 +97,7 @@ function PresentationTemplate_Extract(string $name, bool $write2file)
     $setting = [
         'PresentationID' => $templ['PresentationID'],
         'DisplayName'    => $templ['DisplayName'],
-        'Values'         => $templ['Values'],
+        'Values'         => PresentationTemplate_Clean($templ['Values']),
     ];
 
     $s = '<?php' . PHP_EOL;
@@ -131,7 +156,7 @@ function PresentationTemplate_Create(string $name, bool $overwrite)
 
     $presentationID = $setting['PresentationID'];
     $name = $setting['DisplayName'];
-    $values = (array) $setting['Values'];
+    $values = PresentationTemplate_Clean((array) $setting['Values']);
 
     if (IPS_PresentationExists($presentationID) == false) {
         echo 'Template "' . $name . '": unbekannte Darstellung ' . $presentationID . PHP_EOL;
@@ -155,7 +180,7 @@ function PresentationTemplate_Create(string $name, bool $overwrite)
             echo 'Template "' . $name . '" existiert bereits und wird nicht überschrieben' . PHP_EOL;
             return $templateID;
         }
-        if ($templ['Values'] == $values) {
+        if (PresentationTemplate_Clean($templ['Values']) == $values) {
             echo 'Template "' . $name . '" ist unverändert' . PHP_EOL;
             return $templateID;
         }
