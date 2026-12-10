@@ -414,6 +414,10 @@ function Security_BuildHtmlBox($visuList)
                 $state_str = 'offen';
                 $state_col = '#FF0000';
                 break;
+            default:
+                $state_str = 'unbekannt';
+                $state_col = '#808080';
+                break;
         }
 
         if ($floorName != $lastFloorName) {

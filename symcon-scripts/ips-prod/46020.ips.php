@@ -90,7 +90,6 @@ $setting = [
         'COLOR_TEMPERATURE_STATUS' => [
             'position'      => 21,
             'isHidden'      => true,
-            'isHidden'      => true,
         ],
         'DIM2WARM_STATE' => [
             'name'          => 'Glühbirnen-Emulation',

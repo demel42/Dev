@@ -386,6 +386,6 @@ function HM_SetPresentation(string $address, string $ident, string $presentation
         IPS_SetVariableCustomPresentation($varID, $customPresentation);
         return true;
     }
-    echo 'Instanz ' . $instID . '(' . IPS_GetLocation($instID) . ') mit Adresse "' . $addr . '" nicht gefunden' . PHP_EOL;
+    echo 'Instanz mit Adresse "' . $address . '" nicht gefunden' . PHP_EOL;
     return false;
 }

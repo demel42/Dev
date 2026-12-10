@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 function GetChildren4Instance($conID)
 {
+    $pair = [];
     foreach (IPS_GetInstanceList() as $instID) {
         $inst = IPS_GetInstance($instID);
         if ($inst['ConnectionID'] != $conID) {

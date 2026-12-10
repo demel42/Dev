@@ -41,6 +41,7 @@ function GraphBuild($varID, $opts)
             $aggregation_mode = 2 /* wöchentlich */;
             break;
         case 'DAY':
+        default:
             $date_format = '%Y-%m-%d';
             $xdata_interval = 3;
             $tstamp_fmt = 'd.m.';

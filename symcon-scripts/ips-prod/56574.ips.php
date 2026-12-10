@@ -16,6 +16,7 @@ $parName = IPS_GetName(IPS_GetParent($varID));
 $status = GetValueBoolean($varID);
 $statusS = GetValueFormatted($varID);
 
+$idV = [];
 foreach (IPS_GetChildrenIDs($varID) as $id) {
     if (IPS_GetObject($id)['ObjectType'] == OBJECTTYPE_LINK) {
         $idV[] = $id;
