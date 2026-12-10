@@ -4,7 +4,7 @@ Festgelegt mit dem Benutzer am 09.12.2026. Die Scripts werden nicht der Reihe na
 
 - **a) Prüfung aller Scripts auf syntaktische und programmatische Fehler**, einschließlich der Funktionsaufrufe (Parameter, Rückgabewerte). Danach Stück für Stück bereinigen.
 - **b) Ungenutzte Funktionen und Funktionsteile finden** und mit dem Benutzer über das Entfernen entscheiden, um den Code zu vereinfachen. Begonnen am 08.12. mit HM-CC-RT-DN.
-- **c) Gruppenschaltung ablösen** (`DeviceRequest()`, `ExecuteDeviceRequest()`, `RunDeviceGroup()`) – **zuerst**, weil andere Punkte davon abhängen.
+- **c) Gruppenschaltung ablösen** (✔ abgeschlossen 10.12.2026) (`DeviceRequest()`, `ExecuteDeviceRequest()`, `RunDeviceGroup()`) – **zuerst**, weil andere Punkte davon abhängen.
 
 ## Rahmen
 - **Aktualität**: lebendes System – vor jeder Analyse oder Änderung spiegeln (`symcon-scripts-sync.sh`) und fremde Änderungen nennen.
@@ -12,6 +12,8 @@ Festgelegt mit dem Benutzer am 09.12.2026. Die Scripts werden nicht der Reihe na
 - **Homematic-Bestand**: Außer je einem **HM-LC-Dim1TPBU-FM** und **HM-LC-Sw4-Ba-PCB** gibt es nur HmIP. Jede andere Sonderbehandlung von HM-Geräten (alte Bauweise, altes Protokoll) kann entfallen.
 
 ## c) Gruppenschaltung – Stand
+**ABGESCHLOSSEN (10.12.2026):** Ablaufpläne erzeugt und eingebunden, 15814 bereinigt, 47701 gelöscht; b) laut Benutzer ebenfalls bereinigt. Offen nur: Alarm-Test 53218/31496 (Benutzer), `Migrate()` in SwitchtimeDetermination (Modul-Sitzung).
+
 Aufrufe von `RunDeviceGroup()` (47701):
 - 46313 – Rauchmelder-Auslösung: Gruppen 23621, 50641, 13501 (`on`), 28927 (`moveup`); `36906 light.on` (Netatmo) hat der Benutzer bereits entfernt
 - 41273 – CO-Melder Wohnzimmer: Gruppe 28927 (`moveup`)
@@ -55,7 +57,7 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 - Entfernt (15 Funktionen, −462 Zeilen, 37.727 → 19.906 Bytes): DeviceRequest, ExecuteDeviceRequest, ExecuteScheduledAction, GetScheduledActionName; HM_DimmerBrighter/Darker/SetLevel, HM_ThermoSetTemperature, HM_ShutterMove/StepUp/StepDown (nur von DeviceRequest genutzt); HM_SwitchPowerToggle/Status, HM_ThermoToggleBoost, HM_ShutterCreateExtraVariables (ungenutzt; Letzteres in 40470 vorhanden). Behalten auf Wunsch: Util_IpInNet. Diff: `15814-b.diff`.
 - Offen: 47701 löscht der Benutzer in Symcon; Generator 46344 nutzt DeviceRequest nicht mehr produktiv (Test).
 
-## a) Fehlerprüfung – Stand 10.12.2026
+## a) Fehlerprüfung – Stand 10.12.2026 (✔ abgeschlossen mit phpstan Stufe 1 und 5)
 - `php -l`: alle 357 Scripts fehlerfrei.
 - Funktionsaufrufe (Tokenizer, gegen PHP, Kernel-Stubs, Modul-Präfixe, Script-Definitionen; Rest per `function_exists` auf ips-test 10.0) – nur 2 unbekannt:
   - **31726** (INVENTORY_HELPER): `Inventory_rssi_color()` ruft `rssi_one_color()` statt `Inventory_rssi_one_color()` auf; beide ungenutzt → **entfernt 10.12.2026**.
