@@ -8,9 +8,7 @@ require_once IPS_GetScriptFile(GetLocalConfig('PRESENTATIONTEMPLATE_HELPER'));
 PresentationTemplate_Extract('HM.Contact', true);
 PresentationTemplate_Extract('HM.Door', true);
 PresentationTemplate_Extract('HM.Window', true);
-*/
 PresentationTemplate_Extract('Local.AnAus', true);
-/*
 PresentationTemplate_Extract('Local.Deckenleuchte', true);
 PresentationTemplate_Extract('Local.Energie (Basis Wh)', true);
 PresentationTemplate_Extract('Local.Energie (Basis kWh)', true);
@@ -29,7 +27,6 @@ PresentationTemplate_Extract('Local.Strahler', true);
 PresentationTemplate_Extract('Local.Stromversorgung', true);
 PresentationTemplate_Extract('Local.Tischlampe', true);
 PresentationTemplate_Extract('Local.Ventilator', true);
-PresentationTemplate_Extract('UnifiProtect.RecordingMode', true);
  */
 
 /*
@@ -55,5 +52,4 @@ PresentationTemplate_Create('Local.Strahler', true);
 PresentationTemplate_Create('Local.Stromversorgung', true);
 PresentationTemplate_Create('Local.Tischlampe', true);
 PresentationTemplate_Create('Local.Ventilator', true);
-PresentationTemplate_Create('UnifiProtect.RecordingMode', true);
  */
