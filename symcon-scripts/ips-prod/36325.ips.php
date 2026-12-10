@@ -6,16 +6,17 @@ if (function_exists('GetLocalConfig') == false) {
     function GetLocalConfig(string $ident)
     {
         $script_map = [
-            'GLOBAL_HELPER'             => 15814,
-            'INSTANCE_REVISE_HELPER'    => 34845,
-            'HM_INSTANCE_REVISE_HELPER' => 59730,
-            'VARIABLE_HELPER'           => 51711,
-            'VARIABLEPROFILE_HELPER'    => 19170,
-            'EVENT_HELPER'              => 26218,
-            'INVENTORY_HELPER'          => 31726,
-            'SECURITY_HELPER'           => 45320,
-            'IMAP_HELPER'               => 35032,
-            'JPGRAPH_HELPER'            => 46763,
+            'GLOBAL_HELPER'               => 15814,
+            'INSTANCE_REVISE_HELPER'      => 34845,
+            'HM_INSTANCE_REVISE_HELPER'   => 59730,
+            'VARIABLE_HELPER'             => 51711,
+            'VARIABLEPROFILE_HELPER'      => 19170,
+            'PRESENTATIONTEMPLATE_HELPER' => 26408,
+            'EVENT_HELPER'                => 26218,
+            'INVENTORY_HELPER'            => 31726,
+            'SECURITY_HELPER'             => 45320,
+            'IMAP_HELPER'                 => 35032,
+            'JPGRAPH_HELPER'              => 46763,
         ];
         $object_map = [
             'NOTICE_RULE_SYSADM'  => 33748,
