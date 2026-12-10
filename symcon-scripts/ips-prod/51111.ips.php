@@ -86,7 +86,7 @@ $setting = [
             'name'               => 'Soll-Temperatur',
             'customPresentation' => [
                 'PRESENTATION' => '{6B9CAEEC-5958-C223-30F7-BD36569FC57A}',	// Slider
-                'TEMPLATE'     => '{F5E5B323-FD88-8CD5-7181-AD1581B6E431}',	// Local.Raumtemperatur
+                'TEMPLATE'     => 'Local.Raumtemperatur',
             ],
             'doArchive'     => true,
         ],

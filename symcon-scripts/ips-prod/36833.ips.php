@@ -44,7 +44,7 @@ $setting = [
             'name'               => 'Zustand',
             'customPresentation' => [
                 'PRESENTATION' => '{3319437D-7CDE-699D-750A-3C6A3841FA75}', // Value Presentation
-                'TEMPLATE'     => '{53551CAD-8966-54B6-54FB-FCB5EA9EA63E}', // HM.Window
+                'TEMPLATE'     => 'HM.Window',
             ],
             'doArchive' => true,
         ],

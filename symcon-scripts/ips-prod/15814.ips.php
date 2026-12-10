@@ -589,3 +589,35 @@ function SearchPresentationTemplate(string $presentation, string $template = '')
 
     return $r;
 }
+
+// PRESENTATION/TEMPLATE einer Darstellung, die per Namen angegeben sind, in GUIDs auflösen (GUIDs bleiben unverändert)
+function ResolveCustomPresentation(array $customPresentation)
+{
+    $presentation = (string) ($customPresentation['PRESENTATION'] ?? '');
+    $template = (string) ($customPresentation['TEMPLATE'] ?? '');
+    if ($presentation == '') {
+        return $customPresentation;
+    }
+    if (IsGUID($presentation) && ($template == '' || IsGUID($template))) {
+        return $customPresentation;
+    }
+    $r = SearchPresentationTemplate($presentation, $template);
+    if ($r == false) {
+        return false;
+    }
+    return array_merge($customPresentation, $r);
+}
+
+// Gegenstück zu ResolveCustomPresentation(): GUID eines eigenen Templates durch dessen Namen ersetzen
+// (die GUID wird von IPS_CreateTemplate() vergeben und ist auf jedem System anders; die mitgelieferten Templates bleiben als GUID)
+function NameCustomPresentation(array $customPresentation)
+{
+    $template = (string) ($customPresentation['TEMPLATE'] ?? '');
+    if (IsGUID($template) && IPS_TemplateExists($template)) {
+        $templ = IPS_GetTemplate($template);
+        if ($templ['IsReadOnly'] == false) {
+            $customPresentation['TEMPLATE'] = $templ['DisplayName'];
+        }
+    }
+    return $customPresentation;
+}

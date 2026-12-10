@@ -66,7 +66,7 @@ function HM_ExtractNormalize(string $type, string $address, bool $write2file = f
             }
             if (IPS_GetKernelVersion() >= 8.0) {
                 if ($var['VariableCustomPresentation'] != []) {
-                    $item['customPresentation'] = $var['VariableCustomPresentation'];
+                    $item['customPresentation'] = NameCustomPresentation($var['VariableCustomPresentation']);
                 }
             }
             if ($var['VariableCustomProfile'] != '') {
@@ -223,7 +223,12 @@ function HM_Normalize(string $type, string $address, string $name = '', array $n
                     }
                 }
                 if ($customPresentation != []) {
-                    IPS_SetVariableCustomPresentation($chldID, $customPresentation);
+                    $r = ResolveCustomPresentation($customPresentation);
+                    if ($r == false) {
+                        echo 'Variable ' . $chldID . '(' . IPS_GetName($chldID) . '): unbekannte Darstellung/Template ' . json_encode($customPresentation) . ' - Darstellung nicht geändert' . PHP_EOL;
+                    } else {
+                        IPS_SetVariableCustomPresentation($chldID, $r);
+                    }
                 } else {
                     IPS_SetVariableCustomPresentation($chldID, []);
                     if (isset($item['customProfile'])) {
