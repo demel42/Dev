@@ -31,7 +31,7 @@ switch ($value) {
         $delay = $valID != false ? GetValueInteger($valID) : 3;
         IPS_LogMessage($scriptName, $scriptInfo . ': power cycle (' . $delay . 's)');
         SHELLY_ToggleAfter($target, 0, false, $delay);
-        SetValueInteger($varID, true);
+        SetValueInteger($varID, 1);
         break;
     default:
         IPS_LogMessage($scriptName, $scriptInfo . ': unknown value');

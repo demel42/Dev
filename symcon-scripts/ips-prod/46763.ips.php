@@ -121,18 +121,17 @@ function GraphBuild($varID, $opts)
     }
 
     // bei weniger als 2 Datenpunkten streikt die Bibliothek
-    if (count($xdata) < 2) {
-        $xdata = [0, $xdata[0]];
-        $ydata0 = [0, $ydata0[0]];
-        $ydata1 = [0, $ydata1[0]];
-        $ydata_lo = 0;
-    }
     if (count($xdata) < 1) {
         $xdata = [0, 1];
         $ydata0 = [0, 0];
         $ydata1 = [0, 0];
         $ydata_lo = 0;
         $ydata_hi = 0;
+    } elseif (count($xdata) < 2) {
+        $xdata = [0, $xdata[0]];
+        $ydata0 = [0, $ydata0[0]];
+        $ydata1 = [0, $ydata1[0] ?? 0];
+        $ydata_lo = 0;
     }
 
     if (is_numeric($ydata_lo) && is_numeric($ydata_hi)) {
