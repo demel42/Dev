@@ -80,3 +80,10 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
   - 46763: Variablen nur in `switch`-Zweigen gesetzt (unbekannte Option → undefiniert).
   - 24822/35884/57072: `$pair` nicht vorbelegt; 46020: `isHidden` doppelt (harmlos).
   - Zu 16437: Auf ips-prod gibt es derzeit keine Variable `Shelly_Power2`, die falsche Darstellung war also nirgends angewendet.
+
+## a) phpstan Stufe 5 – 10.12.2026
+- 83 Meldungen (ohne `$_IPS`/Modul-Funktionen), davon 2 echte Fehler, **behoben** (Spiegel-Commit 6f42f09):
+  - 44369: `SetValueInteger($varID, true)` → TypeError unter strict_types; jetzt `1`.
+  - 46763: Sonderfall 0/1 Datenpunkte in falscher Reihenfolge (Zugriff auf `$xdata[0]` bei leeren Daten); jetzt erst 0, dann 1, `$ydata1[0] ?? 0`.
+- Rest ohne Handlungsbedarf: jpgraph-Klassen (bewusst ignoriert, s. u.), Konfigurationsschalter im Script (19453, 31726, 20796, 55553, 59523, 15814), toter Debug-Code nach `return` (12419, 13808 – ggf. b), redundante Prüfungen (30200, 50102, 11445, 45389, 52451, 59730, 19297), 36325 leere `$other_map`, 34845 usort-Fehlalarm.
+- jpgraph (46763 u. a.): nur für wenige feste, lange unveränderte Grafiken, keine neuen absehbar → Meldungen dazu ignorieren (Benutzer).
