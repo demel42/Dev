@@ -12,7 +12,7 @@ Festgelegt mit dem Benutzer am 09.12.2026. Die Scripts werden nicht der Reihe na
 - **Homematic-Bestand**: Außer je einem **HM-LC-Dim1TPBU-FM** und **HM-LC-Sw4-Ba-PCB** gibt es nur HmIP. Jede andere Sonderbehandlung von HM-Geräten (alte Bauweise, altes Protokoll) kann entfallen.
 
 ## c) Gruppenschaltung – Stand
-**ABGESCHLOSSEN (10.12.2026):** Ablaufpläne erzeugt und eingebunden, 15814 bereinigt, 47701 gelöscht; b) laut Benutzer ebenfalls bereinigt. Offen nur: Alarm-Test 53218/31496 (Benutzer), `Migrate()` in SwitchtimeDetermination (Modul-Sitzung).
+**ABGESCHLOSSEN (10.12.2026):** Ablaufpläne erzeugt und eingebunden, 15814 bereinigt, 47701 gelöscht; b) laut Benutzer ebenfalls bereinigt. Offen nur: **Rauchmelder-Alarm** testen, 53218 an / 31496 aus (Benutzer); SwitchtimeDetermination `CompleteModuleUpdate()` → `actions` leeren (Befund 10 in `reviews/IPSymconSwitchtimeDetermination.md`, Modul-Sitzung).
 
 Aufrufe von `RunDeviceGroup()` (47701):
 - 46313 – Rauchmelder-Auslösung: Gruppen 23621, 50641, 13501 (`on`), 28927 (`moveup`); `36906 light.on` (Netatmo) hat der Benutzer bereits entfernt
