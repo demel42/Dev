@@ -16,7 +16,7 @@
 | 7 | Gelöschte Referenzvariable wird stillschweigend wie „keine Referenz“ behandelt (feste Zeit aus dem Wochenplan) | niedrig | behoben 1.10.1 |
 | 8 | Stil: `json_decode()` ungeprüft (`state`, `time_definitions`), `!in_array`, `isset() ? :` | Stil | behoben 1.10.1 |
 | 9 | README: „Zeitversatz in Sekunden“ – es gibt inzwischen die Spalte „Einheit“; Tippfehler | Doku | behoben 1.10.1 |
-| 10 | `CompleteModuleUpdate()`, Block < 1.4: Die Aktionen werden aus der alten Eigenschaft `actions` nach `time_definitions[].actions` übernommen, `actions` bleibt aber gefüllt (Altlast; auf ips-prod am 09.12.2026 per Script in allen 13 Instanzen geleert). Vorschlag: nach der Übernahme `IPS_SetProperty($this->InstanceID, 'actions', json_encode([]))`. | niedrig | offen (aus Scripts-Review 10.12.2026) |
+| 10 | `CompleteModuleUpdate()`, Block < 1.4: Die Aktionen werden aus der alten Eigenschaft `actions` nach `time_definitions[].actions` übernommen, `actions` bleibt aber gefüllt (Altlast; auf ips-prod am 09.12.2026 per Script in allen 13 Instanzen geleert). Vorschlag: nach der Übernahme `IPS_SetProperty($this->InstanceID, 'actions', json_encode([]))`. | niedrig | behoben 10.12.2026 (noch nicht committet) |
 
 ## Hinweise (bleiben so, Entscheidung des Benutzers 04.12.2026)
 
