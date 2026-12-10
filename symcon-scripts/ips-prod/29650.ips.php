@@ -37,8 +37,7 @@ $modules = [];
 // $modules[] = 'IPSymconPowrPilot';
 // $modules[] = 'IPSymconPulsecounter';
 // $modules[] = 'IPSymconPVsurplus';
-//
-$modules[] = 'IPSymconScriptDeployment';
+// $modules[] = 'IPSymconScriptDeployment';
 // $modules[] = 'IPSymconServerInfo';
 // $modules[] = 'IPSymconSipgate';
 // $modules[] = 'IPSymconSolarwatt';
