@@ -676,30 +676,6 @@ function Inventory_Calculate()
     IPS_LogMessage(__FUNCTION__, 'total=' . $total . ', lowbat=' . $n_lowbat . ', config=' . $n_config_pending . ', unreach=' . $n_unreach . ', duty_cycle=' . $n_duty_cycle . ', valve_state=' . $n_valve_state);
 }
 
-function Inventory_rssi_one_color($lower_bound, $upper_bound, $rssi)
-{
-    $result = 256 * ($rssi - $lower_bound) / ($upper_bound - $lower_bound);
-    if ($result < 0) {
-        $result = 0;
-    }
-    if ($result > 255) {
-        $result = 255;
-    }
-    return intval($result);
-}
-
-function Inventory_rssi_color($rssi)
-{
-    if ($rssi < 65536) {
-        $red = rssi_one_color(-20, -100, $rssi);
-        $green = rssi_one_color(-120, -100, $rssi);
-    } else {
-        $red = 0;
-        $green = 0;
-    }
-    return sprintf('#%02X%02X00', $red, $green);
-}
-
 function Inventory_BuildHtmlBox($infos)
 {
     $detailed = false;
