@@ -54,3 +54,13 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 ### b) 15814 bereinigt (10.12.2026 07:17)
 - Entfernt (15 Funktionen, −462 Zeilen, 37.727 → 19.906 Bytes): DeviceRequest, ExecuteDeviceRequest, ExecuteScheduledAction, GetScheduledActionName; HM_DimmerBrighter/Darker/SetLevel, HM_ThermoSetTemperature, HM_ShutterMove/StepUp/StepDown (nur von DeviceRequest genutzt); HM_SwitchPowerToggle/Status, HM_ThermoToggleBoost, HM_ShutterCreateExtraVariables (ungenutzt; Letzteres in 40470 vorhanden). Behalten auf Wunsch: Util_IpInNet. Diff: `15814-b.diff`.
 - Offen: 47701 löscht der Benutzer in Symcon; Generator 46344 nutzt DeviceRequest nicht mehr produktiv (Test).
+
+## a) Fehlerprüfung – Stand 10.12.2026
+- `php -l`: alle 357 Scripts fehlerfrei.
+- Funktionsaufrufe (Tokenizer, gegen PHP, Kernel-Stubs, Modul-Präfixe, Script-Definitionen; Rest per `function_exists` auf ips-test 10.0) – nur 2 unbekannt:
+  - **31726** (INVENTORY_HELPER): `Inventory_rssi_color()` ruft `rssi_one_color()` statt `Inventory_rssi_one_color()` auf; beide Funktionen werden nirgends aufgerufen → entfernen (b) oder Aufruf korrigieren.
+  - **45566** „Alarm setzen“ (Alarmierung 18621): unfertig, endet mit `GetValueFormated()` (gibt es nicht), letzter Lauf 28.09.2022, nicht referenziert → löschen.
+- Einbindungen: alle Aufrufe von Helferfunktionen sind durch `require_once` gedeckt; alle `GetLocalConfig()`-Schlüssel existieren in 36325.
+- `getChilds()` vierfach definiert (31726, 42815, 57316, 58970), kein Konflikt, da nie gemeinsam eingebunden → Kandidat für b).
+- Logs 07.–10.12.: nur Laufzeitwarnungen von Geräten (45748 HmIP UNREACH, 12419 DNS des Wechselrichters), keine Codefehler.
+- Werkzeuge (Scratchpad, nicht gesichert): fncheck.php, inccheck.php.

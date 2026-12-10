@@ -1,21 +1,20 @@
-# Scripts unter Kategorie 24369 „Test“ (nicht produktiv, nicht prüfen) – Stand 09.12.2026
+# Scripts unter Kategorie 24369 „Test“ (nicht produktiv, nicht prüfen) – Stand 10.12.2026
 12498
 14662
 14774
 15772
 16424
+19768
 21071
 23775
 24447
 26033
 26690
-27569
 27949
 30181
 30957
 31631
 35722
-36142
 36566
 36784
 38215
@@ -25,7 +24,6 @@
 45521
 46344
 47692
-47701
 49136
 51895
 53979
