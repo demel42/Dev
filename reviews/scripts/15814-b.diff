@@ -1,6 +1,34 @@
 --- /tmp/claude-1002/s/256539493975/scratchpad/15814.orig.php	2026-12-09 11:37:05.144783539 +0100
-+++ /tmp/claude-1002/s/256539493975/scratchpad/15814.new.php	2026-12-09 11:37:17.170153224 +0100
-@@ -226,65 +226,6 @@
++++ /tmp/claude-1002/s/256539493975/scratchpad/15814.new.php	2026-12-10 07:16:57.491084595 +0100
+@@ -137,27 +137,6 @@
+     return $r;
+ }
+ 
+-function HM_SwitchPowerToggle($instID)
+-{
+-    $state = GetValueBoolean(IPS_GetObjectIDByIdent('STATE', $instID));
+-    $new_state = !$state;
+-    $time_start = microtime(true);
+-    $r = @RequestAction(IPS_GetObjectIDByIdent('STATE', $instID), $new_state);
+-    $duration = round(microtime(true) - $time_start, 2);
+-    if ($r == false) {
+-        // echo __FUNCTION__ . '(' . HM_PrintTarget($instID) . ') failed after ' . $duration . 's' . PHP_EOL;
+-        $n = HM_PauseWrites();
+-        IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($instID) . '\\STATE, ' . bool2str($new_state) . ') failed after ' . $duration . 's, paused ' . $n . 's');
+-    }
+-    return $r;
+-}
+-
+-function HM_SwitchPowerStatus($instID)
+-{
+-    $state = GetValueBoolean(IPS_GetObjectIDByIdent('STATE', $instID));
+-    return $state;
+-}
+-
+ function HM_SwitchPowerPulse($instID, $delay)
+ {
+     $time_start = microtime(true);
+@@ -226,65 +205,6 @@
      return $r;
  }
  
@@ -66,7 +94,7 @@
  // ********* Thermostat (HmIP-BWTH, HmIP-eTRV-2, HmIP-eTRV-E, HmIP-WTH-1, HmIP-WTH-2)
  
  // Darstellung des Thermostat-Betriebsmodus
-@@ -377,42 +318,6 @@
+@@ -377,42 +297,6 @@
      return $mode;
  }
  
@@ -109,7 +137,44 @@
  // Sicherstellen, das nur "manu" oder "boost" eingestellt ist
  function HM_ThermoAdjustMode($instID)
  {
-@@ -556,60 +461,6 @@
+@@ -424,36 +308,6 @@
+     }
+ }
+ 
+-// Umschalten zwischen "boost" und "manu"
+-function HM_ThermoToggleBoost($instID)
+-{
+-    $chan1 = HM_GetInstanceForChannel($instID, '1');
+-    $r = false;
+-    $type = Util_Gerate2Typ($chan1);
+-    switch ($type) {
+-        case 'HmIP-BWTH':
+-        case 'HmIP-eTRV-2':
+-        case 'HmIP-eTRV-E':
+-        case 'HmIP-WTH-1':
+-        case 'HmIP-WTH-2':
+-            $boost = GetValueBoolean(IPS_GetObjectIDByIdent('BOOST_MODE', $chan1));
+-            $new_boost = !$boost;
+-            $time_start = microtime(true);
+-            $r = @RequestAction(IPS_GetObjectIDByIdent('BOOST_MODE', $chan1), $new_boost);
+-            $duration = round(microtime(true) - $time_start, 2);
+-            if ($r == false) {
+-                // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . ') failed after ' . $duration . 's' . PHP_EOL;
+-                $n = HM_PauseWrites();
+-                IPS_LogMessage(__FUNCTION__, 'RequestAction(' . HM_PrintTarget($chan1) . '\\BOOST_MODE, ' . bool2str($new_boost) . ') failed after ' . $duration . 's, paused ' . $n . 's');
+-            }
+-            break;
+-        default:
+-            // echo __FUNCTION__ . '(' . HM_PrintTarget($chan1) . '): unsupported type \'' . $type . '\'' . PHP_EOL;
+-            break;
+-    }
+-    return $r;
+-}
+-
+ // Betriebsmodus setzen
+ function HM_ThermoSetControlMode($instID, $mode)
+ {
+@@ -556,60 +410,6 @@
      return $r;
  }
  
@@ -170,7 +235,41 @@
  function HM_ShutterSyncLevel($instID)
  {
      $chan3 = HM_GetInstanceForChannel($instID, '3');
-@@ -729,246 +580,11 @@
+@@ -637,33 +437,6 @@
+     }
+ }
+ 
+-function HM_ShutterCreateExtraVariables($instID)
+-{
+-    $chan4 = HM_GetInstanceForChannel($instID, '4');
+-
+-    $action = @IPS_GetObjectIDByName('IPS.SetValue', GetLocalConfig('Aktions-Scripte'));
+-
+-    $varID = @IPS_GetObjectIDByIdent('MINIMUM_LEVEL', $chan4);
+-    if ($varID == false) {
+-        $varID = IPS_CreateVariable(VARIABLETYPE_FLOAT);
+-        IPS_SetName($varID, 'minimale Rolladenhöhe');
+-        IPS_SetParent($varID, $chan4);
+-        IPS_SetIdent($varID, 'MINIMUM_LEVEL');
+-        IPS_SetVariableCustomProfile($varID, 'HM.ShutterPosition.Reversed');
+-        IPS_SetVariableCustomAction($varID, $action);
+-    }
+-
+-    $varID = @IPS_GetObjectIDByIdent('MINIMUM_LEVEL_ACTIVE', $chan4);
+-    if ($varID == false) {
+-        $varID = IPS_CreateVariable(VARIABLETYPE_BOOLEAN);
+-        IPS_SetName($varID, 'minimale Rolladenhöhe beachten');
+-        IPS_SetParent($varID, $chan4);
+-        IPS_SetIdent($varID, 'MINIMUM_LEVEL_ACTIVE');
+-        IPS_SetVariableCustomProfile($varID, 'Local.JaNein');
+-        IPS_SetVariableCustomAction($varID, $action);
+-    }
+-}
+-
+ function HM_ShutterGetMinimumLevel($instID)
+ {
+     $chan4 = HM_GetInstanceForChannel($instID, '4');
+@@ -729,246 +502,11 @@
  
  // ********* allgemeine Geräte-Hilfsfunktionen *********
  
