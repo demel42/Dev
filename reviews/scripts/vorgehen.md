@@ -73,7 +73,7 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
   - 26218 `Event_CreateTrigger4Script()`: findet es das Ereignis schon, ist `$evnID` undefiniert (Rückgabe null + Warning); richtig `$evnID = $id`.
   - 45320 (Sicherheit): Zweig „Raum ohne Visu-Eintrag“ nutzt undefiniertes `$room`, doppelter Schlüssel `roomPos` statt `roomId`, schreibt nach `$visu[$roomID]` statt `$visu`.
   - 31726 `Inventory_UpdateDatapoint()`: undefiniertes `$dp`, `IPS_LogMessage` mit 3 Argumenten (→ ArgumentCountError); Funktion ungenutzt → entfernen.
-- Kleinigkeiten:
+- Kleinigkeiten (**behoben 10.12.2026**, Spiegel-Commit a979493; 46763 `$val1` ist ein Fehlalarm, gleiche Bedingung beim Setzen und Lesen):
   - 22 Scripts mit gleichem Muster (z. B. 13016): `$idV` nicht mit `[]` vorbelegt – nur ohne Links ein Problem.
   - 45320/59776: `$state_str`/`$state_col` ohne `default` im `switch`.
   - 59730:389: Meldung „nicht gefunden“ gibt `$instID`/`$addr` der letzten Schleifenrunde aus statt `$address`.
