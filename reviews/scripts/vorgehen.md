@@ -58,8 +58,8 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 ## a) Fehlerprüfung – Stand 10.12.2026
 - `php -l`: alle 357 Scripts fehlerfrei.
 - Funktionsaufrufe (Tokenizer, gegen PHP, Kernel-Stubs, Modul-Präfixe, Script-Definitionen; Rest per `function_exists` auf ips-test 10.0) – nur 2 unbekannt:
-  - **31726** (INVENTORY_HELPER): `Inventory_rssi_color()` ruft `rssi_one_color()` statt `Inventory_rssi_one_color()` auf; beide Funktionen werden nirgends aufgerufen → entfernen (b) oder Aufruf korrigieren.
-  - **45566** „Alarm setzen“ (Alarmierung 18621): unfertig, endet mit `GetValueFormated()` (gibt es nicht), letzter Lauf 28.09.2022, nicht referenziert → löschen.
+  - **31726** (INVENTORY_HELPER): `Inventory_rssi_color()` ruft `rssi_one_color()` statt `Inventory_rssi_one_color()` auf; beide ungenutzt → **entfernt 10.12.2026**.
+  - **45566** „Alarm setzen“ (Alarmierung 18621): unfertig, endet mit `GetValueFormated()` (gibt es nicht), letzter Lauf 28.09.2022, nicht referenziert → **vom Benutzer gelöscht** (samt Variablen), 10.12.2026.
 - Einbindungen: alle Aufrufe von Helferfunktionen sind durch `require_once` gedeckt; alle `GetLocalConfig()`-Schlüssel existieren in 36325.
 - `getChilds()` vierfach definiert (31726, 42815, 57316, 58970), kein Konflikt, da nie gemeinsam eingebunden → Kandidat für b).
 - Logs 07.–10.12.: nur Laufzeitwarnungen von Geräten (45748 HmIP UNREACH, 12419 DNS des Wechselrichters), keine Codefehler.
