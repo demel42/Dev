@@ -68,7 +68,7 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 ## a) Vertiefung mit phpstan – 10.12.2026
 - phpstan 2.4.0, Stufe 1, 325 produktive Scripts (ohne Test-Kategorie), Kernel-Signaturen aus SymconStubs (GlobalStubs/ConstantStubs).
   Ausgeblendet: `$_IPS` (670×), `function.notFound` (Modul-Funktionen; Existenz in a) geprüft), jpgraph in 46763.
-- Echte Fehler:
+- Echte Fehler (**alle behoben 10.12.2026**, Spiegel-Commit 3e0a108):
   - 16437 (Shelly-Typ): `Shelly_Power2` hat `customPresentation` doppelt, der zweite Eintrag (Energie kWh) gewinnt → Phase C Leistung bekommt die falsche Darstellung.
   - 26218 `Event_CreateTrigger4Script()`: findet es das Ereignis schon, ist `$evnID` undefiniert (Rückgabe null + Warning); richtig `$evnID = $id`.
   - 45320 (Sicherheit): Zweig „Raum ohne Visu-Eintrag“ nutzt undefiniertes `$room`, doppelter Schlüssel `roomPos` statt `roomId`, schreibt nach `$visu[$roomID]` statt `$visu`.
@@ -79,3 +79,4 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
   - 59730:389: Meldung „nicht gefunden“ gibt `$instID`/`$addr` der letzten Schleifenrunde aus statt `$address`.
   - 46763: Variablen nur in `switch`-Zweigen gesetzt (unbekannte Option → undefiniert).
   - 24822/35884/57072: `$pair` nicht vorbelegt; 46020: `isHidden` doppelt (harmlos).
+  - Zu 16437: Auf ips-prod gibt es derzeit keine Variable `Shelly_Power2`, die falsche Darstellung war also nirgends angewendet.
