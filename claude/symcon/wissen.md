@@ -7,6 +7,10 @@
 ## Nachrichten
 - `IM_CHANGESTATUS` in `MessageSink()`: `$Data[0]` = **neuer** Status, `$Data[1]` = alter Status (undokumentiert; am WebSocket-IO von AutomowerConnect nachgewiesen: 102→200→104). Bei anderen Nachrichtentypen ist `$Data` anders belegt.
 
+## Modul-Update (Migration)
+- Die Module nutzen für Anpassungen bei einem Versionswechsel `CheckModuleUpdate()` und `CompleteModuleUpdate()` aus CommonStubs, nicht `Migrate()` von Symcon. Der Benutzer hat sie selbst entwickelt, lange bevor es `Migrate()` gab, damit Nutzer nicht mehr von Hand nacharbeiten müssen. `Migrate()` hält er für wenig differenziert.
+- Muster: `CheckModuleUpdate()` liefert je Versionsstufe (`version2num($oldInfo) < version2num('x.y')`) einen übersetzten Hinweistext, `CompleteModuleUpdate()` führt den gleichnamigen Block aus. Eine neue Migration gehört als eigener Versionsblock in beide Funktionen. Wird eine alte Eigenschaft übernommen, die Alt-Eigenschaft danach leeren.
+
 ## Timer
 - Symcon-Timer (`RegisterTimer`/`MaintainTimer`) gehen bei einem Neustart verloren. Was weiterlaufen muss (Ablauf einer Stummschaltung, laufende Sequenz), aus gespeichertem Zustand (Attribut, Variable) in `ApplyChanges()` bzw. bei `KR_READY` wiederherstellen oder verwerfen (Beispiel: NetatmoSecurity Detector `RestoreMuteRelease`).
 
