@@ -184,30 +184,30 @@ foreach ($jobs as [$flowName, $parts, $oldName]) {
     echo '=== ' . $flowName . PHP_EOL;
     $steps = [];
     foreach ($parts as [$grpID, $cmd]) {
-    if (IPS_ObjectExists($grpID) == false) {
-        echo '!! Gruppe ' . $grpID . ' existiert nicht' . PHP_EOL;
-        $errors++;
-        continue;
-    }
-    echo '  -- Gruppe ' . IPS_GetName($grpID) . ' (' . $grpID . '): ' . $cmd . PHP_EOL;
-    foreach (IPS_GetChildrenIDs($grpID) as $chldID) {
-        $objID = $chldID;
-        if (IPS_GetObject($chldID)['ObjectType'] == OBJECTTYPE_LINK) {
-            $objID = IPS_GetLink($chldID)['TargetID'];
-        }
-        $info = (string) $objID;
-        $r = BuildStep($objID, $cmd, $info);
-        if (is_array($r)) {
-            $steps[] = $r;
-            if ($WAIT_MS > 0) {
-                $steps[] = ['actionID' => ACT_WAIT, 'parameters' => ['DURATION' => $WAIT_MS, 'UNIT' => 1, 'TARGET' => -1]];
-            }
-            echo '   ok  ' . $info . PHP_EOL;
-        } else {
-            echo '   !!  ' . $info . ': ' . $r . PHP_EOL;
+        if (IPS_ObjectExists($grpID) == false) {
+            echo '!! Gruppe ' . $grpID . ' existiert nicht' . PHP_EOL;
             $errors++;
+            continue;
         }
-    }
+        echo '  -- Gruppe ' . IPS_GetName($grpID) . ' (' . $grpID . '): ' . $cmd . PHP_EOL;
+        foreach (IPS_GetChildrenIDs($grpID) as $chldID) {
+            $objID = $chldID;
+            if (IPS_GetObject($chldID)['ObjectType'] == OBJECTTYPE_LINK) {
+                $objID = IPS_GetLink($chldID)['TargetID'];
+            }
+            $info = (string) $objID;
+            $r = BuildStep($objID, $cmd, $info);
+            if (is_array($r)) {
+                $steps[] = $r;
+                if ($WAIT_MS > 0) {
+                    $steps[] = ['actionID' => ACT_WAIT, 'parameters' => ['DURATION' => $WAIT_MS, 'UNIT' => 1, 'TARGET' => -1]];
+                }
+                echo '   ok  ' . $info . PHP_EOL;
+            } else {
+                echo '   !!  ' . $info . ': ' . $r . PHP_EOL;
+                $errors++;
+            }
+        }
     }
 
     $content = [
