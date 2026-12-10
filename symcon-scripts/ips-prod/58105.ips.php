@@ -29,7 +29,7 @@ PresentationTemplate_Extract('Local.Tischlampe', true);
 PresentationTemplate_Extract('Local.Ventilator', true);
  */
 
-/**/
+/*
 PresentationTemplate_Create('HM.Contact', true);
 PresentationTemplate_Create('HM.Door', true);
 PresentationTemplate_Create('HM.Window', true);
@@ -52,4 +52,4 @@ PresentationTemplate_Create('Local.Strahler', true);
 PresentationTemplate_Create('Local.Stromversorgung', true);
 PresentationTemplate_Create('Local.Tischlampe', true);
 PresentationTemplate_Create('Local.Ventilator', true);
- /**/
+ */
