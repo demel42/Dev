@@ -64,3 +64,18 @@ Idee: Ein Generator erzeugt aus einer Gruppe (Kategorie mit Links auf Geräte) u
 - `getChilds()` vierfach definiert (31726, 42815, 57316, 58970), kein Konflikt, da nie gemeinsam eingebunden → Kandidat für b).
 - Logs 07.–10.12.: nur Laufzeitwarnungen von Geräten (45748 HmIP UNREACH, 12419 DNS des Wechselrichters), keine Codefehler.
 - Werkzeuge (Scratchpad, nicht gesichert): fncheck.php, inccheck.php.
+
+## a) Vertiefung mit phpstan – 10.12.2026
+- phpstan 2.4.0, Stufe 1, 325 produktive Scripts (ohne Test-Kategorie), Kernel-Signaturen aus SymconStubs (GlobalStubs/ConstantStubs).
+  Ausgeblendet: `$_IPS` (670×), `function.notFound` (Modul-Funktionen; Existenz in a) geprüft), jpgraph in 46763.
+- Echte Fehler:
+  - 16437 (Shelly-Typ): `Shelly_Power2` hat `customPresentation` doppelt, der zweite Eintrag (Energie kWh) gewinnt → Phase C Leistung bekommt die falsche Darstellung.
+  - 26218 `Event_CreateTrigger4Script()`: findet es das Ereignis schon, ist `$evnID` undefiniert (Rückgabe null + Warning); richtig `$evnID = $id`.
+  - 45320 (Sicherheit): Zweig „Raum ohne Visu-Eintrag“ nutzt undefiniertes `$room`, doppelter Schlüssel `roomPos` statt `roomId`, schreibt nach `$visu[$roomID]` statt `$visu`.
+  - 31726 `Inventory_UpdateDatapoint()`: undefiniertes `$dp`, `IPS_LogMessage` mit 3 Argumenten (→ ArgumentCountError); Funktion ungenutzt → entfernen.
+- Kleinigkeiten:
+  - 22 Scripts mit gleichem Muster (z. B. 13016): `$idV` nicht mit `[]` vorbelegt – nur ohne Links ein Problem.
+  - 45320/59776: `$state_str`/`$state_col` ohne `default` im `switch`.
+  - 59730:389: Meldung „nicht gefunden“ gibt `$instID`/`$addr` der letzten Schleifenrunde aus statt `$address`.
+  - 46763: Variablen nur in `switch`-Zweigen gesetzt (unbekannte Option → undefiniert).
+  - 24822/35884/57072: `$pair` nicht vorbelegt; 46020: `isHidden` doppelt (harmlos).
