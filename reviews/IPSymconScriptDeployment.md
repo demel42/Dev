@@ -32,6 +32,12 @@
 - Quellsystem-Bereich wieder ExpansionPanel (Listen im ColumnLayout, Laden beim Aufklappen), vorgemerkte Skripte in der oberen Liste mit „Vormerkung entfernen“, Listen bis 20 Zeilen – vom Benutzer getestet
 - WebHook-Prüfung: keine WebHooks, kein OAuth
 
+## v1.9 (12.12.2026)
+
+- Quellsystem: „Skript aus Paket entfernen“ (Popup mit Select aller Paketskripte, Vormerkung im Buffer `SourcePendingRemoval`, Option Ausschluss); „Ins Repository übernehmen“ löscht Datei, dictionary-Eintrag und Verknüpfung, Ausschluss nur per `UpdateFormField('excluded_objects', …)` (Store: kein `IPS_SetProperty`) – Benutzer übernimmt
+- Getestet mit basics v40 (35884 auf ips-prod, 20767 auf ips-test): Quellsystem zeigt bis zum Abgleich den Eintrag als „fehlt“ (id 0, aus altem lokalen Archiv) – verschwindet beim Abgleich; Ziel: „im Repository gelöscht“, Skript bleibt
+- WebHook-Prüfung: keine WebHooks, kein OAuth
+
 ## Bewusste Entscheidungen
 
 - `ReadAutoload()`/`WriteAutoload()` geben Fehler zusätzlich per `echo` aus – einmalig per Hand im Skript zur Initialisierung, `echo` ist dort das Mittel der Wahl (Benutzer, 06.12.2026)
