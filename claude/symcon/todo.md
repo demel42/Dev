@@ -36,5 +36,7 @@ Betrifft alle Module mit Variablenprofilen, besonders mit eigenen (v. a. Integer
   - Legacy: `['PRESENTATION' => VARIABLE_PRESENTATION_LEGACY /* {4153A8D4-5C33-C65F-C1F3-7B61AAF99B1C} */, 'PROFILE' => '~Temperature']`.
   - `IPS_GetVariable`: `VariablePresentation` (System/Modul) vs. `VariableCustomPresentation` (Benutzer), analog `VariableProfile`/`VariableCustomProfile`.
   - RegisterVariable*: bei bestehender Variable wird nur die Darstellung aktualisiert, wenn abweichend. Für MaintainVariable nicht dokumentiert → praktisch prüfen (ips-test).
-  - Ein Verbot für Module, Vorlagen anzulegen, steht nicht in den gelesenen SDK-Seiten (ggf. Store-Review-Richtlinien); gilt als Vorgabe des Benutzers.
+- Vorlagen: Anlegen liefert eine neue GUID, eine feste GUID ist nicht möglich. Der Benutzer hat das in der Community und mit dem Entwickler Niels besprochen: aufgenommen, aber nicht geplant. → Vom Ist-Zustand ausgehen, keine Lösung über Vorlagen.
+- Mindestversion (Benutzer): Darstellungen gibt es seit 8.0, dort aber anfällig und unvollständig → für die Umstellung **9.0** ansetzen.
+- Versionsabhängigkeit (Benutzer): Bis 9.1 wurden Optionen, die nicht zur Darstellung passen, stillschweigend ignoriert. **Ab 9.2 ist jede unpassende Option ein Fehler.** Die Funktionalität muss also damit rechnen, dass sich Darstellungen und ihre zulässigen Parameter im Detail je Symcon-Version unterscheiden: nur passende Parameter übergeben, ggf. versionsabhängig.
 - Stand Module: keines nutzt bisher Darstellungen; `compatibility.version` meist 6.0/6.2 → Umschaltung nur zur Laufzeit per Versionsprüfung.
