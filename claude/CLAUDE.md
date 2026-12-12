@@ -13,7 +13,7 @@
   - `claude/` – diese Datei, die Skills `symcon-*` und `symcon/` (wissen, todo, einrichtung = Benutzer `claude` auf einem Rechner einrichten); `~/.claude/…` sind Symlinks dorthin. Änderungen daran also immer in `Dev` committen und pushen.
   - `reviews/<Modul>.md` – Review-Ergebnisse (nicht mehr `docs/REVIEW.md` im öffentlichen Modul-Repo).
   - `bin/module-version.sh` – einzige Quelle des Scripts (`~/.local/bin/module-version.sh` ist ein Symlink).
-  - Commit mit `git -c user.name='Ch. Damsky' -c user.email='demel42@web.de' commit …` (ohne `Co-Authored-By`), Message frei und kurz auf Deutsch. Committen und `git -C /home/claude/Dev push` darf ich dort eigenständig (Freigabe des Benutzers, 05.12.2026); dem Benutzer kurz sagen, was geändert wurde.
+  - Commit als `Ch. Damsky <demel42@web.de>` (in `~/Dev` per `git config user.name/user.email` fest eingetragen, auf ips-prod und ips-test; ohne `Co-Authored-By`), Message frei und kurz auf Deutsch. Committen und `git -C /home/claude/Dev push` darf ich dort eigenständig (Freigabe des Benutzers, 05.12.2026); dem Benutzer kurz sagen, was geändert wurde.
   - Fetch geht über meinen SSH-Key (`git@github.com:demel42/Dev.git`); die eigene `pushurl` hebt dort die Push-Sperre auf – nur in diesem Repo.
 - Neue Anweisungen des Benutzers an die passende Stelle eintragen und ihm sagen, wo. Was mehr als ein Modul betrifft, gehört hierher bzw. in die genannten Dateien/Skills – nicht ins Projekt-Memory (das ist in anderen Modulen unsichtbar).
 

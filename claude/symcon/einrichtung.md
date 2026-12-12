@@ -74,6 +74,8 @@ git config --global --add url.no_push.pushInsteadOf git@github.com:
 ```bash
 git clone git@github.com:demel42/Dev.git ~/Dev
 git -C ~/Dev config remote.origin.pushurl git@github.com:demel42/Dev.git   # hebt die Push-Sperre nur hier auf
+git -C ~/Dev config user.name 'Ch. Damsky'
+git -C ~/Dev config user.email 'demel42@web.de'
 
 mkdir -p ~/.claude/skills ~/.local/bin
 ln -s ~/Dev/claude/CLAUDE.md ~/.claude/CLAUDE.md
