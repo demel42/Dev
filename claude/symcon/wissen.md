@@ -4,6 +4,9 @@
 - Reale Objekt-IDs nur im Bereich 10000 … 59999.
 - `1` ist (seit Symcon 8) der Platzhalter für „ungültig/kein Objekt“. `0` ist ein reales Objekt (Wurzel des Objektbaums) und **nicht** als „kein Objekt“ zu verwenden (z. B. `TargetID` bei `VISU_PostNotificationEx` → `1`). Ältere Funktionen wie `WFC_PushNotification` verwenden weiterhin `0`.
 
+## Testobjekte
+- Auf allen Systemen des Benutzers gibt es eine Kategorie „Test“ direkt unter der Wurzel (ID 0). Testinstanzen und andere Testobjekte gehören dorthin; die Kategorie wird u. a. von IntegrityCheck nicht beachtet.
+
 ## Nachrichten
 - `IM_CHANGESTATUS` in `MessageSink()`: `$Data[0]` = **neuer** Status, `$Data[1]` = alter Status (undokumentiert; am WebSocket-IO von AutomowerConnect nachgewiesen: 102→200→104). Bei anderen Nachrichtentypen ist `$Data` anders belegt.
 
