@@ -43,6 +43,8 @@ Betrifft alle Module mit Variablenprofilen, besonders mit eigenen (v. a. Integer
     - `''` setzt die Darstellung auf leer (`[]`); wirksam ist dann die Standard-Wertanzeige (bei bool mit Aus/An-Optionen).
     - Unpassender Parameter (Wertanzeige + `OPTIONS` bei Integer): Warnung „Parameter OPTIONS is not defined for this presentation“, Rückgabe `false`, alte Darstellung bleibt unverändert. Bei bool hat die Wertanzeige dagegen `OPTIONS` → zulässige Parameter hängen auch vom Variablentyp ab.
     - Schalter-Darstellung ohne Aktion: `MaintainVariable()` meldet nichts (Meckern nur in der Konsole). `MaintainAction()` ändert die Darstellung nicht.
+    - **Aufzählung ohne Aktion in der Kachel-Visu: zeigt nur die nackte Zahl („1“), nicht den Text** (Screenshot des Benutzers, 12.12.2026); mit Aktion Auswahlknöpfe. `GetValueFormatted()` liefert dagegen in beiden Fällen den Text. → Ohne Aktion taugt die Aufzählung nicht für Anzeige-Variablen.
+    - Ersatz für Integer/Float ohne Aktion: Wertanzeige mit `INTERVALS_ACTIVE` und je Wert ein Intervall (`IntervalMinValue` = `IntervalMaxValue` = Wert, `ConstantActive` true, `ConstantValue` = Text); von `MaintainVariable()` angenommen, `GetValueFormatted()` = Text (Variable `IV`, 45284). Kachel-Ansicht noch bestätigen. Bei Bool/String hat die Wertanzeige stattdessen `OPTIONS`.
     - `VariableCustomPresentation` des Benutzers bleibt unberührt und hat Vorrang.
     - Typwechsel: Variable wird gelöscht und neu angelegt (neue ID).
     - `IPS_GetVariablePresentation()` liefert die wirksame Darstellung mit allen Defaults – nützlich zum Vergleichen.
