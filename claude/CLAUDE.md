@@ -23,6 +23,7 @@
   - Größere Umbauten vorher ankündigen, damit der Benutzer den Zeitpunkt wählen kann.
 - Rechner `ips-prod` (Produktiv) und `ips-test`: per `hostname` prüfen; auf `ips-prod` besonders vorsichtig.
   - `ips-test` dient vor allem zum Testen neuer Symcon-Versionen und hat wenig eigene Funktionalität; die Scripts sind weitgehend per ScriptDeployment von `ips-prod` repliziert.
+  - Gegenseitiger Zugang als `claude` per `ssh ips-test` bzw. `ssh ips-prod` (Key, ohne sudo; seit 12.12.2026). Dort gelten dieselben Regeln; auf dem anderen Rechner nur ändern, wenn die Aufgabe dort liegt, und es dem Benutzer sagen. Einrichtung: `symcon/einrichtung.md`.
 - Git in Modulordnern immer mit `git -c safe.directory='*' …` (Verzeichnisse gehören `root`, sonst „dubious ownership“) – auch schon vor dem Skill `symcon-modul-start`.
 - **Reload-Hinweis** nur, wenn öffentliche Funktionen, `module.json`, Properties oder Attribute geändert/ergänzt wurden. Reine PHP-Änderungen, Formular und Übersetzungen gelten sofort (ggf. Instanz-Konfiguration neu öffnen).
 

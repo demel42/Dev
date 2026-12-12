@@ -89,3 +89,11 @@ ln -s ~/Dev/bin/module-version.sh ~/.local/bin/module-version.sh
 - `touch /var/lib/symcon/modules/<Modul>/x && stat -c '%a %U:%G' …/x && rm …/x` → `664`, kein x-Bit
 - `ssh -T git@github.com` (bzw. Deploy-Key: `git -C ~/Dev fetch`)
 - `git config --global --get-all url.no_push.pushInsteadOf` → beide Werte
+
+## Stand ips-test (12.12.2026)
+
+- Eingerichtet am 06.12.2026 nach diesem Muster (Claude Code, `Dev`, Symlinks, Push-Sperre, `settings.json`).
+- GitHub: ebenfalls Konto-Key `id_ed25519_claude` (meldet sich als `demel42`) – nicht der empfohlene Deploy-Key.
+- Rechner untereinander: Key `~/.ssh/id_rsa` (Typ ed25519 trotz Name) auf beiden Rechnern, gegenseitig in `authorized_keys`.
+- Abweichung: `/var/lib/symcon/modules` selbst hat `other::rwx` (ips-prod: `r-x`).
+- Einige Dateien mit ACL-Maske `rwx` (`674`), z. B. ScriptDeployment `module.php`/`CHANGELOG.md` – über fix-perms (root).
