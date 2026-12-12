@@ -95,5 +95,5 @@ ln -s ~/Dev/bin/module-version.sh ~/.local/bin/module-version.sh
 - Eingerichtet am 06.12.2026 nach diesem Muster (Claude Code, `Dev`, Symlinks, Push-Sperre, `settings.json`).
 - GitHub: ebenfalls Konto-Key `id_ed25519_claude` (meldet sich als `demel42`), so gewollt.
 - Rechner untereinander: Key `~/.ssh/id_rsa` (Typ ed25519 trotz Name) auf beiden Rechnern, gegenseitig in `authorized_keys`.
-- `/var/lib/symcon/modules`: `other::rwx` am 12.12.2026 auf `r-x` korrigiert. Offen: Modulordner darunter (197 Verzeichnisse) sind noch `o+w` (ips-prod: keine) → als root `find /var/lib/symcon/modules -path '*/.git' -prune -o -type d -perm -o+w -exec chmod o-w {} +`.
+- `/var/lib/symcon/modules`: `other::rwx` am 12.12.2026 auf `r-x` korrigiert. Modulordner darunter (197 Verzeichnisse) waren `o+w`, ebenfalls korrigiert (als root `find /var/lib/symcon/modules -path '*/.git' -prune -o -type d -perm -o+w -exec chmod o-w {} +`).
 - Einige Dateien mit ACL-Maske `rwx` (`674`), z. B. ScriptDeployment `module.php`/`CHANGELOG.md` – über fix-perms (root).
