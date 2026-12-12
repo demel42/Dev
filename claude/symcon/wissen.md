@@ -78,6 +78,9 @@ Muster: AutomowerConnect v3.14, `ParentCheck()` im Splitter. Der Splitter gibt d
 ## Lokale http-URLs in https-Seiten
 - Wird eine Hook-Seite per https aufgerufen (Connect `*.ipmagic.de`, Reverse-Proxy), blockiert der Browser nachgeladene `http://`-Inhalte (Mixed Content), z. B. lokale Kamera-Streams. Dann die öffentliche https-URL liefern (Muster: NetatmoSecurity Camera v1.55, `ProcessHookData`). Links, die ein Modul per `GetConnectUrl()` baut, führen auch im LAN über Connect – `X-Forwarded-For` ist dann die eigene externe IP.
 
+## Modulverwaltung von Symcon und Git
+- Aktualisiert die Modulverwaltung (Modul-Control) ein per Git installiertes Modul, setzt sie Branch-Ref, Index und Dateien, legt aber die Commit-Objekte nicht ab (und schreibt keinen Reflog-Eintrag). Danach meldet `git log`/`status` „bad object HEAD“. Behebung: `git -c safe.directory='*' fetch origin` – holt die Objekte, sonst ändert sich nichts (beobachtet auf ips-test, ScriptDeployment v1.8.1, 12.12.2026).
+
 ## Formular: Listen in ExpansionPanel
 - Spalten-`onClick` einer `List` in einem `ExpansionPanel` der Aktionen funktioniert, wenn die Liste in einem `ColumnLayout` innerhalb des Panels steht (Muster: CommonStubs `GetReferencesFormAction()`, ScriptDeployment v1.8.1 `GetSourceFormAction()`, vom Benutzer getestet 07.12.2026). In v1.8 stand die Liste direkt in den `items` des Panels – dort kam der Klick nicht an (Ursache nicht sicher geklärt).
 - Muster: Inhalt beim Aufklappen per Panel-`onClick` laden (`values` leer, `rowCount` 1, dann per `UpdateFormField` bis zu einer Grenze wachsen lassen); Aktions-Buttons erst bei markierter Zeile per `UpdateFormField(…, 'visible', …)` einblenden; Spalten-`onClick` mit `json_encode($Liste)`. Nicht mehr nötig: Auswahl per `Select` im Popup.

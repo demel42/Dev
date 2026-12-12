@@ -67,7 +67,7 @@ git config --global --add url.no_push.pushInsteadOf git@github.com:
     IdentitiesOnly yes
   ```
   Der Key hängt am Konto `demel42` (Schreibrecht auf alle Repos; Schutz nur über die Push-Sperre).
-- **ips-test (Empfehlung):** kein Konto-Key, sondern ein Deploy-Key nur für `demel42/Dev` (mit Schreibrecht). Modul-Repos sind öffentlich → per HTTPS; die Skills haben dafür die Wege „ohne Key“.
+- **ips-test:** derselbe Konto-Key (Entscheidung des Benutzers, 12.12.2026: ein globaler Key ist einfacher; ein Deploy-Key nur für `Dev` wäre die engere Alternative).
 
 ## 6. Repo `Dev` und Verknüpfungen (als claude)
 
@@ -93,7 +93,7 @@ ln -s ~/Dev/bin/module-version.sh ~/.local/bin/module-version.sh
 ## Stand ips-test (12.12.2026)
 
 - Eingerichtet am 06.12.2026 nach diesem Muster (Claude Code, `Dev`, Symlinks, Push-Sperre, `settings.json`).
-- GitHub: ebenfalls Konto-Key `id_ed25519_claude` (meldet sich als `demel42`) – nicht der empfohlene Deploy-Key.
+- GitHub: ebenfalls Konto-Key `id_ed25519_claude` (meldet sich als `demel42`), so gewollt.
 - Rechner untereinander: Key `~/.ssh/id_rsa` (Typ ed25519 trotz Name) auf beiden Rechnern, gegenseitig in `authorized_keys`.
-- Abweichung: `/var/lib/symcon/modules` selbst hat `other::rwx` (ips-prod: `r-x`).
+- `/var/lib/symcon/modules`: `other::rwx` am 12.12.2026 auf `r-x` korrigiert. Offen: Modulordner darunter (197 Verzeichnisse) sind noch `o+w` (ips-prod: keine) → als root `find /var/lib/symcon/modules -path '*/.git' -prune -o -type d -perm -o+w -exec chmod o-w {} +`.
 - Einige Dateien mit ACL-Maske `rwx` (`674`), z. B. ScriptDeployment `module.php`/`CHANGELOG.md` – über fix-perms (root).
