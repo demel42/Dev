@@ -6,6 +6,7 @@
 
 ## Testobjekte
 - Auf allen Systemen des Benutzers gibt es eine Kategorie „Test“ direkt unter der Wurzel (ID 0). Testinstanzen und andere Testobjekte gehören dorthin; die Kategorie wird u. a. von IntegrityCheck nicht beachtet.
+- ips-test: Kachel-Visualisierung „Standard“ mit der Kategorie „Test“ (35801, `Visualisierungen\Standard\Test`). Variablen, die der Benutzer in der Visu ansehen soll, dort verlinken (Links statt Kachel-Vorschau per MCP).
 
 ## Nachrichten
 - `IM_CHANGESTATUS` in `MessageSink()`: `$Data[0]` = **neuer** Status, `$Data[1]` = alter Status (undokumentiert; am WebSocket-IO von AutomowerConnect nachgewiesen: 102→200→104). Bei anderen Nachrichtentypen ist `$Data` anders belegt.
