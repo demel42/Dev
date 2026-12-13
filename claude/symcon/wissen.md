@@ -17,6 +17,7 @@
 - Regel (Benutzer, 13.12.2026): Kann eine Variable eine Aktion haben (auch wenn sie gerade abgeschaltet ist, z. B. `AdjustAction()` je nach Gerätezustand), bekommt sie eine bedienbare Darstellung (Aufzählung, Schieberegler …) – `CommonMaintainVariable(..., $withAction = true)`. Nur Variablen, die nie eine Aktion haben, bekommen _Wertanzeige_.
 - Die Kachel zeigt eine bedienbare Darstellung ohne aktuelle Aktion selbst als reinen Text; die Darstellung beim Umschalten der Aktion nachzuführen ist unnötig.
 - Die Konsole lässt das von Hand nicht zu (ohne Aktion nur _Wertanzeige_ wählbar), per `MaintainVariable()` geht es.
+- Folge in der Konsole (C++ 9.1, 13.12.2026): Bei abgeschalteter Aktion meldet „Variable bearbeiten“ „nur für Variablen mit einer Variablenaktion verfügbar“ und beim Schieberegler zusätzlich „Der Parameter MAX hat einen falschen Typ“ (MIN/MAX/STEP_SIZE haben den Typ der Variable, ohne Aktion offenbar nicht aufgelöst). Mit Aktion fehlerfrei – nur Anzeige der Konsole, nichts zu ändern.
 
 ## Nachrichten
 - `IM_CHANGESTATUS` in `MessageSink()`: `$Data[0]` = **neuer** Status, `$Data[1]` = alter Status (undokumentiert; am WebSocket-IO von AutomowerConnect nachgewiesen: 102→200→104). Bei anderen Nachrichtentypen ist `$Data` anders belegt.
