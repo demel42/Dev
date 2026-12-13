@@ -7,6 +7,7 @@ description: Version, Build und Datum per module-version.sh setzen, Commits und 
 
 ## Version, Build, Datum
 - **Version** `<major>.<minor>[.<patch>]`: im CHANGELOG-Kopf und in `library.json` → `"version"` (oberste Ebene, nicht `compatibility.version`). Welcher Teil erhöht wird, entscheidet der Benutzer. Major/Minor setzen die folgenden Teile auf 0; Patchlevel 0 wird nicht angezeigt (1.2.3 → 1.3, 1.2 → 1.2.1).
+  - Vorschlag (Benutzer, 13.12.2026): Ergänzungen und Korrekturen zu einem gerade veröffentlichten Thema → **Patchlevel** (1.13 → 1.13.1), nicht gleich Minor. Viele Minor-Versionen in den Release-Notes sind schwer zu lesen, weil Zusammengehöriges nicht beisammen steht. Minor nur für ein wirklich neues Thema. Beim Vorschlag einer Version die Stufe kurz begründen.
 - **Build** (`library.json` → `"build"`): bei **jedem** Commit+Push +1, nie zurückgesetzt. Startwert pro Modul: Anzahl Commits + 1 (`build-init`).
 - **Datum**: `library.json` → `"date"` (Unix-Zeitstempel) und CHANGELOG-Kopf nach `@` als `dd.mm.yyyy HH:MM` – derselbe Zeitpunkt.
 - **Werkzeug** `module-version.sh` (bei mir `~/.local/bin`, beim Benutzer `/root/bin`), im Modulverzeichnis aufrufen. Kommandos: `show`, `new`, `major`/`minor`/`patch`, `version <x.y[.z]>`, `build`, `build-init`, `date`.
