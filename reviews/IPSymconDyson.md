@@ -26,7 +26,7 @@
 ## Nachträge
 
 - **07.12.2026, v2.23.1**: GitHub-Action (Style-Check) entfernt. `LogMessage()` geprüft: nur feste URL ohne Query bzw. keine Daten – nichts zu tun.
-- **WebHooks/OAuth**: keine WebHooks, kein OAuth-Rückruf.
+- **WebHooks/OAuth**: keine WebHooks, kein OAuth-Rückruf. (erneut geprüft für v2.24, 13.12.2026: unverändert)
 
 ## Bewusste Entscheidungen
 
