@@ -10,6 +10,7 @@
 
 ## Kernel
 - Der Symcon-Kernel ist heute in C++ geschrieben (ips-prod, 9.1). Symcon stellt komplett auf Rust um, sobald die Kinderkrankheiten gelöst sind; ips-test läuft mit der Rust-Fassung als „Ninja“-Version (so nennt Symcon den eigenen Test, 10.0). Nicht Delphi/Pascal. (Benutzer, 13.12.2026)
+- **Ninja = Beta-Bereich von Symcon, nur auf Einladung.** Nicht öffentlich erwähnen: nicht in README/CHANGELOG/`docs/` der Module, nicht in Texten für den öffentlichen Forumsbereich. Meldungen dazu gehören in den Beta-Bereich des Forums. (Benutzer, 13.12.2026)
 - Folge: Auffälligkeiten nur auf ips-test können an der Rust-Fassung liegen – bei Meldungen an Symcon dazusagen, ob es auch auf C++ (ips-prod) auftritt. Formatierung von Profil-Zuordnungen verhält sich wie `printf`: `%d` bei Float-Profilen bleibt wörtlich stehen.
 
 ## Nachrichten
