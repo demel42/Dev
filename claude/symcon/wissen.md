@@ -9,7 +9,8 @@
 - ips-test: Kachel-Visualisierung „Standard“ mit der Kategorie „Test“ (35801, `Visualisierungen\Standard\Test`). Variablen, die der Benutzer in der Visu ansehen soll, dort verlinken (Links statt Kachel-Vorschau per MCP).
 
 ## Kernel
-- Der Symcon-Kernel ist in C++ geschrieben (ips-prod, 9.1), ab der Version auf ips-test (10.0) in Rust (Angabe des Benutzers, 13.12.2026). Nicht Delphi/Pascal. Formatierung von Profil-Zuordnungen verhält sich wie `printf`: `%d` bei Float-Profilen bleibt wörtlich stehen.
+- Der Symcon-Kernel ist heute in C++ geschrieben (ips-prod, 9.1). Symcon stellt komplett auf Rust um, sobald die Kinderkrankheiten gelöst sind; ips-test läuft mit der Rust-Fassung als „Ninja“-Version (so nennt Symcon den eigenen Test, 10.0). Nicht Delphi/Pascal. (Benutzer, 13.12.2026)
+- Folge: Auffälligkeiten nur auf ips-test können an der Rust-Fassung liegen – bei Meldungen an Symcon dazusagen, ob es auch auf C++ (ips-prod) auftritt. Formatierung von Profil-Zuordnungen verhält sich wie `printf`: `%d` bei Float-Profilen bleibt wörtlich stehen.
 
 ## Nachrichten
 - `IM_CHANGESTATUS` in `MessageSink()`: `$Data[0]` = **neuer** Status, `$Data[1]` = alter Status (undokumentiert; am WebSocket-IO von AutomowerConnect nachgewiesen: 102→200→104). Bei anderen Nachrichtentypen ist `$Data` anders belegt.
