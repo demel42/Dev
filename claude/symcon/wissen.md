@@ -8,6 +8,9 @@
 - Auf allen Systemen des Benutzers gibt es eine Kategorie „Test“ direkt unter der Wurzel (ID 0). Testinstanzen und andere Testobjekte gehören dorthin; die Kategorie wird u. a. von IntegrityCheck nicht beachtet.
 - ips-test: Kachel-Visualisierung „Standard“ mit der Kategorie „Test“ (35801, `Visualisierungen\Standard\Test`). Variablen, die der Benutzer in der Visu ansehen soll, dort verlinken (Links statt Kachel-Vorschau per MCP).
 
+## Kernel
+- Der Symcon-Kernel ist in C++ geschrieben (ips-prod, 9.1), ab der Version auf ips-test (10.0) in Rust (Angabe des Benutzers, 13.12.2026). Nicht Delphi/Pascal. Formatierung von Profil-Zuordnungen verhält sich wie `printf`: `%d` bei Float-Profilen bleibt wörtlich stehen.
+
 ## Nachrichten
 - `IM_CHANGESTATUS` in `MessageSink()`: `$Data[0]` = **neuer** Status, `$Data[1]` = alter Status (undokumentiert; am WebSocket-IO von AutomowerConnect nachgewiesen: 102→200→104). Bei anderen Nachrichtentypen ist `$Data` anders belegt.
 
