@@ -18,6 +18,12 @@
 - Die Kachel zeigt eine bedienbare Darstellung ohne aktuelle Aktion selbst als reinen Text; die Darstellung beim Umschalten der Aktion nachzuführen ist unnötig.
 - Die Konsole lässt das von Hand nicht zu (ohne Aktion nur _Wertanzeige_ wählbar), per `MaintainVariable()` geht es.
 - Folge in der Konsole (C++ 9.1, 13.12.2026): Bei abgeschalteter Aktion meldet „Variable bearbeiten“ „nur für Variablen mit einer Variablenaktion verfügbar“ und beim Schieberegler zusätzlich „Der Parameter MAX hat einen falschen Typ“ (MIN/MAX/STEP_SIZE haben den Typ der Variable, ohne Aktion offenbar nicht aufgelöst). Mit Aktion fehlerfrei – nur Anzeige der Konsole, nichts zu ändern.
+- **Intervalle (`INTERVALS`)** – Feldsatz hängt von der Darstellung ab (getestet 14.12.2026, 9.1 und 10.0 gleich):
+  - _Wertanzeige_: `IntervalMinValue`, `IntervalMaxValue`, `ConstantActive/Value`, `ConversionFactor`, `PrefixActive/Value`, `SuffixActive/Value`, `DigitsActive/Value`, `IconActive/Value`, `ColorActive/Value`, `ContentColorActive/Value`.
+  - _Schieberegler_: dieselben **ohne** die Farbfelder (`ColorActive/Value`, `ContentColorActive/Value`) – sonst lehnt `IPS_SetVariableCustomPresentation()` ab („unbekannte Unterparameter“).
+  - Immer **alle** Felder des jeweiligen Satzes setzen: Beim Schieberegler werden unvollständige Intervalle angenommen, Kachel und `GetValueFormatted()` zeigen dann aber keinen Text (Regler bleibt bedienbar); die Wertanzeige verträgt unvollständige.
+  - Grenzen inklusiv, Ende immer angeben; Float lückenlos (Ende = nächster Beginn − 0.000001). `ConversionFactor` teilt den Wert.
+- `GetValueFormatted()` schneidet bei Darstellungen Nachkommastellen ab (DIGITS 1: 3,456 → „3,4“), Profil und Kachel runden (9.1 und 10.0; an Symcon gemeldet, 14.12.2026).
 
 ## Nachrichten
 - `IM_CHANGESTATUS` in `MessageSink()`: `$Data[0]` = **neuer** Status, `$Data[1]` = alter Status (undokumentiert; am WebSocket-IO von AutomowerConnect nachgewiesen: 102→200→104). Bei anderen Nachrichtentypen ist `$Data` anders belegt.
