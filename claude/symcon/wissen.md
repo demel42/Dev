@@ -25,6 +25,13 @@
   - Grenzen inklusiv, Ende immer angeben; Float lückenlos (Ende = nächster Beginn − 0.000001). `ConversionFactor` teilt den Wert.
 - `GetValueFormatted()` schneidet bei Darstellungen Nachkommastellen ab (DIGITS 1: 3,456 → „3,4“), Profil und Kachel runden (9.1 und 10.0; an Symcon gemeldet, 14.12.2026).
 
+## Meldungen an Symcon (Fehlerberichte)
+- Vorgabe des Benutzers (14.12.2026): Erst melden, wenn es **nachvollziehbar getestet** ist – Anlass: Darstellungs-Meldung, „auf 9.1 ok“ musste zurückgenommen werden.
+- Vorgehen: Testscript, das die Objekte selbst anlegt (unter dem Script, Ident `test_*`, `$cleanup`) und die Ergebnisse als Tabelle ausgibt (Erwartung im Kopf); auf ips-prod Script 14774 (wird per ScriptDeployment nach ips-test repliziert).
+- Auf **beiden** Versionen laufen lassen (ips-prod 9.1 und ips-test 10.0), Ausgabe und Kachel-Screenshot vergleichen; Aussagen zu Versionen nur, wenn dort tatsächlich getestet.
+- Gegenproben einbauen (z. B. Profil vs. Darstellung, vollständig vs. unvollständig) und prüfen, ob die Gegenprobe selbst gültig war (Rückgabewerte/Warnungen ausgeben – sonst falsches Ergebnis wie beim abgelehnten Schieberegler).
+- Hat die Variable eine Aktion: Aktionsteil am Script-Anfang ohne Prüfung auf `SENDER` (Kachel sendet `WebFront`), nur `isset($_IPS['VARIABLE'])`/`VALUE`. Dem Benutzer sagen, dass die Variablen für die Kachel noch in eine Visualisierung eingebunden werden müssen.
+
 ## Nachrichten
 - `IM_CHANGESTATUS` in `MessageSink()`: `$Data[0]` = **neuer** Status, `$Data[1]` = alter Status (undokumentiert; am WebSocket-IO von AutomowerConnect nachgewiesen: 102→200→104). Bei anderen Nachrichtentypen ist `$Data` anders belegt.
 
