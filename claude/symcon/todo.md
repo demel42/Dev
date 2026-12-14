@@ -24,6 +24,21 @@ Spätestens bei der Vorbereitung zum Einreichen eines Moduls die aktuell gültig
 ## TractiveGPS-IO: Property `curl_exec_timeout` wirkungslos
 `do_HttpRequest()` liest `curl_exec_timeout`, setzt aber fest `CURLOPT_TIMEOUT, 30` (`TractiveGpsIO/module.php`, gefunden 12.12.2026). Auf `$curl_exec_timeout` umstellen wie in NetatmoWeather-IO/AutomowerConnect.
 
+## Panel „Information“ im Aktionsbereich überarbeiten (Benutzer, 14.12.2026) – alle Module, über CommonStubs
+Heute (`GetInformationFormAction($withUnmaskSecrets)`, CommonStubs): ExpansionPanel „Information“ mit a) Modul/Version (Label `InstanceInfo`), b) Tabelle Ressourcenverbrauch + „Panel aktualisieren“, c) optional Geheimnisse im Debug (`GetUnmaskSecretsFormItems()`: Status-Label, Dauer, Buttons „Geheimnisse im Debug anzeigen“/„wieder maskieren“). In manchen Modulen zusätzlich d) Schalter „Meldung erzeugen, wenn Gateway inaktiv“ (`log_no_parent`, ca. 10 Device-Module: Dyson, TractiveGPS, AutomowerConnect, MieleAtHome, WaremaWMS, PanasonicComfortCloud, VeSync, KebaConnect, NetatmoSecurity …).
+Wünsche des Benutzers:
+1. Titel z. B. „Information und Angaben zu Debug und Protokollierung“ (Vorschlag).
+2. d) mit in das Panel.
+3. c) nur den Button zeigen, der gerade Sinn hat (maskiert → „anzeigen“ + Dauer, nicht maskiert → „wieder maskieren“) – zeigt damit auch den Zustand; nach dem Klick per `UpdateFormField` umschalten.
+4. Zu c) einen Hinweistext je nach Zustand, etwa:
+   - nicht maskiert: „Achtung: der Debug kann Informationen enthalten, die privat und/oder geheim sind.“
+   - maskiert: „Hinweis: im Debug werden typische Geheimnisse durch Platzhalter ersetzt; eine Gewähr für vollständige Anonymisierung kann nicht übernommen werden.“
+5. Ressourcen-Tabelle ans Ende des Panels; überlegen/testen: in ein Popup oder ein standardmäßig geschlossenes ExpansionPanel.
+Zu klären bei der Umsetzung:
+- `log_no_parent` ist eine **Property** (Formular-Elemente); im Aktionsbereich gibt es keine Bindung an Properties. Möglichkeiten: Panel in den Elementen-Bereich verlegen bzw. dort ein eigenes Panel für Protokollierung, oder `log_no_parent` als Attribut mit `RequestAction` (Migration der Property nötig, Benutzer-Einstellung übernehmen).
+- Übersetzungen (neue Texte in CommonStubs-Übersetzungen bzw. in jedem Modul), README von CommonStubs und Modulen.
+- Umsetzung in CommonStubs, dann Modul für Modul beim nächsten Anfassen.
+
 ## Erst ganz zum Schluss – vorher nicht vorschlagen
 - **Schreibrechte für alle (`o+w`) in den Modulordnern** (ips-prod, untergeordnet – privater Rechner): Verzeichnisse stehen fast durchweg auf `777`, viele Dateien auf `666` (auch in `.git`); ebenso `/var/lib/symcon` selbst (`scripts`, `media`, `db`, `modules`; auch `settings.json` und `php.ini` auf `666`, Scripts zu fast allen `666` – Symcon läuft als root) – vermutlich von der Symcon-Installation. Vorher klären, ob Symcon Schreibrechte für andere braucht; dann einheitlich für alle Module bereinigen (Dateien `o-w`, Verzeichnisse `o-w`, ACL für `claude` erhalten – kein `chmod 644`). OpenWeatherMap: Dateien außerhalb `.git` schon bereinigt (05.12.2026).
 - **Deprecated PHP-Funktionen (Symcon 9)**: alle Module durchsuchen (https://www.symcon.de/de/service/dokumentation/komponenten/dienst/php/). Mindestversion (`compatibility.version`) beachten; ist der Ersatz dort nicht verfügbar, mit dem Benutzer über das Anheben diskutieren. Erledigt: Dyson.
