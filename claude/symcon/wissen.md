@@ -23,6 +23,7 @@
   - _Schieberegler_: dieselben **ohne** die Farbfelder (`ColorActive/Value`, `ContentColorActive/Value`) – sonst lehnt `IPS_SetVariableCustomPresentation()` ab („unbekannte Unterparameter“).
   - Immer **alle** Felder des jeweiligen Satzes setzen: Beim Schieberegler werden unvollständige Intervalle angenommen, Kachel und `GetValueFormatted()` zeigen dann aber keinen Text (Regler bleibt bedienbar); die Wertanzeige verträgt unvollständige.
   - Grenzen inklusiv, Ende immer angeben; Float lückenlos (Ende = nächster Beginn − 0.000001). `ConversionFactor` teilt den Wert.
+- **Modul-Update → `ApplyChanges()`** (getestet 14.12.2026 auf 10.0, TestModule v1.6.1): Das Update über die Modulverwaltung ruft `ApplyChanges()` der Instanzen auf; per `MaintainVariable()` geänderte Darstellungen gelten damit sofort, wie früher geänderte Profile (eigene Darstellung des Benutzers hat Vorrang). Ein reines Ändern der Dateien (Commit direkt im Modulordner) löst dagegen nichts aus. 9.1 noch nicht geprüft.
 - `GetValueFormatted()` schneidet bei Darstellungen Nachkommastellen ab (DIGITS 1: 3,456 → „3,4“), Profil und Kachel runden (9.1 und 10.0; an Symcon gemeldet, 14.12.2026).
 
 ## Meldungen an Symcon (Fehlerberichte)
