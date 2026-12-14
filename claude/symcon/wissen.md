@@ -29,6 +29,7 @@
 - `GetValueFormatted()` schneidet bei Darstellungen Nachkommastellen ab (DIGITS 1: 3,456 → „3,4“), Profil und Kachel runden (9.1 und 10.0; an Symcon gemeldet, 14.12.2026, Korrektur zugesagt).
 
 ## Meldungen an Symcon (Fehlerberichte)
+- Vorgabe des Benutzers (14.12.2026): Bis auf Weiteres keine Beiträge im Symcon-Forum vorschlagen oder vorbereiten.
 - Vorgabe des Benutzers (14.12.2026): Erst melden, wenn es **nachvollziehbar getestet** ist – Anlass: Darstellungs-Meldung, „auf 9.1 ok“ musste zurückgenommen werden.
 - Vorgehen: Testscript, das die Objekte selbst anlegt (unter dem Script, Ident `test_*`, `$cleanup`) und die Ergebnisse als Tabelle ausgibt (Erwartung im Kopf); auf ips-prod Script 14774 (wird per ScriptDeployment nach ips-test repliziert).
 - Auf **beiden** Versionen laufen lassen (ips-prod 9.1 und ips-test 10.0), Ausgabe und Kachel-Screenshot vergleichen; Aussagen zu Versionen nur, wenn dort tatsächlich getestet.
