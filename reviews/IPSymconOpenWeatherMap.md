@@ -38,3 +38,6 @@
 
 - **07.12.2026, v2.20.1**: GitHub-Action entfernt, Fremdzeichen in `OpenWeatherStation/README.md`.
 - **WebHooks/OAuth**: keine.
+
+## v2.22 (14.12.2026)
+- Darstellungen statt Variablenprofilen (OpenWeatherData/OneCall); WebHook-Prüfung: keine WebHooks, kein OAuth.
