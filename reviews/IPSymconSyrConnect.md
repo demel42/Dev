@@ -25,3 +25,5 @@
 
 - **07.12.2026, v1.3.1**: Profil `SyrConnect.Temperature` mit `ºC` (Ordinalzeichen) → `°C`; bestehende Profile per `CheckModuleUpdate()`/`CompleteModuleUpdate()` (nur Suffix, kein Löschen). GitHub-Action entfernt.
 - **WebHooks/OAuth**: keine.
+
+- **15.12.2026, v1.4**: Darstellungen statt Variablenprofilen (Property `use_presentation`); 21 Profile als Definition in `libs/local.php`, Instanzprofil `SyrConnect.Profiles_<ID>` (fest Anwesend/Abwesend) aus Vorlage `SyrConnect.Profiles`; Profile nur ohne Darstellungen in `ApplyChanges()`. Vergleich Profil/Darstellung auf ips-test: gültige Werte identisch. ips-prod: Instanz umgestellt, 22 Profile per `DeleteVarProfiles()` gelöscht, Log ohne Warnung. **WebHooks/OAuth**: keine.
