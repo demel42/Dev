@@ -34,3 +34,5 @@
 - **Kein Token-Ablauf**: Ein abgelehnter Token (401) bleibt gespeichert; neue Anmeldung nur manuell. Betrifft nur Konfigurator und „Konfiguration neu laden“, der Gerätebetrieb läuft lokal über MQTT.
 - **`ssl_verify` nicht im Formular** (Wunsch des Benutzers): Die Prüfung war früher aus einem nicht mehr bekannten Grund abgeschaltet; die Property erlaubt das schnelle Zurückschalten per `IPS_SetProperty()`. Fehlschläge (curl 58/60/77) landen mit Hinweis auf die Property im Log und in den Modul-Aktivitäten.
 - `GetConfigurationForParent()` liefert die Konfiguration des MQTT-Clients unverändert zurück (Ausnahme zu den Review-Richtlinien, s. Kommentar in `ManualReloadConfig()`).
+
+- **15.12.2026, v2.24.1**: Standardprofile über `CommonMaintainVariable()` (CommonStubs `a6483dc`, `StandardProfile2Presentation()`); Schalter „Zustand“ mit eigener Darstellung in `ModuleMaintainVariable()`. WebHooks/OAuth: unverändert (nur Variablenpflege und `libs/local.php` angefasst).

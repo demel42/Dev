@@ -46,3 +46,5 @@
 
 ## v1.55 (14.12.2026)
 - Darstellungen statt Variablenprofilen (NetatmoWeatherDevice); WebHook-Prüfung: Hooks (IO `/event`, `/oauth`, Device-Status) von der Änderung nicht berührt, Stand wie oben.
+
+- **15.12.2026, v1.55.1**: Standardprofile über `CommonMaintainVariable()` (CommonStubs `a6483dc`, `StandardProfile2Presentation()`). WebHooks/OAuth: unverändert (nur Variablenpflege angefasst).

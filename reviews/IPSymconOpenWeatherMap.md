@@ -41,3 +41,5 @@
 
 ## v2.22 (14.12.2026)
 - Darstellungen statt Variablenprofilen (OpenWeatherData/OneCall); WebHook-Prüfung: keine WebHooks, kein OAuth.
+
+- **15.12.2026, v2.22.3**: Standardprofile über `CommonMaintainVariable()` (CommonStubs `a6483dc`, `StandardProfile2Presentation()`). WebHooks/OAuth: unverändert (nur Variablenpflege angefasst).
