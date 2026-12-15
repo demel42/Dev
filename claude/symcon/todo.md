@@ -22,6 +22,9 @@ Spätestens bei der Vorbereitung zum Einreichen eines Moduls die aktuell gültig
 - Vorschlag: eigener Skill (z. B. `symcon-store`) für Vorprüfung und Einreichen – mit dem Benutzer klären, wenn das Thema ansteht.
 - **Versionen zusammenfassen – vorher mit dem Benutzer besprechen (Benutzer, 14.12.2026):** Wenn die Umstellung auf Darstellungen insgesamt fertig ist und **bevor** Versionen eingereicht werden: Die Einführung der Darstellungen rechtfertigt eigentlich bei allen Modulen einen **Major-Wechsel**; die bis dahin gestückelten Versionen (z. B. OpenSprinkler 1.13, 1.13.1, 1.13.2 …) zu einer neuen Version zusammenfassen – Versionsübersicht wird sonst unübersichtlich. Im CHANGELOG vermerken, dass die Versionen x.y.z in der neuen Version a.b enthalten sind. Erst merken, nicht vorher vorschlagen.
 
+## Termine – beim Sitzungsbeginn auf das Datum achten
+- **ab Ende Januar 2027, danach etwa monatlich: OpenWeatherMap – One Call API 4.0 erneut testen** (Benutzer, 15.12.2026). Stand Dezember 2026: `timeline/1day` unbrauchbar (Timeouts, Bad Gateway, leere oder lückenhafte Antworten), `current`/`1h` einwandfrei; 4.0 seit v2.22.1 im Formular als experimentell gekennzeichnet (Bestätigungsdialog, Hinweis). Testen z. B. per curl oder kurz mit einer OneCall-Instanz auf 4.0 (Debug in Datei, Auswertung wie im Projekt-Memory des Moduls). Bessert es sich: Kennzeichnung/Hinweis anpassen; Hinweis im README ebenfalls.
+
 ## TractiveGPS-IO: Property `curl_exec_timeout` wirkungslos
 `do_HttpRequest()` liest `curl_exec_timeout`, setzt aber fest `CURLOPT_TIMEOUT, 30` (`TractiveGpsIO/module.php`, gefunden 12.12.2026). Auf `$curl_exec_timeout` umstellen wie in NetatmoWeather-IO/AutomowerConnect.
 
