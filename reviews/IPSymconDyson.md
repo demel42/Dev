@@ -36,3 +36,5 @@
 - `GetConfigurationForParent()` liefert die Konfiguration des MQTT-Clients unverändert zurück (Ausnahme zu den Review-Richtlinien, s. Kommentar in `ManualReloadConfig()`).
 
 - **15.12.2026, v2.24.1**: Standardprofile über `CommonMaintainVariable()` (CommonStubs `a6483dc`, `StandardProfile2Presentation()`); Schalter „Zustand“ mit eigener Darstellung in `ModuleMaintainVariable()`. WebHooks/OAuth: unverändert (nur Variablenpflege und `libs/local.php` angefasst).
+
+- **15.12.2026, v2.24.2**: Variablenprofile nur noch ohne Darstellungen anlegen (`ApplyChanges()`, `ModuleVarProfileNames()`), IO/Konfigurator ohne `InstallVarProfiles()`; CommonStubs `4d5210d` (`DeleteVarProfiles()`). WebHooks/OAuth: unverändert. Löschfunktion auf ips-prod ohne Folgewarnungen.

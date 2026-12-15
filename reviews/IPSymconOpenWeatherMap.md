@@ -43,3 +43,5 @@
 - Darstellungen statt Variablenprofilen (OpenWeatherData/OneCall); WebHook-Prüfung: keine WebHooks, kein OAuth.
 
 - **15.12.2026, v2.22.3**: Standardprofile über `CommonMaintainVariable()` (CommonStubs `a6483dc`, `StandardProfile2Presentation()`). WebHooks/OAuth: unverändert (nur Variablenpflege angefasst).
+
+- **15.12.2026, v2.22.4**: Variablenprofile nur noch ohne Darstellungen anlegen (`ApplyChanges()`, `ModuleVarProfileNames()`), IO/Konfigurator ohne `InstallVarProfiles()`; CommonStubs `4d5210d` (`DeleteVarProfiles()`). WebHooks/OAuth: unverändert. Löschfunktion auf ips-prod ohne Folgewarnungen.
