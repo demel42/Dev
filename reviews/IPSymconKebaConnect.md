@@ -37,3 +37,5 @@
 
 - **07.12.2026, v1.21.1**: Übersetzung „aus“ mit kyrillischem s (U+0455) korrigiert; bestehendes Profil `KebaConnect.OperationMode` per `CheckModuleUpdate()`/`CompleteModuleUpdate()` (nur Bezeichnung, Icon/Farbe bleiben).
 - **WebHooks/OAuth**: keine.
+
+- **15.12.2026, v1.22**: Darstellungen statt Variablenprofilen (Property `use_presentation`); 18 Profile als Definition; Profile nur ohne Darstellungen in `ApplyChanges()`; Darstellung wird nach `MaintainAction()` zur Laufzeit nachgeführt (EnableCharging, MaxChargingCurrent, ChargingEnergyLimit, UnlockPlug, MainsConnectionMode); SurplusPower mit Aktion als Werteingabe; Fehlercode: Hex-Platzhalter `%05x` nicht als Darstellung abbildbar (auch Symcons „in Darstellung konvertieren“ liefert Unsinn) → bekannte Codes als Text, sonst „Fehler <Zahl>“ dezimal (`ErrorCodeMapping()` gemeinsam mit `ErrorCode2Text()`). ips-prod: Wallbox umgestellt, 17 Profile gelöscht; `KebaConnect.Power` bleibt (4 eigene Variablen „Energieverteilung“); Altprofile AvailPower/EnableCharging/MainsConnection/MainsConnection3p unbenutzt, nicht in der Modulliste (Benutzer kann sie von Hand löschen). **WebHooks/OAuth**: keine.
