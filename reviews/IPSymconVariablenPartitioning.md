@@ -20,3 +20,5 @@
 ## Bewusste Entscheidungen
 
 - Keine Geheimnisse im Debug (keine Zugangsdaten, keine Netzwerkzugriffe) → `MaskSecrets()` / `GetInformationFormAction(true)` nicht nötig.
+
+- **15.12.2026, v1.8**: Darstellungen statt Variablenprofilen (Property `use_presentation`) für die Variable „Ziel“ (String-Aufzählung, Werte als String); Instanzprofil `VariablenPartitioning_<ID>.Destinations` nur ohne Darstellungen; Experten-Bereich mit Profil-Schaltfläche; neu `Destroy()` löscht das Instanzprofil. ips-prod: Instanz 39486 umgestellt, Profil per `DeleteVarProfiles()` gelöscht. Offen (Vorschlag, nicht umgesetzt): Zielvariablen übernehmen nur das Profil der Quelle; hat die Quelle eine echte Darstellung, liefert 9.1 `VariableProfile` leer → Ziel ohne Darstellung; ggf. Darstellung der Quelle übernehmen. **WebHooks/OAuth**: keine.
