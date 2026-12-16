@@ -7,42 +7,43 @@ require_once IPS_GetScriptFile(GetLocalConfig('GLOBAL_HELPER'));
 $scriptName = IPS_GetName($_IPS['SELF']) . '(' . $_IPS['SELF'] . ')';
 $scriptInfo = IPS_GetName(IPS_GetParent($_IPS['SELF'])) . '\\' . IPS_GetName($_IPS['SELF']);
 
-$val = '';
-$sec2sleep = -1;
-
+// 23149 = Klingel (true = betätigt, kurz danach wieder false = Ruhezustand)
+// Die Variable wird auch ohne Klingeln regelmäßig aktualisiert, maßgeblich ist daher nur die letzte Änderung.
 $var = IPS_GetVariable(23149);
 $updated = $var['VariableUpdated'];
 $changed = $var['VariableChanged'];
-$age = time() - $updated;
 
-if ($_IPS['SENDER'] == 'TimerEvent') {
-    if ($age < (2 * 60)) {
-        $val = 'gerade';
-        $sec2sleep = (2 * 60) - $age + 1;
-    } elseif (date('d.m.Y', time()) == date('d.m.Y', $updated)) {
-        $val = date('H:i', $updated);
-        $sec2sleep = strtotime(date('d.m.Y', time())) + (24 * 60 * 60) - time() + 1;
-    } elseif (strtotime(date('d.m.Y', $updated)) - strtotime(date('d.m.Y', time())) < (24 * 60 * 60)) {
-        $val = 'gestern';
-        $sec2sleep = strtotime(date('d.m.Y', time())) + (2 * 24 * 60 * 60) - time() + 1;
-    } else {
-        $val = '-';
-        $sec2sleep = 0;
-    }
-} elseif ($updated == $changed) {
+if ($_IPS['SENDER'] == 'Variable' && $updated != $changed) {
+    // reine Aktualisierung ohne Klingeln
+    return;
+}
+
+$now = time();
+$age = $now - $changed;
+$midnight = strtotime('tomorrow', $now);
+
+if ($age < (2 * 60)) {
     $val = 'gerade';
     $sec2sleep = (2 * 60) - $age + 1;
+} elseif (date('Y-m-d', $now) == date('Y-m-d', $changed)) {
+    $val = date('H:i', $changed);
+    $sec2sleep = min($midnight - $now + 1, 86399);
+} elseif (date('Y-m-d', strtotime('yesterday', $now)) == date('Y-m-d', $changed)) {
+    $val = 'gestern';
+    $sec2sleep = min($midnight - $now + 1, 86399);
+} else {
+    $val = date('d.m.', $changed);
+    $sec2sleep = 0;
 }
 
 SetValueString(38065, $val);
 
-if ($sec2sleep < 0) {
-    $sec2sleep = 1;
-}
-if ($sec2sleep != -1) {
+if ($sec2sleep > 0 && $sec2sleep < 86400) {
     IPS_SetScriptTimer($_IPS['SELF'], $sec2sleep);
+} else {
+    IPS_SetScriptTimer($_IPS['SELF'], 0);
 }
 
 $s = $scriptInfo;
-$s .= 'age=' . $age . ', val=' . $val . ', sec2sleep=' . $sec2sleep;
+$s .= ': age=' . $age . ', val=' . $val . ', sec2sleep=' . $sec2sleep;
 IPS_LogMessage($scriptName, $s);
