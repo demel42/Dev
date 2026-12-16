@@ -29,6 +29,15 @@ Spätestens bei der Vorbereitung zum Einreichen eines Moduls die aktuell gültig
 `do_HttpRequest()` liest `curl_exec_timeout`, setzt aber fest `CURLOPT_TIMEOUT, 30` (`TractiveGpsIO/module.php`, gefunden 12.12.2026). Auf `$curl_exec_timeout` umstellen wie in NetatmoWeather-IO/AutomowerConnect.
 
 ## Panel „Information“ im Aktionsbereich überarbeiten (Benutzer, 14.12.2026) – alle Module, über CommonStubs
+**Stand 16.12.2026 – Prototyp im TestModule (CommonStubs lokal, noch nicht committet), auf ips-test (10.0, Instanz 21096 „ZZ Info-Prototyp“) und ips-prod (9.1) vom Benutzer geprüft.** Lösung nach Vorschlag des Benutzers:
+- Kopfzeile: Titel links, Version `<Version> #<Build> @ <Datum>` rechts (RowLayout `halign: between`, ab 9.1; davor linksbündig).
+- Elemente-Bereich: Panel „Protokollierung und Debug“ – `GetLoggingDebugFormElements($withUnmaskSecrets)`: `log_no_parent`, `collectApiCallStats` (+ Statistik-Schaltflächen, sichtbar wenn aktiv) automatisch, soweit die Property existiert; Geheimnisse mit Zustand, Hinweis, nur passende Schaltfläche.
+- Experten-Bereich: `GetInformationFormItem()` – PopupButtons „Modul-Informationen“ (Text inkl. Symcon/Plattform/PHP) und „Ressourcenverbrauch“ (Tabelle, Dialog 1100 px).
+- Debug: zwei Zeilen `ModuleInformation` (Modul/Version/Quelle/Übersetzung; Kernel/Plattform/PHP) beim Öffnen des Dialogs und bei jedem `ApplyChanges()` (über `MaintainReferences()`, nur bei KR_READY). Eine Meldung mit Zeilenumbruch verworfen (unleserlich, Benutzer).
+- Altes `GetInformationFormAction()` bleibt für nicht umgestellte Module.
+- Je Modul beim Umstellen: eigene CheckBoxen `log_no_parent`/`collectApiCallStats` und Statistik-Schaltflächen entfernen, `GetLoggingDebugFormElements()` in die Elemente, `GetInformationFormItem()` in den Experten-Bereich (ggf. anlegen), `GetInformationFormAction()` entfernen.
+- Geheimnisse im Debug wirklich unmaskiert: beim AutomowerConnect prüfen.
+
 Heute (`GetInformationFormAction($withUnmaskSecrets)`, CommonStubs): ExpansionPanel „Information“ mit a) Modul/Version (Label `InstanceInfo`), b) Tabelle Ressourcenverbrauch + „Panel aktualisieren“, c) optional Geheimnisse im Debug (`GetUnmaskSecretsFormItems()`: Status-Label, Dauer, Buttons „Geheimnisse im Debug anzeigen“/„wieder maskieren“). In manchen Modulen zusätzlich d) Schalter „Meldung erzeugen, wenn Gateway inaktiv“ (`log_no_parent`, ca. 10 Device-Module: Dyson, TractiveGPS, AutomowerConnect, MieleAtHome, WaremaWMS, PanasonicComfortCloud, VeSync, KebaConnect, NetatmoSecurity …).
 Wünsche des Benutzers:
 1. Titel z. B. „Information und Angaben zu Debug und Protokollierung“ (Vorschlag).
