@@ -35,3 +35,8 @@
 ## Nachträge
 
 - **07.12.2026, v3.0#1**: nur CHANGELOG (4× „API“ mit kyrillischem І). Kein Code geändert, WebHooks/OAuth unverändert.
+
+## v3.1 (16.12.2026)
+- Darstellungen (Ein/Aus als Schalter, Solltemperatur als Schieberegler mit Temperatur-Farbverlauf nach Vorlage des Benutzers), Symbole FanSpeed/AirflowVertical aus den Profilen des Benutzers, Panel „Protokollierung und Debug“, Mindestversion 8.0, CommonStubs `2c217dc`.
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
+- Getestet: ips-test (Profil/Darstellung, Gerät aus/an), ips-prod Instanz 34435 mit Darstellungen.
