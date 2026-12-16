@@ -33,3 +33,6 @@
 ## 16.12.2026 – v1.7 (Darstellungen)
 - Umstellung auf Darstellungen, Leistung/Energie abgestuft (`ScaledPresentation()`), negative Werte rot; Modul-Informationen/Ressourcenverbrauch im Experten-Bereich.
 - WebHook/OAuth-Prüfung: keine WebHooks, kein OAuth.
+
+## v1.7.1 (16.12.2026)
+- Fix: Warnung „unknown value“ bei Darstellungen (CheckVarProfile4Value ohne angelegtes Profil), über CommonStubs `f5f9bd2`. WebHook-/OAuth-Prüfung: unverändert, keine WebHooks, kein OAuth.
