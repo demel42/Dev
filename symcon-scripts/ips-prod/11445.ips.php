@@ -13,9 +13,15 @@ $var = IPS_GetVariable(23149);
 $updated = $var['VariableUpdated'];
 $changed = $var['VariableChanged'];
 
-if ($_IPS['SENDER'] == 'Variable' && $updated != $changed) {
-    // reine Aktualisierung ohne Klingeln
-    return;
+if ($_IPS['SENDER'] == 'Variable') {
+    if ($_IPS['VALUE'] != true) {
+        // Taster losgelassen (false), kein neues Klingeln
+        return;
+    }
+    if ($updated != $changed) {
+        // reine Aktualisierung ohne Klingeln
+        return;
+    }
 }
 
 $now = time();
