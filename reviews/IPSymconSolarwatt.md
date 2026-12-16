@@ -29,3 +29,7 @@
 
 - **07.12.2026, v1.6.1**: GitHub-Action entfernt, weiches Trennzeichen/Tippfehler in der README.
 - **WebHooks/OAuth**: keine.
+
+## 16.12.2026 – v1.7 (Darstellungen)
+- Umstellung auf Darstellungen, Leistung/Energie abgestuft (`ScaledPresentation()`), negative Werte rot; Modul-Informationen/Ressourcenverbrauch im Experten-Bereich.
+- WebHook/OAuth-Prüfung: keine WebHooks, kein OAuth.
