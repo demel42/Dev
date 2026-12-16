@@ -51,3 +51,6 @@
 - WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
 - Auf ips-prod mit neuer Instanz getestet (Gerät ohne Daten, da nicht erreichbar); Darstellung mit und ohne Aktion per Screenshot geprüft.
 - Weiter offen: veralteter Status nach schnellen Befehlen (s. oben).
+
+## v1.14#1 (16.12.2026)
+- Nur interne Bereinigung (doppelt verschachtelte Abfrage um InstallVarProfiles() in ApplyChanges des Geräts). WebHook-/OAuth-Prüfung: weiterhin keine WebHooks, kein OAuth.
