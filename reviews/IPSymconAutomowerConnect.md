@@ -42,6 +42,6 @@
 - **07.12.2026, v3.15#1**: Fremdzeichen/Tippfehler in den Kopfkommentaren von `docs/*GoogelMaps.php`. Nur Doku-Beispiele, OAuth-Rückruf seit v3.15 unverändert.
 
 ### 16.12.2026 – Darstellungen und neues Formular-Panel (ips-prod)
-- Umstellung auf Darstellungen (13 Profile → `ModuleVarProfile()`, 22 Variablen über `CommonMaintainVariable()`, Gesamtzeiten als _Dauer_ h:mm), Panel „Protokollierung und Debug“, Dialoge im Experten-Bereich; CommonStubs `4637ba2`.
+- Umstellung auf Darstellungen (13 Profile → `ModuleVarProfile()`, 22 Variablen über `CommonMaintainVariable()`, Gesamtzeiten in Stunden „… h“), Panel „Protokollierung und Debug“, Dialoge im Experten-Bereich; CommonStubs `4637ba2`.
 - Vergleich Profil/Darstellung auf ips-test: alle gültigen Werte gleich. Mäher-Instanz auf ips-prod umgestellt (Screenshot ok); Geheimnisse im Debug am Splitter vom Benutzer geprüft (unmaskiert/maskiert ok).
 - WebHook/OAuth: `ProcessOAuthData()` unverändert (Stand 3.15, Befund 18); keine WebHooks.
