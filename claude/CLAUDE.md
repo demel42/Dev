@@ -42,6 +42,7 @@
   - **Vor neuen Hilfsfunktionen erst in CommonStubs nachsehen.** Allgemein nützliche Funktionen zur Aufnahme in CommonStubs **vorschlagen**, umsetzen nur auf Anweisung.
 - **README immer mitpflegen** (Funktionen, Signaturen, Properties, Formular, Verhalten) – im Modul ebenso wie in CommonStubs. Nicht erst auf Nachfrage.
 - Mindestversion IP-Symcon: maßgeblich ist `library.json` → `compatibility.version`; README (Badge, Voraussetzungen) angleichen.
+  - **Vorgabe des Benutzers (16.12.2026):** Mindestversion **8.0** für alle Module, die wir bearbeiten (Stand laut Symcon: über 60 % auf 9.x, 15 % auf 8.x → 75 % ≥ 8). Liegt `compatibility.version` darunter, beim Anfassen auf `8.0` setzen, README angleichen, im CHANGELOG `Änderung: Mindestversion Symcon 8.0`. Neue Funktionalität nur mit dem, was 8.0 bietet (Darstellungen bleiben per Laufzeitprüfung ab 9.0). Vorhandene Abfragen auf ältere Versionen (`IPS_GetKernelVersion() < …`) drin lassen, außer sie machen den Code sehr komplex. Anheben auf 9 erst, wenn 10.x etabliert ist.
 - **CHANGELOG.md** im Modul-Root (nicht im README), neueste Version oben:
   ```markdown
   # Versions-Historie

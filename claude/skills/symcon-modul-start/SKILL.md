@@ -41,6 +41,9 @@ Alle Git-Befehle mit `-c safe.directory='*'` (Verzeichnisse gehören `root`). Im
 - Richtig: Build = Anzahl Commits, bzw. Anzahl + 1, wenn schon für den nächsten Commit erhöht und noch nicht committet.
 - Abweichung: Bescheid geben, nach Rückfrage `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*' module-version.sh build-init`; wird mit dem nächsten Commit veröffentlicht (ggf. eigener Commit `v<version>#<n>`).
 
+## 4a. Mindestversion
+- `library.json` → `compatibility.version` unter `8.0`: im Zuge der Arbeit auf `8.0` setzen (Vorgabe des Benutzers, 16.12.2026; Details in `CLAUDE.md`), README (Badge, Voraussetzungen) und CHANGELOG (`Änderung: Mindestversion Symcon 8.0`) mitziehen. Abfragen auf ältere Versionen im Code bleiben.
+
 ## 5. Offene Aufgaben, Review, Fachwissen
 - Vorhandenes Review lesen: `/home/claude/Dev/reviews/<Modul>.md` (offene Befunde nennen).
 - `~/.claude/symcon/todo.md` nach dem Modulnamen durchsuchen; Treffer nennen und die Umsetzung vorschlagen (im Rahmen der normalen Versions-/Commit-Regeln). Abschnitt „Erst ganz zum Schluss“ nicht vorschlagen.
