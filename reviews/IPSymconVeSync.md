@@ -45,3 +45,9 @@
 ## Geprüft, ohne Befund
 
 - `php -l`, JSON, `php-cs-fixer`, Übersetzungen (vollständig), Mindestversion 6.0 (README stimmt). Kein WebHook, kein OAuth → modulübergreifende TODOs zu Hooks/OAuth nicht betroffen.
+
+## v1.14 (16.12.2026)
+- Darstellungen, Panel „Protokollierung und Debug“, Mindestversion 8.0, CommonStubs `2c217dc` (`AdjustAction()` stellt die Darstellung mit um).
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
+- Auf ips-prod mit neuer Instanz getestet (Gerät ohne Daten, da nicht erreichbar); Darstellung mit und ohne Aktion per Screenshot geprüft.
+- Weiter offen: veralteter Status nach schnellen Befehlen (s. oben).
