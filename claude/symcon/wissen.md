@@ -87,6 +87,9 @@
 - Private Schlüssel (PEM) erkennt `MaskSecrets()` nicht: im Normalfall nur Länge ausgeben (Muster: Certwarden v1.4). Sind viele Daten-Ausgaben betroffen (z. B. komplette Geräte-Konfiguration mit Tokens/Keys), eine lokale `MaskDebug()` mit den modulspezifischen Werten/Feldern (Muster: OpenSprinkler v1.12).
 - **Keine Geheimnisse in `LogMessage()`** (v. a. bei HTTP-Fehlern: URL mit Key/Token in der Query, Header, Postdata, Antworten). **Nicht** über `MaskSecrets()` lösen – das gibt bei eingeschaltetem Raw-Debug Klartext zurück, und das Log ist dauerhaft. Stattdessen reduziert ausgeben, z. B. URL ohne Query (Muster: OpenWeatherMap/MieleAtHome, `$base_url` in `do_HttpRequest()`); Details gehören in den Debug. Durchgang über alle Module abgeschlossen 07.12.2026.
 
+## Debug-Fenster: Zeilenumbrüche
+Ein Zeilenumbruch in einer `SendDebug()`-Meldung wird im Debug-Fenster der Konsole nicht umgebrochen, sondern als `<LF>` angezeigt (auch mit „Erweitern“; geprüft 16.12.2026, Symcon 10.0). Mehrzeilige Angaben daher als getrennte Meldungen ausgeben (Benutzer: „unleserlich“).
+
 ## WebHooks
 - In `ProcessHookData()` ist `$_SERVER['REMOTE_ADDR']` bei Aufrufen über die Connect-Adresse `127.0.0.1` (getestet 04.12.2026, MediolaServer). Eine Absenderprüfung per IP schützt daher nur, wenn der erlaubte Absender keine Loopback-Adresse ist.
 - `$_SERVER['REQUEST_URI']` enthält dort keine Query; `$_GET` ist trotzdem gefüllt.
