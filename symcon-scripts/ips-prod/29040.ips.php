@@ -13,7 +13,8 @@ $status = GetValueBoolean(51618);
 $contact_ts = GetValueInteger(15495);
 $contact = seconds2duration(time() - $contact_ts);
 
-$sec4reset = GetValueInteger(40543) * 60;
+// Symcon erlaubt beim Script-Timer nur weniger als 1 Tag
+$sec4reset = min(GetValueInteger(40543) * 60, 86399);
 
 $msg = '';
 $sec2sleep = 0;
