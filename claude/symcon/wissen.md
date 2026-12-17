@@ -94,6 +94,7 @@ Ein Zeilenumbruch in einer `SendDebug()`-Meldung wird im Debug-Fenster der Konso
 ## WebHooks
 - In `ProcessHookData()` ist `$_SERVER['REMOTE_ADDR']` bei Aufrufen über die Connect-Adresse `127.0.0.1` (getestet 04.12.2026, MediolaServer). Eine Absenderprüfung per IP schützt daher nur, wenn der erlaubte Absender keine Loopback-Adresse ist.
 - `$_SERVER['REQUEST_URI']` enthält dort keine Query; `$_GET` ist trotzdem gefüllt.
+- Hook-Name immer als Property `hook` (Standard z. B. `/hook/<Modul>` bzw. `'/hook/' . __CLASS__`), damit er per Script (`IPS_SetProperty()` + `IPS_ApplyChanges()`) änderbar bleibt; ins Formular nur, wo man ihn bewusst selbst vergibt (z. B. NetatmoSecurityCamera, Markdown, Luftdaten), bei Splitter/IO nicht. Belegung durch eine andere Instanz per `HookIsUsed()` in der Konfigurationsprüfung melden (Benutzer, 17.12.2026; Muster: NetatmoWeatherIO, MieleAtHome v2.16 mit Abmelden des vorherigen Hooks über das Attribut `RegisteredHook`).
 
 ## Aufräumen beim Löschen der Instanz
 Module mit `RegisterHook()` rufen `CleanupHook()`, Module mit Symcon-OAuth (`ProcessOAuthData()`) `CleanupOAuth()` auf – nur beim endgültigen Löschen. Muster (`IPSymconNetatmoSecurity/NetatmoSecurityIO/module.php`):
@@ -107,6 +108,7 @@ public function Destroy()
     parent::Destroy();
 }
 ```
+Achtung (getestet 17.12.2026): unter Symcon 9.1 liefert `IPS_InstanceExists()` in `Destroy()` beim Löschen `false` (Konsole und `IPS_DeleteInstance()`), unter der 10.0 Beta `true` – dort greift das Aufräumen nicht (todo).
 
 ## OAuth-state
 Bei eigenem OAuth-Callback-Hook: CommonStubs `GetOAuthState()`, `CheckOAuthState()`, `ClearOAuthState()` (ab `b9a87e5`); Muster in NetatmoWeather v1.53, NetatmoSecurity v1.54.2. Reines Symcon-OAuth gilt als unkritisch.
