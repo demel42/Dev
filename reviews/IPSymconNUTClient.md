@@ -25,3 +25,9 @@
 
 - `ExecuteLogin()`/`ExecuteLogout()`: `LOGIN` gilt nur für die Verbindung eines Aufrufs (jeder PHP-Durchlauf öffnet/schließt die TCP-Verbindung). Für `SET`/`INSTCMD` nicht nötig (USERNAME/PASSWORD je Verbindung); dauerhafte Anmeldung wie `upsmon` bräuchte einen Client Socket als Parent – nicht vorgesehen (Entscheidung 07.12.2026). Im README beschrieben (v1.15).
 - `GetListProperty()` und `ConvertValue()` bleiben lokal im Modul, keine Verlagerung nach `CommonStubs` (Entscheidung 29.11.2026).
+
+## v1.16 (17.12.2026)
+- Darstellungen (Status mit Text/Farbe, Laufzeit als Dauer s/min/h), Panel „Protokollierung und Debug“ (Passwort-Unmaskierung), Experten-Bereich, Mindestversion 8.0, CommonStubs `f5f9bd2`. Profile identisch (Testskript), doppeltes NUTC.sec entfallen.
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
+- Getestet: ips-test (Kopie ZZNutTest, Profil/Darstellung), ips-prod Instanz 21403.
+- Idee: Dauer-Darstellung (s/min/h) ggf. als Funktion in CommonStubs (DurationPresentation) – nur vorschlagen, wenn ein weiteres Modul Sekunden-Werte hat.
