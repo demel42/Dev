@@ -34,3 +34,8 @@
 
 - **07.12.2026, v2.5#1**: Fremdzeichen: Kommentar Befehlszähler in `WaremaWMSIO/module.php` („1..254“, wie im Code), CHANGELOG („mehrere“).
 - **WebHooks/OAuth**: keine.
+
+## v2.6 (17.12.2026)
+- Darstellungen (Steuerung als Aufzählung, Soll-Werte als Schieberegler, Wendung ohne rote negative Werte), Panel „Protokollierung und Debug“, Experten-Bereiche, IO legt keine Profile mehr an, Mindestversion 8.0, CommonStubs `2371df2`.
+- Fix: Übersetzung „Status“ (Zugriff prüfen, WebControl Pro), Schreibfehler „letze Aktualisierung“.
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
