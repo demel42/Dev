@@ -51,6 +51,7 @@
 
 ## Timer
 - Ab **Symcon 9.1** lehnt `IPS_SetScriptTimer()` Intervalle ≥ 86400 s ab (Warnung „Interval must be less than 86400 seconds“, Timer wird nicht gesetzt); 9.0 nahm sie an. Berechnete Intervalle auf höchstens 86399 begrenzen, für Längeres ein zyklisches Ereignis. Für Modul-Timer (`SetTimerInterval()`, bei uns nur über `MaintainTimer()`) gilt die Grenze **nicht**: auf ips-test (Symcon 10.0) mit ServerInfo getestet, 120.000.000 ms (33 h) und 2.400.000.000 ms (> 2^31, ~28 Tage) angenommen, NextRun korrekt, keine Warnung (16.12.2026, Scripts 11445/29040).
+- `IPS_SetScriptTimer()` ist ein zyklisches Ereignis (Datumstyp „täglich“, Startzeit = Zeitpunkt des Aufrufs, Fenster bis Tagesende): Das Intervall beginnt **jeden Tag neu bei der Startzeit**, ein Lauf nach Mitternacht findet nicht statt (z. B. 11:26:59 + 45182 s → kein Lauf um 00:00:01, nächster Lauf am Folgetag 11:26:59). Laut Doku ab 3600 s ungenau. Für einen Zeitpunkt in der Zukunft (z. B. kurz nach Mitternacht) ein eigenes Ereignis „einmalig“ mit `IPS_SetEventCyclicDateFrom`/`TimeFrom` setzen (Script 11445, 17.12.2026).
 - Symcon-Timer (`RegisterTimer`/`MaintainTimer`) gehen bei einem Neustart verloren. Was weiterlaufen muss (Ablauf einer Stummschaltung, laufende Sequenz), aus gespeichertem Zustand (Attribut, Variable) in `ApplyChanges()` bzw. bei `KR_READY` wiederherstellen oder verwerfen (Beispiel: NetatmoSecurity Detector `RestoreMuteRelease`).
 
 ## Semaphoren
