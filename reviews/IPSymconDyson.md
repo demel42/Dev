@@ -38,3 +38,7 @@
 - **15.12.2026, v2.24.1**: Standardprofile über `CommonMaintainVariable()` (CommonStubs `a6483dc`, `StandardProfile2Presentation()`); Schalter „Zustand“ mit eigener Darstellung in `ModuleMaintainVariable()`. WebHooks/OAuth: unverändert (nur Variablenpflege und `libs/local.php` angefasst).
 
 - **15.12.2026, v2.24.2**: Variablenprofile nur noch ohne Darstellungen anlegen (`ApplyChanges()`, `ModuleVarProfileNames()`), IO/Konfigurator ohne `InstallVarProfiles()`; CommonStubs `4d5210d` (`DeleteVarProfiles()`). WebHooks/OAuth: unverändert. Löschfunktion auf ips-prod ohne Folgewarnungen.
+
+## v2.25 (17.12.2026)
+- Panel „Protokollierung und Debug“ (Gerät: Meldung bei inaktivem Gateway + Unmaskieren; Konfigurator: Unmaskieren), Experten-Bereiche mit Modul-Informationen, Profil-Anlage in CompleteModuleUpdate nur ohne Darstellungen, Mindestversion 8.0, CommonStubs `2371df2` (u. a. AdjustAction wechselt die Darstellung).
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.

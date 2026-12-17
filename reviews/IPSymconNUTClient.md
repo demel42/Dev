@@ -31,3 +31,7 @@
 - WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
 - Getestet: ips-test (Kopie ZZNutTest, Profil/Darstellung), ips-prod Instanz 21403.
 - Idee: Dauer-Darstellung (s/min/h) ggf. als Funktion in CommonStubs (DurationPresentation) – nur vorschlagen, wenn ein weiteres Modul Sekunden-Werte hat.
+
+## v1.16#1 (17.12.2026)
+- Laufzeit als Dauer per CommonStubs `DurationPresentation()` (Ausgabe unverändert), CommonStubs `2371df2`.
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
