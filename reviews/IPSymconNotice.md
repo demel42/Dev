@@ -49,3 +49,4 @@
 - #8: `compatibility` bleibt 6.2; `DeliverTileVisu()` prüft stattdessen per `function_exists('VISU_PostNotificationEx')`.
 - E: Mitteilungstexte werden in der HTML-Box bewusst **nicht** escaped, damit HTML in Mitteilungen (z. B. `<b>`) weiter möglich ist.
 - H: `json_decode` mit direkter Prüfung (`== false`/`!= false`) bleibt unverändert; nur ungeprüfte Stellen wurden angepasst.
+- **WebHooks/OAuth (v1.18, `8df3f1e`, 17.12.2026: Darstellungen, Panel, Mindestversion 8.0)**: keine WebHooks, kein OAuth-Rückruf.
