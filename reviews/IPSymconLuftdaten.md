@@ -33,3 +33,7 @@
 ## Nachträge
 
 - **07.12.2026, v1.25.1** (`b652ccf`): Befund 4 erledigt (s. o.), GitHub-Action entfernt. `LogMessage()` (LuftdatenPublic) geprüft: öffentliche Sensor-URL ohne Key – nichts zu tun.
+
+## v1.26 (17.12.2026)
+- Darstellungen (Wertanzeige; Temperatur ohne rote Schrift, dBm über CommonStubs), Panel „Protokollierung und Debug“ (Local: Unmaskieren WebHook-Passwort), Experten-Bereiche, Mindestversion 8.0, CommonStubs `7d761d1`.
+- WebHook-/OAuth-Prüfung: WebHook (`ProcessHookData()`) unverändert, kein OAuth. Beobachtung: WebHooks gelöschter Testinstanzen blieben auf ips-test stehen (Destroy/CleanupHook, s. todo).
