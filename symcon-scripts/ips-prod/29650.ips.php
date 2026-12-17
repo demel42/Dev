@@ -46,7 +46,8 @@ $modules = [];
 // $modules[] = 'IPSymconSwitchtimeDetermination';
 // $modules[] = 'IPSymconSyrConnect';
 // $modules[] = 'IPSymconSyslog';
-// $modules[] = 'IPSymconTractiveGPS';
+// 
+$modules[] = 'IPSymconTractiveGPS';
 // $modules[] = 'IPSymconVariablenPartitioning';
 // $modules[] = 'IPSymconVentilationMonitoring';
 // $modules[] = 'IPSymconVeSync';
