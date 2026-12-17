@@ -64,6 +64,7 @@ Zu klären bei der Umsetzung:
 
 ## Umstellung `IPSModule` → `IPSModuleStrict` – in Klärung mit dem Benutzer (17.12.2026)
 Doku: https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/module/ (Abschnitt mit Vergleichstabelle). `IPSModule` bleibt verfügbar (keine Abkündigung gefunden), aber für neue Module nicht mehr empfohlen.
+- **Ziel (Benutzer, 17.12.2026)**: `IPSModuleStrict` ist der von Symcon bevorzugte Weg und damit unser Ziel – offen sind nur Zeitpunkt, Mindestversion und Umgang mit den alten Modulen. Neue Module gleich auf `IPSModuleStrict` aufbauen, sobald CommonStubs das unterstützt.
 - **Mindestversion**: `IPSModuleStrict`, `RegisterHook`/`UnregisterHook`, `RegisterOAuth` laut Doku ab **8.1**, `GetCompatibleParents()` ab **8.2**. Benutzer hält Minimum 8.1 für denkbar (8.1 soll sicher gehen) – vor dem Start auf ips-test bzw. in der Doku der einzelnen Methoden verifizieren, ggf. 8.2.
 - **Umfang**: Benutzer kann sich vorstellen, alle Module umzustellen, die wir jetzt bearbeiten. Es gibt aber einige alte Module, die er nicht mehr wirklich anfasst, die aber CommonStubs verwenden → CommonStubs muss dauerhaft **beide** Basisklassen bedienen (oder diese Module bleiben auf einem alten CommonStubs-Stand). Liste dieser Module mit dem Benutzer klären.
 - **Änderungen im Code**:
