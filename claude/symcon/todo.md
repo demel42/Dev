@@ -62,10 +62,22 @@ Zu klären bei der Umsetzung:
 ## Aktionen in Modulen ergänzen (Benutzer, 17.12.2026)
 - Über alle Module prüfen, wo zusätzliche Aktionen (bedienbare Variablen, `RequestAction`) sinnvoll wären; Ergebnis als Vorschlagsliste mit dem Benutzer besprechen, nichts ohne Freigabe umsetzen.
 
+## Umstellung `IPSModule` → `IPSModuleStrict` – in Klärung mit dem Benutzer (17.12.2026)
+Doku: https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/module/ (Abschnitt mit Vergleichstabelle). `IPSModule` bleibt verfügbar (keine Abkündigung gefunden), aber für neue Module nicht mehr empfohlen.
+- **Mindestversion**: `IPSModuleStrict`, `RegisterHook`/`UnregisterHook`, `RegisterOAuth` laut Doku ab **8.1**, `GetCompatibleParents()` ab **8.2**. Benutzer hält Minimum 8.1 für denkbar (8.1 soll sicher gehen) – vor dem Start auf ips-test bzw. in der Doku der einzelnen Methoden verifizieren, ggf. 8.2.
+- **Umfang**: Benutzer kann sich vorstellen, alle Module umzustellen, die wir jetzt bearbeiten. Es gibt aber einige alte Module, die er nicht mehr wirklich anfasst, die aber CommonStubs verwenden → CommonStubs muss dauerhaft **beide** Basisklassen bedienen (oder diese Module bleiben auf einem alten CommonStubs-Stand). Liste dieser Module mit dem Benutzer klären.
+- **Änderungen im Code**:
+  - Typangaben bei allen `public` Funktionen Pflicht (sonst Fehler statt Warnung → Modul lädt nicht): `Create(): void`, `ApplyChanges(): void`, `Destroy(): void`, `MessageSink(int, int, int, array): void`, `RequestAction(string, mixed): void`, `ReceiveData(string): string`, `GetConfigurationForm(): string`, alle Modulfunktionen; `int`/`bool` statt `integer`/`boolean`.
+  - CommonStubs: `SetValue($ident, $value)` ohne Typen passt nicht zur Signatur der Basisklasse; die eigenen `private` `RegisterHook`/`UnregisterHook`/`RegisterOAuth` kollidieren mit den nativen Methoden → umbenennen bzw. bei Strict die nativen nutzen (Weiche z. B. `$this instanceof IPSModuleStrict`). `GetConfigurationForm()` im Trait typisieren.
+  - Rückgabe `RegisterVariable*` = bool statt ID; prüfen, was `MaintainVariable` liefert (CommonStubs nutzt `$r`).
+  - Datenfluss: `ConnectParent`/`RequireParent`/`ForceParent` entfallen (17 Module); Nutzdaten HEX-kodiert statt UTF-8 → Splitter und Geräte einer Bibliothek gemeinsam umstellen. `utf8_encode/decode` kommt in unseren Modulen nicht vor.
+  - Native Hooks/OAuth statt eigener Pflege der WebHook-Control – evtl. löst das auch das `Destroy()`-Problem unter 10.0 (Abschnitt oben), ungeprüft.
+- **Bruch für Benutzer**: Modulvariablen sind schreibgeschützt (nur `$this->SetValue`) → `SetValue()` aus eigenen Scripts scheitert; deutlich im CHANGELOG/README.
+- **Vorgehen (Vorschlag)**: 1. CommonStubs für beide Basisklassen, 2. Pilot im TestModule auf ips-test (Hooks, OAuth, Datenfluss, `Destroy()`), 3. Module einzeln umstellen und Mindestversion anheben. Nichts ohne Freigabe umsetzen.
+
 ## Erst ganz zum Schluss – vorher nicht vorschlagen
 - **Schreibrechte für alle (`o+w`) in den Modulordnern** (ips-prod, untergeordnet – privater Rechner): Verzeichnisse stehen fast durchweg auf `777`, viele Dateien auf `666` (auch in `.git`); ebenso `/var/lib/symcon` selbst (`scripts`, `media`, `db`, `modules`; auch `settings.json` und `php.ini` auf `666`, Scripts zu fast allen `666` – Symcon läuft als root) – vermutlich von der Symcon-Installation. Vorher klären, ob Symcon Schreibrechte für andere braucht; dann einheitlich für alle Module bereinigen (Dateien `o-w`, Verzeichnisse `o-w`, ACL für `claude` erhalten – kein `chmod 644`). OpenWeatherMap: Dateien außerhalb `.git` schon bereinigt (05.12.2026).
 - **Deprecated PHP-Funktionen (Symcon 9)**: alle Module durchsuchen (https://www.symcon.de/de/service/dokumentation/komponenten/dienst/php/). Mindestversion (`compatibility.version`) beachten; ist der Ersatz dort nicht verfügbar, mit dem Benutzer über das Anheben diskutieren. Erledigt: Dyson.
-- **Umstellung `IPSModule` → `IPSModuleStrict`**: mit dem Benutzer diskutieren (Typisierung der überschriebenen Methoden, Auswirkung auf CommonStubs und alle Module, Mindestversion); Doku: https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/module/
 
 ## Darstellungen (PRESENTATION) statt Variablenprofilen – in Klärung mit dem Benutzer (seit 12.12.2026)
 Betrifft alle Module mit Variablenprofilen, besonders mit eigenen (v. a. Integer-Auswahllisten). Anforderungen zur Funktionalität folgen vom Benutzer; vorher nichts umsetzen.
