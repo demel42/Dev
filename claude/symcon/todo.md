@@ -53,6 +53,7 @@ Zu klären bei der Umsetzung:
 ## WebHook/OAuth-Registrierung bleibt beim Löschen einer Instanz stehen – nur Symcon 10.0 (17.12.2026)
 - `Destroy()` räumt nur bei `IPS_InstanceExists($this->InstanceID) == false` auf (`CleanupOAuth()`, `UnregisterHook()`).
 - Getestet 17.12.2026: Symcon 9.1 (ips-prod, TestModule) beim Löschen über Konsole und per `IPS_DeleteInstance()` → `false`, Aufräumen greift. Symcon 10.0 Beta (ips-test, Mini-Modul) beim Löschen per Skript, beim Löschen über die Konsole (Unterobjekte dann schon gelöscht) und beim Neuladen des Moduls → `true`, Hook/OAuth-ClientID bleiben stehen.
+- Benutzer (17.12.2026): erst Rückmeldung von Symcon abwarten (Frage an den Systementwickler gestellt), dann entscheiden.
 - Vorschlag: in `Destroy()` immer aufräumen (Neuladen ruft danach `Create()`/`ApplyChanges()` auf und registriert neu) – zentral in CommonStubs; ggf. Symcon das 10.0-Verhalten melden (nicht öffentlich auf Beta hinweisen). Entscheidung beim Benutzer.
 
 ## Dyson – Verbindung über eigenen MQTT-Client (Benutzer, 17.12.2026)
