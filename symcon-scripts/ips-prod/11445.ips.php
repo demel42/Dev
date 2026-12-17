@@ -28,28 +28,43 @@ $now = time();
 $age = $now - $changed;
 $midnight = strtotime('tomorrow', $now);
 
+// Zeitpunkt des nächsten Wechsels der Anzeige (0 = keiner mehr)
 if ($age < (2 * 60)) {
     $val = 'gerade';
-    $sec2sleep = (2 * 60) - $age + 1;
+    $wakeup = $changed + (2 * 60) + 1;
 } elseif (date('Y-m-d', $now) == date('Y-m-d', $changed)) {
     $val = date('H:i', $changed);
-    $sec2sleep = min($midnight - $now + 1, 86399);
+    $wakeup = $midnight + 5;
 } elseif (date('Y-m-d', strtotime('yesterday', $now)) == date('Y-m-d', $changed)) {
     $val = 'gestern';
-    $sec2sleep = min($midnight - $now + 1, 86399);
+    $wakeup = $midnight + 5;
 } else {
     $val = date('d.m.', $changed);
-    $sec2sleep = 0;
+    $wakeup = 0;
 }
 
 SetValueString(38065, $val);
 
-if ($sec2sleep > 0 && $sec2sleep < 86400) {
-    IPS_SetScriptTimer($_IPS['SELF'], $sec2sleep);
+// Der Script-Timer ist ein zyklisches Ereignis mit Tagesfenster und reicht nicht über Mitternacht,
+// daher ein eigenes Ereignis, einmalig zu Datum und Uhrzeit des nächsten Wechsels.
+IPS_SetScriptTimer($_IPS['SELF'], 0);
+
+$eventID = @IPS_GetObjectIDByIdent('Wakeup', $_IPS['SELF']);
+if ($eventID === false) {
+    $eventID = IPS_CreateEvent(EVENTTYPE_CYCLIC);
+    IPS_SetParent($eventID, $_IPS['SELF']);
+    IPS_SetIdent($eventID, 'Wakeup');
+    IPS_SetName($eventID, 'nächster Wechsel der Anzeige');
+}
+if ($wakeup > 0) {
+    IPS_SetEventCyclic($eventID, EVENTCYCLICDATETYPE_ONCE, 0, 0, 0, EVENTCYCLICTIMETYPE_ONCE, 0);
+    IPS_SetEventCyclicDateFrom($eventID, (int) date('j', $wakeup), (int) date('n', $wakeup), (int) date('Y', $wakeup));
+    IPS_SetEventCyclicTimeFrom($eventID, (int) date('G', $wakeup), (int) date('i', $wakeup), (int) date('s', $wakeup));
+    IPS_SetEventActive($eventID, true);
 } else {
-    IPS_SetScriptTimer($_IPS['SELF'], 0);
+    IPS_SetEventActive($eventID, false);
 }
 
 $s = $scriptInfo;
-$s .= ': age=' . $age . ', val=' . $val . ', sec2sleep=' . $sec2sleep;
+$s .= ': age=' . $age . ', val=' . $val . ', wakeup=' . ($wakeup > 0 ? date('d.m.Y H:i:s', $wakeup) : '-');
 IPS_LogMessage($scriptName, $s);
