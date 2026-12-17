@@ -27,7 +27,7 @@ Die Fixes 2–6 sind live gelaufen (30.11.2026 07:44): gleiche Werte wie vorher,
 ## Nachträge
 
 - **07.12.2026, v1.10** (`9365db9`): Debug-Ausgaben (Antworten, Postdata, `filtering/status`) über `MaskSecrets()` – Adressen privater Filterlisten können Schlüssel enthalten; `GetInformationFormAction(true)`. `LogMessage()` gibt nur `http(s)://<host>/control/<func>` ohne Query aus – nichts zu tun. CommonStubs `7eea3f4`.
-- **WebHooks/OAuth**: keine WebHooks, kein OAuth-Rückruf.
+- **WebHooks/OAuth**: keine WebHooks, kein OAuth-Rückruf. Erneut geprüft für v1.11 (`57da288`, 17.12.2026: Darstellungen, Panel, Mindestversion 8.0): unverändert.
 
 ## Bewusste Entscheidungen
 
