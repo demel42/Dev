@@ -24,3 +24,4 @@
 - **Cert Warden ist maßgeblich.** Der WebServer erhält genau das, was Cert Warden liefert. Kommen keine Intermediates, wird `CertificateAuthority` geleert.
 - **Strenge Prüfung, im Zweifel abbrechen.** PEM-Format und Reihenfolge der Kette werden streng geprüft. Schlägt eine Prüfung fehl, behält der WebServer sein bisheriges Zertifikat.
 - **Nicht umgesetzt**, weil bei Cert Warden/Let's Encrypt unnötig: Gültigkeit der Intermediates, Prüfung gegen den Truststore, Schutz vor Rückschritt auf ein älteres Zertifikat, Hostname-Prüfung (Wildcard).
+- **WebHooks/OAuth (v1.5, `288eab9`, 17.12.2026: Darstellungen, Panel, Mindestversion 8.0)**: keine WebHooks, kein OAuth-Rückruf.
