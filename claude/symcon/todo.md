@@ -62,7 +62,12 @@ Zu klären bei der Umsetzung:
 ## Aktionen in Modulen ergänzen (Benutzer, 17.12.2026)
 - Über alle Module prüfen, wo zusätzliche Aktionen (bedienbare Variablen, `RequestAction`) sinnvoll wären; Ergebnis als Vorschlagsliste mit dem Benutzer besprechen, nichts ohne Freigabe umsetzen.
 
-## Umstellung `IPSModule` → `IPSModuleStrict` – in Klärung mit dem Benutzer (17.12.2026)
+## Erst ganz zum Schluss – vorher nicht vorschlagen
+- **Schreibrechte für alle (`o+w`) in den Modulordnern** (ips-prod, untergeordnet – privater Rechner): Verzeichnisse stehen fast durchweg auf `777`, viele Dateien auf `666` (auch in `.git`); ebenso `/var/lib/symcon` selbst (`scripts`, `media`, `db`, `modules`; auch `settings.json` und `php.ini` auf `666`, Scripts zu fast allen `666` – Symcon läuft als root) – vermutlich von der Symcon-Installation. Vorher klären, ob Symcon Schreibrechte für andere braucht; dann einheitlich für alle Module bereinigen (Dateien `o-w`, Verzeichnisse `o-w`, ACL für `claude` erhalten – kein `chmod 644`). OpenWeatherMap: Dateien außerhalb `.git` schon bereinigt (05.12.2026).
+- **Deprecated PHP-Funktionen (Symcon 9)**: alle Module durchsuchen (https://www.symcon.de/de/service/dokumentation/komponenten/dienst/php/). Mindestversion (`compatibility.version`) beachten; ist der Ersatz dort nicht verfügbar, mit dem Benutzer über das Anheben diskutieren. Erledigt: Dyson.
+
+### Umstellung `IPSModule` → `IPSModuleStrict` (17.12.2026)
+Benutzer (17.12.2026): erst ganz zum Schluss, wenn die laufenden Arbeiten erledigt sind – vorher nicht vorschlagen.
 Doku: https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/module/ (Abschnitt mit Vergleichstabelle). `IPSModule` bleibt verfügbar (keine Abkündigung gefunden), aber für neue Module nicht mehr empfohlen.
 - **Ziel (Benutzer, 17.12.2026)**: `IPSModuleStrict` ist der von Symcon bevorzugte Weg und damit unser Ziel – offen sind nur Zeitpunkt, Mindestversion und Umgang mit den alten Modulen. Neue Module gleich auf `IPSModuleStrict` aufbauen, sobald CommonStubs das unterstützt.
 - **Mindestversion**: `IPSModuleStrict`, `RegisterHook`/`UnregisterHook`, `RegisterOAuth` laut Doku ab **8.1**, `GetCompatibleParents()` ab **8.2**. Benutzer hält Minimum 8.1 für denkbar (8.1 soll sicher gehen), 8.2 ist für ihn auch kein Problem, wenn es Vorteile bringt (`UnregisterHook`, `GetCompatibleParents()` erst ab 8.2 → eher 8.2) – vor dem Start auf ips-test bzw. in der Doku der einzelnen Methoden verifizieren, ggf. 8.2.
@@ -77,10 +82,6 @@ Doku: https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools
   - Migration: die bisher von uns per `IPS_SetProperty` in die WebHook-Control geschriebenen Einträge sind **nicht** flüchtig und bleiben stehen → beim Umstellen einmalig den alten Eintrag der Instanz entfernen (sonst evtl. Konflikt mit dem nativen Hook gleicher Adresse). Auf ips-test prüfen: Wie sieht ein nativer Hook in der WebHook-Control aus, funktioniert `HookIsUsed()` damit noch?
 - **Bruch für Benutzer**: Modulvariablen sind schreibgeschützt (nur `$this->SetValue`) → `SetValue()` aus eigenen Scripts scheitert; deutlich im CHANGELOG/README.
 - **Vorgehen (Vorschlag)**: 1. CommonStubs für beide Basisklassen, 2. Pilot im TestModule auf ips-test (Hooks, OAuth, Datenfluss, `Destroy()`), 3. Module einzeln umstellen und Mindestversion anheben. Nichts ohne Freigabe umsetzen.
-
-## Erst ganz zum Schluss – vorher nicht vorschlagen
-- **Schreibrechte für alle (`o+w`) in den Modulordnern** (ips-prod, untergeordnet – privater Rechner): Verzeichnisse stehen fast durchweg auf `777`, viele Dateien auf `666` (auch in `.git`); ebenso `/var/lib/symcon` selbst (`scripts`, `media`, `db`, `modules`; auch `settings.json` und `php.ini` auf `666`, Scripts zu fast allen `666` – Symcon läuft als root) – vermutlich von der Symcon-Installation. Vorher klären, ob Symcon Schreibrechte für andere braucht; dann einheitlich für alle Module bereinigen (Dateien `o-w`, Verzeichnisse `o-w`, ACL für `claude` erhalten – kein `chmod 644`). OpenWeatherMap: Dateien außerhalb `.git` schon bereinigt (05.12.2026).
-- **Deprecated PHP-Funktionen (Symcon 9)**: alle Module durchsuchen (https://www.symcon.de/de/service/dokumentation/komponenten/dienst/php/). Mindestversion (`compatibility.version`) beachten; ist der Ersatz dort nicht verfügbar, mit dem Benutzer über das Anheben diskutieren. Erledigt: Dyson.
 
 ## Darstellungen (PRESENTATION) statt Variablenprofilen – in Klärung mit dem Benutzer (seit 12.12.2026)
 Betrifft alle Module mit Variablenprofilen, besonders mit eigenen (v. a. Integer-Auswahllisten). Anforderungen zur Funktionalität folgen vom Benutzer; vorher nichts umsetzen.
