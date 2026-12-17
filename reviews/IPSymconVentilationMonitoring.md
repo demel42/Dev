@@ -23,3 +23,7 @@
 ## Bewusste Entscheidungen
 
 - Keine Geheimnisse im Debug (keine Zugangsdaten, keine Netzwerkzugriffe; Script-Inhalt wird nicht ausgegeben) → `MaskSecrets()` / `GetInformationFormAction(true)` nicht nötig.
+
+## v1.9 (17.12.2026)
+- Darstellungen (Benachrichtigung aussetzen als Aufzählung, Lüften möglich mit Hintergrundfarbe grün/rot, Taupunkt ohne rote Schrift), Experten-Bereich mit Modul-Informationen, Mindestversion 8.0, CommonStubs `7d761d1`.
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
