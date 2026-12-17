@@ -25,3 +25,10 @@
 
 - **07.12.2026, v1.21**: IO: Passwort (`platform_token` in den Postdata), Access-Token (Antwort, `params`, new/clear) und `authorization`-Header im Debug über `MaskSecrets()` (6 Stellen), `GetInformationFormAction(true)`. `LogMessage()` geprüft: API-URLs ohne Query – nichts zu tun. Fremdzeichen: Konstante `IS_DEVICEMISSING`, Übersetzungsschlüssel `__variableprofile__`, „Breitengrad“, `docs/Position2GoogelMaps.php`. CommonStubs `7eea3f4`.
 - **WebHooks/OAuth**: keine.
+
+## v1.22 (17.12.2026)
+- Darstellungen (Schalter für Signalton/-licht/Live-Tracking, Dauer min/h über CommonStubs `DurationPresentation()` `2371df2`), Panel „Protokollierung und Debug“, Experten-Bereiche, Mindestversion 8.0.
+- Fix: `curl_exec_timeout` wird verwendet (war fest 30 s; todo erledigt).
+- Fix: ohne aktives Gateway Warnung im Sekundentakt (Timer nach ApplyChanges auf 1 s, UpdateData kehrte ohne neues Intervall zurück) → normales Intervall.
+- Befund 1 (AC_ReAggregateVariable) weiterhin zurückgestellt.
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
