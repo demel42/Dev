@@ -45,3 +45,6 @@
 - Umstellung auf Darstellungen (13 Profile → `ModuleVarProfile()`, 22 Variablen über `CommonMaintainVariable()`, Gesamtzeiten in Stunden „… h“), Panel „Protokollierung und Debug“, Dialoge im Experten-Bereich; CommonStubs `4637ba2`.
 - Vergleich Profil/Darstellung auf ips-test: alle gültigen Werte gleich. Mäher-Instanz auf ips-prod umgestellt (Screenshot ok); Geheimnisse im Debug am Splitter vom Benutzer geprüft (unmaskiert/maskiert ok).
 - WebHook/OAuth: `ProcessOAuthData()` unverändert (Stand 3.15, Befund 18); keine WebHooks.
+
+## v3.16.1 (17.12.2026)
+- Fix: „unknown error-code“ bei Darstellungen (CommonStubs `f5f9bd2`), Mindestversion 8.0. WebHook-/OAuth-Prüfung: Code der Hooks/OAuth unverändert seit v3.16-Prüfung.

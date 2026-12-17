@@ -40,3 +40,6 @@
 - Darstellungen (Ein/Aus als Schalter, Solltemperatur als Schieberegler mit Temperatur-Farbverlauf nach Vorlage des Benutzers), Symbole FanSpeed/AirflowVertical aus den Profilen des Benutzers, Panel „Protokollierung und Debug“, Mindestversion 8.0, CommonStubs `2c217dc`.
 - WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
 - Getestet: ips-test (Profil/Darstellung, Gerät aus/an), ips-prod Instanz 34435 mit Darstellungen.
+
+## v3.1#1 (17.12.2026)
+- Nur CommonStubs `f5f9bd2`. Keine WebHooks, kein OAuth.
