@@ -50,6 +50,9 @@ Zu klären bei der Umsetzung:
 - Übersetzungen (neue Texte in CommonStubs-Übersetzungen bzw. in jedem Modul), README von CommonStubs und Modulen.
 - Umsetzung in CommonStubs, dann Modul für Modul beim nächsten Anfassen.
 
+## WebHook/OAuth-Registrierung bleibt beim Löschen einer Instanz stehen (17.12.2026)
+- `Destroy()` räumt nur bei `IPS_InstanceExists($this->InstanceID) == false` auf (`CleanupOAuth()`, `UnregisterHook()`), beim Löschen liefert das aber noch true (beobachtet mit MieleAtHome-Splitter auf ips-test, Symcon 10.0) → Hook bzw. OAuth-ClientID bleiben stehen. Betrifft alle Module mit diesem Muster (u. a. NetatmoWeather, MieleAtHome). Klären, wie Symcon das Löschen in `Destroy()` erkennbar macht, dann zentral in CommonStubs lösen.
+
 ## Dyson – Verbindung über eigenen MQTT-Client (Benutzer, 17.12.2026)
 - Der Benutzer will den Weg ohne internen MQTT-Server (eigener MQTT-Client im Modul) noch einmal prüfen. Vorher mit ihm besprechen, ob dieser Code überhaupt noch mitgetragen werden soll.
 
