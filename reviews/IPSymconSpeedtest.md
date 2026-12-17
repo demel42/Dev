@@ -26,3 +26,4 @@
 
 - **07.12.2026, v2.14.2**: GitHub-Action entfernt, Fremdzeichen in der README.
 - **WebHooks/OAuth**: keine.
+- **WebHooks/OAuth (v2.15, `bc68a8a`, 17.12.2026: Darstellungen, Mindestversion 8.0)**: keine WebHooks, kein OAuth-Rückruf.
