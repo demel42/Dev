@@ -29,3 +29,4 @@
 - Formatierung (`php-cs-fixer`): sauber.
 - Übersetzungen: alle Captions/`Translate()`-Texte vorhanden.
 - CommonStubs `4f74add` (`GetArrayElem()` liefert bei Nicht-Array den Default): für das Modul nur eine Verbesserung; `b9a87e5` (OAuth-Helfer) wird nicht genutzt.
+- **WebHooks/OAuth (v1.8, `5c26173`, 17.12.2026: Darstellungen, Mindestversion 8.0)**: keine WebHooks, kein OAuth-Rückruf.
