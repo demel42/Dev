@@ -26,3 +26,7 @@
 
 - **07.12.2026, v1.28.1**: Geheimnisse im Debug geprüft – keine Zugangsdaten, nur Ausgaben fester Systembefehle (`ps` ohne Kommandozeile); kein `MaskSecrets()` nötig. CommonStubs `7eea3f4`.
 - **WebHooks/OAuth**: keine.
+
+## v1.29 (17.12.2026)
+- Darstellungen (Wertanzeige; Speichergrößen abgestuft per ScaledValuePresentation, Sekunden als Dauer per DurationPresentation(s, d)), Experten-Bereich mit Modul-Informationen, Mindestversion 8.0, CommonStubs `2371df2`. README korrigiert (Standardwert Intervall, HDD-Temperatur, Profilliste).
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
