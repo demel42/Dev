@@ -108,7 +108,7 @@ public function Destroy()
     parent::Destroy();
 }
 ```
-Achtung (getestet 17.12.2026): unter Symcon 9.1 liefert `IPS_InstanceExists()` in `Destroy()` beim Löschen `false` (Konsole und `IPS_DeleteInstance()`), unter der 10.0 Beta `true` – dort greift das Aufräumen nicht (todo).
+Achtung (getestet 17.12.2026): unter Symcon 9.1 liefert `IPS_InstanceExists()` in `Destroy()` beim Löschen `false` (Konsole und `IPS_DeleteInstance()`), unter der 10.0 Beta `true` (Konsole und Skript) – dort greift das Aufräumen nicht (todo).
 
 ## OAuth-state
 Bei eigenem OAuth-Callback-Hook: CommonStubs `GetOAuthState()`, `CheckOAuthState()`, `ClearOAuthState()` (ab `b9a87e5`); Muster in NetatmoWeather v1.53, NetatmoSecurity v1.54.2. Reines Symcon-OAuth gilt als unkritisch.
