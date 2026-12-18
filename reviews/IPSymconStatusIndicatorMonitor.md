@@ -29,3 +29,5 @@
 
 - **07.12.2026, v1.10.1**: GitHub-Action entfernt.
 - **WebHooks/OAuth**: keine.
+
+- **18.12.2026, v1.11**: Darstellungen (`use_presentation`; `State` aus `ModuleVarProfile('StatusIndicatorMonitor.State')`, `Alarm` `~Alert`), Profile nur ohne Darstellungen in `ApplyChanges()`, Modul-Informationen im Experten-Bereich, `Migrate()`, Mindestversion 8.0, CommonStubs `2d6111f` (u. a. `CheckVarProfile4Value()` ohne Profil – Debug-Text). Test auf ips-test: Profil/Darstellung per `GetValueFormatted()` gleich (0–4, Alarm), Abweichung nur bei ungültigem −1; ips-prod: neue Instanz 43592 → Darstellungen, kein Profil angelegt. **WebHooks/OAuth**: keine.
