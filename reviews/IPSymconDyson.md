@@ -45,3 +45,5 @@
 - Nachtrag (amend): dBm ohne rote Schrift über CommonStubs `7d761d1`.
 
 - **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.
+
+- **18.12.2026, v2.26**: Umstellungsweg vom früheren externen MQTT-Client entfernt (`ConvertSplitter()`, `IsInternalMQTTClient()`), CommonStubs `c4cd0b0`. Keine WebHooks/OAuth. Auf ips-test geprüft (Laden, Formular).
