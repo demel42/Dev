@@ -72,6 +72,7 @@ Zu klären bei der Umsetzung:
 - **Deprecated PHP-Funktionen (Symcon 9)**: alle Module durchsuchen (https://www.symcon.de/de/service/dokumentation/komponenten/dienst/php/). Mindestversion (`compatibility.version`) beachten; ist der Ersatz dort nicht verfügbar, mit dem Benutzer über das Anheben diskutieren. Erledigt: Dyson.
 
 ### Umstellung `IPSModule` → `IPSModuleStrict` (17.12.2026)
+- **Nächste Sitzung (Benutzer, 18.12.2026): darüber reden** – Darstellungen sind in allen Modulen umgestellt; das Thema ist jetzt dran.
 Benutzer (17.12.2026): erst ganz zum Schluss, wenn die laufenden Arbeiten erledigt sind – vorher nicht vorschlagen.
 Doku: https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/module/ (Abschnitt mit Vergleichstabelle). `IPSModule` bleibt verfügbar (keine Abkündigung gefunden), aber für neue Module nicht mehr empfohlen.
 - **Ziel (Benutzer, 17.12.2026)**: `IPSModuleStrict` ist der von Symcon bevorzugte Weg und damit unser Ziel – offen sind nur Zeitpunkt, Mindestversion und Umgang mit den alten Modulen. Neue Module gleich auf `IPSModuleStrict` aufbauen, sobald CommonStubs das unterstützt.
