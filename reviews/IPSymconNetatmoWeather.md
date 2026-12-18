@@ -50,3 +50,5 @@
 - **15.12.2026, v1.55.1**: Standardprofile über `CommonMaintainVariable()` (CommonStubs `a6483dc`, `StandardProfile2Presentation()`). WebHooks/OAuth: unverändert (nur Variablenpflege angefasst).
 
 - **15.12.2026, v1.55.2**: Variablenprofile nur noch ohne Darstellungen anlegen (`ApplyChanges()`, `ModuleVarProfileNames()`), IO/Konfigurator ohne `InstallVarProfiles()`; CommonStubs `4d5210d` (`DeleteVarProfiles()`). WebHooks/OAuth: unverändert. Löschfunktion auf ips-prod ohne Folgewarnungen.
+
+- **18.12.2026, v1.56**: Panel „Protokollierung und Debug“ (IO: API-Aufrufe, Geheimnisse; Device: Geheimnisse/Wunderground), Modul-Informationen im Experten-Bereich (IO, Device, Konfigurator neu mit Experten-Bereich), `Migrate()` im Device, Mindestversion 8.0, CommonStubs `2d6111f` (u. a. `CheckVarProfile4Value()` ohne Profil – WLAN-/Funk-/Batterietexte fehlten bei Darstellungen); `CompleteModuleUpdate()` legt Profile nur ohne Darstellungen an. Auf ips-prod geprüft (Texte wieder da). WebHooks/OAuth: `ProcessHookData()`/OAuth nicht angefasst (nur Create, Formular, Migrate) – unverändert.

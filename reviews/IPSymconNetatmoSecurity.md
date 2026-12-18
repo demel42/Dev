@@ -56,3 +56,5 @@
 - **15.12.2026, v1.56**: Darstellungen statt Variablenprofilen (Kamera, Melder, Person; `ModuleVarProfile()` in `libs/local.php`, Aufrufe auf `CommonMaintainVariable()`, Standardprofile über CommonStubs `StandardProfile2Presentation()`), Übersetzung „letztes Ereignis“. WebHooks/OAuth: Hook- und OAuth-Code unverändert (nur `Create()`, `ApplyChanges()`-Variablenpflege, Formular angefasst).
 
 - **15.12.2026, v1.56.1**: Variablenprofile nur noch ohne Darstellungen anlegen (`ApplyChanges()`, `ModuleVarProfileNames()`), IO/Konfigurator ohne `InstallVarProfiles()`; CommonStubs `4d5210d` (`DeleteVarProfiles()`). WebHooks/OAuth: unverändert. Löschfunktion auf ips-prod ohne Folgewarnungen.
+
+- **18.12.2026, v1.57**: Panel „Protokollierung und Debug“ (IO, Camera, Detector, Person; `log_no_parent` dorthin), Experten-Bereich mit Modul-Informationen (auch Konfigurator), `Migrate()` in Camera/Detector/Person, Mindestversion 8.0, CommonStubs `2d6111f`. Vom Benutzer auf ips-prod geprüft. WebHooks/OAuth: `ProcessHookData()`/OAuth nicht angefasst – unverändert.

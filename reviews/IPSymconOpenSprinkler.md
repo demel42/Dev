@@ -39,3 +39,5 @@ Status: offen / erledigt / verworfen
 - **15.12.2026, v1.13.4**: Standardprofile über `CommonMaintainVariable()` (CommonStubs `a6483dc`, `StandardProfile2Presentation()`). WebHooks/OAuth: unverändert (nur Variablenpflege angefasst).
 
 - **15.12.2026, v1.13.5**: Variablenprofile (Modul und Instanz) nur noch ohne Darstellungen anlegen/pflegen; Auswahl der Kreise/Programme aus den Attributen; `ModuleVarProfileNames()`/`InstanceVarProfileNames()` für `DeleteVarProfiles()` (CommonStubs `4d5210d`); toter Übersetzungsabschnitt `ControllerState` entfernt. WebHooks/OAuth: unverändert. Auf ips-prod: 14 Reste per Testskript und 37 Profile per Löschfunktion (Test-DC) entfernt, ohne Folgewarnungen.
+
+- **18.12.2026, v1.14**: Panel „Protokollierung und Debug“ (Geheimnisse), Modul-Informationen im Experten-Bereich, `Migrate()`, Mindestversion 8.0, CommonStubs `2d6111f`. Vom Benutzer geprüft. **WebHooks/OAuth**: keine.

@@ -27,3 +27,5 @@
 - **WebHooks/OAuth**: keine.
 
 - **15.12.2026, v1.4**: Darstellungen statt Variablenprofilen (Property `use_presentation`); 21 Profile als Definition in `libs/local.php`, Instanzprofil `SyrConnect.Profiles_<ID>` (fest Anwesend/Abwesend) aus Vorlage `SyrConnect.Profiles`; Profile nur ohne Darstellungen in `ApplyChanges()`. Vergleich Profil/Darstellung auf ips-test: gültige Werte identisch. ips-prod: Instanz umgestellt, 22 Profile per `DeleteVarProfiles()` gelöscht, Log ohne Warnung. **WebHooks/OAuth**: keine.
+
+- **18.12.2026, v1.5**: Panel „Protokollierung und Debug“ (Geheimnisse), Modul-Informationen im Experten-Bereich, `Migrate()`, Mindestversion 8.0, CommonStubs `2d6111f`. Vom Benutzer geprüft. **WebHooks/OAuth**: keine.

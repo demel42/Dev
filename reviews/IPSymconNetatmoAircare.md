@@ -45,3 +45,5 @@
 - **07.12.2026, v1.19.1**: Konstante `IS_PRODUCTMISSING` (kyrillisches І) in `libs/local.php` korrigiert. WebHook/OAuth unverändert seit v1.19.
 - **07.12.2026, v1.19.2**: Erneuerung des Access-Token per Semaphor (`$this->SemaphoreID`, statisch `$semaphoreTM`); Webhook nach Neustart über den ersten Datenabruf (nur Developer-Key), kein paralleles `AddWebhook`. WebHook/OAuth geprüft: unverändert.
 - **16.12.2026, v1.20**: Darstellungen (Sensor), Panel „Protokollierung und Debug“ (IO), Experten-Bereich (Config), Mindestversion 8.0, CommonStubs `2c217dc`. IO nur Create (InstallVarProfiles entfernt) und Formular geändert; `ProcessHookData()`/OAuth unverändert → WebHook/OAuth geprüft: unverändert. Test: ips-test (Sensor mit Profil/Darstellung, GetValueFormatted gleich bis auf bekannte Rundung), ips-prod nur IO-Anmeldung und manueller Sensor ohne Gerät.
+
+- **18.12.2026, v1.20.1**: CommonStubs `2d6111f` (WLAN-Text bei Darstellungen), `Migrate()` im Sensor. WebHook/OAuth: nicht angefasst – unverändert.
