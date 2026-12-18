@@ -38,6 +38,12 @@
 - Getestet mit basics v40 (35884 auf ips-prod, 20767 auf ips-test): Quellsystem zeigt bis zum Abgleich den Eintrag als „fehlt“ (id 0, aus altem lokalen Archiv) – verschwindet beim Abgleich; Ziel: „im Repository gelöscht“, Skript bleibt
 - WebHook-Prüfung: keine WebHooks, kein OAuth
 
+## v1.10 (18.12.2026)
+
+- Darstellungen optional (`use_presentation`), `Zustand` als Wertanzeige mit Intervallen (wie Profil `ScriptDeployment.State`), `Zeitstempel` als Datum/Uhrzeit; Profile nur ohne Darstellungen, erst in `ApplyChanges()`; Panel „Protokollierung und Debug“, Modul-Informationen im Experten-Bereich; Mindestversion 8.0; CommonStubs `2d6111f`
+- Erstes Modul mit `Migrate()` (CommonStubs `MigratePresentationProperty()`): bestehende Instanzen 26770/30279/47095 → `use_presentation=false`, neue Instanz → `true` (Gegentest mit 11244, Variablen mit Darstellung), zweites Neuladen ändert nichts – getestet auf ips-prod
+- WebHook-Prüfung: keine WebHooks, kein OAuth
+
 ## Bewusste Entscheidungen
 
 - `ReadAutoload()`/`WriteAutoload()` geben Fehler zusätzlich per `echo` aus – einmalig per Hand im Skript zur Initialisierung, `echo` ist dort das Mittel der Wahl (Benutzer, 06.12.2026)
