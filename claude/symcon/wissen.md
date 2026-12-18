@@ -7,6 +7,7 @@
 ## Testobjekte
 - Auf allen Systemen des Benutzers gibt es eine Kategorie „Test“ direkt unter der Wurzel (ID 0). Testinstanzen und andere Testobjekte gehören dorthin; die Kategorie wird u. a. von IntegrityCheck nicht beachtet.
 - ips-test: Kachel-Visualisierung „Standard“ mit der Kategorie „Test“ (35801, `Visualisierungen\Standard\Test`). Variablen, die der Benutzer in der Visu ansehen soll, dort verlinken (Links statt Kachel-Vorschau per MCP).
+- **Vor dem rsync eines Moduls nach ips-test prüfen, ob es dort schon installiert ist** (`test -d …`). Dort per Modulverwaltung/Git installierte Module nicht überschreiben; sonst nach dem Test Dateien aus `HEAD` zurückschreiben (`git show HEAD:<datei> | ssh ips-test "cat > …"`, ebenso CommonStubs mit dem alten Commit) und neu laden. Anlass 18.12.2026: sieben Module (GeoDistance, GoogleMaps, Icinga2, IntegrityCheck, Markdown, SwitchtimeDetermination, Syslog) überschrieben und wiederhergestellt.
 
 ## Kernel
 - Der Symcon-Kernel ist heute in C++ geschrieben (ips-prod, 9.1). Symcon stellt komplett auf Rust um, sobald die Kinderkrankheiten gelöst sind; ips-test läuft mit der Rust-Fassung als „Ninja“-Version (so nennt Symcon den eigenen Test, 10.0). Nicht Delphi/Pascal. (Benutzer, 13.12.2026)
