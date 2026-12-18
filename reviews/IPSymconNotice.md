@@ -40,6 +40,12 @@
 - **WebHooks/OAuth**: keine.
 - Offen weiterhin: E (HTML-Box ohne Escaping, bewusst).
 
+## v1.18.1 (18.12.2026)
+
+- Fix: `CheckPresenceState()` las das Profil `Notice.Presence` direkt (`IPS_GetVariableProfile`) – bei Darstellungen ohne Profil Warnungen und Anwesenheitsstatus nicht mehr setzbar; jetzt über CommonStubs `CheckVarProfile4Value()` (Fallback auf `ModuleVarProfile()`). Vom Benutzer per `RequestAction()` getestet. Übrige Module durchgesehen: sonst nur mit `IPS_VariableProfileExists()` abgesichert oder im Migrationscode.
+- `Migrate()` in NoticeBase/NoticeEvent (CommonStubs `2d6111f`); auf ips-prod ohne Wirkung (alle Instanzen hatten `use_presentation` schon gespeichert)
+- WebHook-Prüfung: keine WebHooks, kein OAuth
+
 ## Bewusste Entscheidungen
 
 - Test-Button Kachel-Visu nutzt `TargetID` = 1: Objekt-ID 1 ist (seit Symcon 8) der Platzhalter für „ungültig“, 0 ist die Wurzel des Objektbaums, reale IDs liegen in 10000–59999.
