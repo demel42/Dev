@@ -58,6 +58,11 @@ Zu klären bei der Umsetzung:
 - paresy außerdem: `InstanceChanged == 0` in `Create()` ist zum Erkennen einer neuen Instanz **nicht verlässlich** (beide Editionen) – bleibt 0, solange die Konfiguration nie geschrieben wurde, auch nach einem Neuladen; empfohlen: eigenes Attribut. Betrifft CommonStubs `IsNewInstance()` → mit dem Benutzer besprechen.
 - Vorschlag (vor der Antwort): in `Destroy()` immer aufräumen (Neuladen ruft danach `Create()`/`ApplyChanges()` auf und registriert neu) – zentral in CommonStubs; ggf. Symcon das 10.0-Verhalten melden (nicht öffentlich auf Beta hinweisen). Entscheidung beim Benutzer.
 
+## `use_presentation`: Vorgabe für bestehende Instanzen über `Migrate()` statt `InstanceChanged` (Benutzer, 18.12.2026)
+- Anlass: paresy – `InstanceChanged == 0` in `Create()` nicht verlässlich (betrifft CommonStubs `IsNewInstance()` in `RegisterPresentationProperty()`, 32 Module). In `Create()` sind gespeicherte Properties/Attribute noch nicht geladen (`UpdateInfo` dort immer `[]`) → Entscheidung in `Migrate()`.
+- Entscheidung: Variante 2b – `RegisterPresentationProperty()` mit Vorgabe `PresentationSupported()`; CommonStubs bekommt eine Hilfsfunktion (z. B. `MigratePresentationProperty($JSONData)`): fehlt `use_presentation` in `configuration` → `false` setzen, sonst `''`; vor `json_encode()` `attributes`/`configuration` per `(object)`. Jedes Modul ruft sie in einer eigenen kurzen `Migrate()` auf. `IsNewInstance()` danach entfernen (wenn nirgends mehr benutzt).
+- Erst umsetzen und testen mit dem nächsten Modul (ScriptDeployment): bestehende Instanz nach Update → `false`; vom Benutzer neu angelegte Instanz → `true` (Gegentest); Neuladen ändert nichts mehr. Danach die übrigen Module beim nächsten Anfassen.
+
 ## Dyson – Verbindung über eigenen MQTT-Client (Benutzer, 17.12.2026)
 - Der Benutzer will den Weg ohne internen MQTT-Server (eigener MQTT-Client im Modul) noch einmal prüfen. Vorher mit ihm besprechen, ob dieser Code überhaupt noch mitgetragen werden soll.
 
