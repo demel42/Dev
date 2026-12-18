@@ -41,3 +41,5 @@ Vergleich mit ioBroker.fiat (https://github.com/TA2k/ioBroker.fiat, 0.0.11 vom 2
 
 - **07.12.2026, v1.11 (amend, `b75ac06`)**: Fremdzeichen in `actions/resetUpdateInterval.json` („Standardwert“). v1.11 war seit 05.12. committet, aber nicht gepusht.
 - **WebHooks/OAuth**: keine.
+
+- **18.12.2026, Umstellung (noch nicht committet, Version offen)**: Darstellungen (`ModuleVarProfile()`, 9 Profile inkl. Text-Profil `Fiat.ChargingStatus`), Profile nur ohne Darstellungen, `Migrate()`, Panel „Protokollierung und Debug“ mit Raw-Debug (ersetzt `GetInformationFormAction(true)`), Mindestversion 8.0, CommonStubs `2d6111f`. Test auf ips-test ohne Konto (14 Variablen): gleich bis auf Werte außerhalb der Texte (Text-Profil zeigt bei unbekanntem Wert „N/A“, die Darstellung den Wert selbst; Integer −1). Formular geprüft. **WebHooks/OAuth**: keine. Kein Login-Test möglich (kein Konto).
