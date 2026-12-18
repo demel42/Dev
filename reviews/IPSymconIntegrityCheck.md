@@ -25,3 +25,5 @@
 ## Bewusste Entscheidungen
 
 - **`ObjectName4Thread()` lokal**: kleiner Helfer `Name(ID)` mit Existenzprüfung; Kandidat für CommonStubs.
+
+- **18.12.2026, v1.29**: Formular (Panel „Protokollierung und Debug“ bzw. Experten-Bereich mit Modul-Informationen), Mindestversion 8.0, CommonStubs `2d6111f`, `use_presentation` + `Migrate()` (Standardprofile). keine WebHooks/OAuth. Getestet auf ips-test (Laden, Formular, Migrate an bestehender Instanz, Darstellungen).

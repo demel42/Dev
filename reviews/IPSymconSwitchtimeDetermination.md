@@ -29,3 +29,5 @@
 
 ## WebHooks
 - Keine WebHooks und kein OAuth (geprüft 10.12.2026, v1.10.1).
+
+- **18.12.2026, v1.11**: Formular (Panel „Protokollierung und Debug“ bzw. Experten-Bereich mit Modul-Informationen), Mindestversion 8.0, CommonStubs `2d6111f`, `use_presentation` + `Migrate()` (Standardprofile). keine WebHooks/OAuth. Getestet auf ips-test (Laden, Formular).

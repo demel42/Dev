@@ -27,3 +27,5 @@
 - `echo` bei Fehlern in den öffentlichen Funktionen ist gewollt (Ausgabe im Meldungsfenster des aufrufenden Skripts), kein Ersatz durch `SendDebug`.
 - Ergebniszeilen als Objekte (`fetch_object`) – öffentliche API, Umstellung auf Arrays würde Aufrufer brechen.
 - GitHub-Actions (Style-Check) werden nicht mehr verwendet; Formatierung nur lokal per php-cs-fixer.
+
+- **18.12.2026, v1.18**: Formular (Panel „Protokollierung und Debug“ bzw. Experten-Bereich mit Modul-Informationen), Mindestversion 8.0, CommonStubs `2d6111f`. keine WebHooks/OAuth. Getestet auf ips-test (Laden, Formular).

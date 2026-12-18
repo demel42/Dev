@@ -33,3 +33,5 @@
 ## Nachträge
 
 - **07.12.2026, v1.26.1** (`d1404f6`): GitHub-Action entfernt, Fremdzeichen in Debug-Ausgabe. `LogMessage()` geprüft: URL im Log über `$url_masked` (`at`/`auth` immer `***`), sonst keine Geheimnisse – nichts zu tun. WebHook seit v1.26 unverändert.
+
+- **18.12.2026, v1.27**: Formular (Panel „Protokollierung und Debug“ bzw. Experten-Bereich mit Modul-Informationen), Mindestversion 8.0, CommonStubs `2d6111f`, `use_presentation` + `Migrate()` (Standardprofile). WebHook-Code nicht geändert (nur Formular/Darstellungen), keine erneute Prüfung nötig. Getestet auf ips-test (Laden, Formular).

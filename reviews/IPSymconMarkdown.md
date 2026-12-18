@@ -30,3 +30,5 @@
 - Kein dauerhaft gültiger (signierter) Editor-Link für iframe/Link in Variablen (03.12.2026, verworfen): wäre ein zweites Passwort im Klartext in der Variable und würde die Absicherung unterlaufen; dort bleibt der Login-Dialog (Basic Auth).
 
 - `SafeMode` standardmäßig aus: HTML im Markdown ist gewollt (Ausgabe in eigene `~HTMLBox`).
+
+- **18.12.2026, v1.11**: Formular (Panel „Protokollierung und Debug“ bzw. Experten-Bereich mit Modul-Informationen), Mindestversion 8.0, CommonStubs `2d6111f`. WebHook-Code nicht geändert (nur Formular/Darstellungen), keine erneute Prüfung nötig. Getestet auf ips-test (Laden, Formular).
