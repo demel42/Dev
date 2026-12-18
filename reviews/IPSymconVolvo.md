@@ -11,6 +11,7 @@ Stand: 18.12.2026 (Umstellung auf v1.6, erstes Review)
 - **WebHooks**: keine eigenen; nur Symcon-OAuth (`RegisterOAuth`), `CleanupOAuth()` in `Destroy()` vorhanden (10.0-Beta-Einschränkung siehe wissen.md).
 - Developer-Anmeldung: Authorization Code + PKCE, DPoP-Schlüssel (PEM) im Attribut `ApiDpopKey`, wird nicht ausgegeben.
 - Darstellungen nur in VolvoVehicle; IO und Konfigurator legen keine Profile mehr an. Befehls-Variablen (`Volvo.TriggerCommand`) über `AdjustAction()`.
+- **Anmeldung** (erledigt, 18.12.2026): Volvo zeigt vor der Anmeldeseite eine Regionsauswahl (`pageId` `region-select`, Formularfeld `region` = `local` | `federated`); neue Property `volvoid_region` (Standard `local`). Mit echtem Konto auf ips-test getestet: Anmeldung mit OTP, Token-Abruf und „Zugang prüfen“ ok; `Authorization`/`vcc-api-key` im Debug maskiert, Tokens nicht im Debug.
 - README-Fehler korrigiert (Aktualisierungsintervall Minuten/60).
 
 ## Hinweise
