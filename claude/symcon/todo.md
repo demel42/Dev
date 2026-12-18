@@ -64,6 +64,10 @@ Zu klären bei der Umsetzung:
 - Erst umsetzen und testen mit dem nächsten Modul (ScriptDeployment): bestehende Instanz nach Update → `false`; vom Benutzer neu angelegte Instanz → `true` (Gegentest); Neuladen ändert nichts mehr. Danach die übrigen Module beim nächsten Anfassen.
 - **Umgesetzt und getestet (ScriptDeployment v1.10, CommonStubs `2d6111f`, 18.12.2026):** `MigrateDecode()`/`MigrateEncode()`/`MigratePresentationProperty(array &$data)`; alle drei Prüfungen bestanden (bestehend `false`, neu `true`, erneutes Neuladen ohne Änderung). Abweichung: Vorgabe in `RegisterPresentationProperty()` vorerst weiter `PresentationSupported() && IsNewInstance()` – Sicherheitsnetz für Module, die den neuen CommonStubs-Stand ohne eigenes `Migrate()` bekommen; auf `PresentationSupported()` vereinfachen und `IsNewInstance()` entfernen, wenn alle betroffenen Module `Migrate()` haben. Offen: übrige Module (u. a. die schon umgestellten) beim nächsten Anfassen nachziehen.
 
+## Skript 51651 „Server-Info auslesen“ – Profile von ServerInfo (Benutzer, 18.12.2026)
+- Skript (ips-prod: Homematic Systemvariablen\Server-Info; auch auf anderen Systemen) legt Variablen per `CreateVariable()` (globaler Helfer) mit `ServerInfo.Duration/.Load/.MB/.Usage/.Frequency/.Temperature` an. Seit dem Löschen der Modulprofile (Darstellungen) schlägt `IPS_SetVariableCustomProfile()` bei **neu** anzulegenden Variablen fehl (z. B. weitere Partition, `CpuFrequency`/`CpuTemp`); bestehende Variablen haben eigene Darstellungen.
+- Benutzer überlegt noch das Vorgehen (evtl. eigene `Local.`-Profile über das Deployment-Paket basics). Nichts ohne Rückmeldung ändern.
+
 ## Dyson – Verbindung über eigenen MQTT-Client (Benutzer, 17.12.2026)
 - Der Benutzer will den Weg ohne internen MQTT-Server (eigener MQTT-Client im Modul) noch einmal prüfen. Vorher mit ihm besprechen, ob dieser Code überhaupt noch mitgetragen werden soll.
 
