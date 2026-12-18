@@ -68,9 +68,6 @@ Zu klären bei der Umsetzung:
 - Skript (ips-prod: Homematic Systemvariablen\Server-Info; auch auf anderen Systemen) legt Variablen per `CreateVariable()` (globaler Helfer) mit `ServerInfo.Duration/.Load/.MB/.Usage/.Frequency/.Temperature` an. Seit dem Löschen der Modulprofile (Darstellungen) schlägt `IPS_SetVariableCustomProfile()` bei **neu** anzulegenden Variablen fehl (z. B. weitere Partition, `CpuFrequency`/`CpuTemp`); bestehende Variablen haben eigene Darstellungen.
 - Benutzer überlegt noch das Vorgehen (evtl. eigene `Local.`-Profile über das Deployment-Paket basics). Nichts ohne Rückmeldung ändern.
 
-## Dyson – Verbindung über eigenen MQTT-Client (Benutzer, 17.12.2026)
-- Der Benutzer will den Weg ohne internen MQTT-Server (eigener MQTT-Client im Modul) noch einmal prüfen. Vorher mit ihm besprechen, ob dieser Code überhaupt noch mitgetragen werden soll.
-
 ## Aktionen in Modulen ergänzen (Benutzer, 17.12.2026)
 - Über alle Module prüfen, wo zusätzliche Aktionen (bedienbare Variablen, `RequestAction`) sinnvoll wären; Ergebnis als Vorschlagsliste mit dem Benutzer besprechen, nichts ohne Freigabe umsetzen.
 
