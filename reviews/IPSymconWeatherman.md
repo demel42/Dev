@@ -27,3 +27,5 @@
 - Versions-Historie aus README nach `CHANGELOG.md` verschoben
 - GitHub-Action (Style-Check) entfernt, CommonStubs auf `463fbb9`
 - Build per `build-init` auf 81 gesetzt (80 Commits + 1)
+
+- **18.12.2026, v1.21: Darstellungen (`ModuleVarProfile()`, 24 Profile; `Weatherman.Pressure` war doppelt angelegt – die erste Definition 0/0 blieb, wie bisher wirksam), Einheit von `Weatherman.WindSpeed` folgt `windspeed_in_kmh` auch bei Darstellungen (Testbefund), Profile nur ohne Darstellungen, `Migrate()`, Mindestversion 8.0, CommonStubs `2d6111f`.** Test auf ips-test (Instanzen mit Profil und mit Darstellungen, alle Modul-Typen/Felder, `GetValueFormatted()`-Vergleich): gleich bis auf bekannte Abweichungen (Abschneiden statt Runden, Werte außerhalb der Texte) und veraltete Profile auf ips-test. **WebHooks/OAuth**: keine.

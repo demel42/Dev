@@ -26,3 +26,5 @@
 
 - **07.12.2026, v1.8.1**: Fremdzeichen: Übersetzungsschlüssel `__variableprofile__`, README (`_Typ_`). CommonStubs `463fbb9` → `7eea3f4`; keine Geheimnisse im Debug, daher kein `GetInformationFormAction(true)`.
 - **WebHooks/OAuth**: keine (Empfang über Server-Socket).
+
+- **18.12.2026, v1.9: Darstellungen (`ModuleVarProfile()`: Wifi, sec, kWh, kW, Switch), Profile nur ohne Darstellungen, `Migrate()`, Mindestversion 8.0, CommonStubs `2d6111f`; README-Properties korrigiert (enthielten die von Pulsecounter).** Test auf ips-test (Instanzen mit Profil und mit Darstellungen, alle Modul-Typen/Felder, `GetValueFormatted()`-Vergleich): gleich bis auf bekannte Abweichungen (Abschneiden statt Runden, Werte außerhalb der Texte) und veraltete Profile auf ips-test. **WebHooks/OAuth**: keine.

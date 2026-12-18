@@ -27,3 +27,5 @@
 
 - **07.12.2026, v1.18.1**: Fremdzeichen in der README (`_Typ_`). CommonStubs `463fbb9` → `7eea3f4`; keine Geheimnisse im Debug, daher kein `GetInformationFormAction(true)`.
 - **WebHooks/OAuth**: keine.
+
+- **18.12.2026, v1.19: Darstellungen (`ModuleVarProfile()`: Wifi, sec, kWh, kW, m3_h, m3), Profile nur ohne Darstellungen (auch in `CompleteModuleUpdate()`), `Migrate()`, Mindestversion 8.0, CommonStubs `2d6111f`.** Test auf ips-test (Instanzen mit Profil und mit Darstellungen, alle Modul-Typen/Felder, `GetValueFormatted()`-Vergleich): gleich bis auf bekannte Abweichungen (Abschneiden statt Runden, Werte außerhalb der Texte) und veraltete Profile auf ips-test. **WebHooks/OAuth**: keine.
