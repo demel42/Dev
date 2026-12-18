@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once IPS_GetScriptFile(GetLocalConfig('GLOBAL_HELPER'));
+require_once IPS_GetScriptFile(GetLocalConfig('VARIABLEPROFILE_HELPER'));
 
 $scriptName = IPS_GetName($_IPS['SELF']) . '(' . $_IPS['SELF'] . ')';
 $scriptInfo = IPS_GetName(IPS_GetParent($_IPS['SELF'])) . '\\' . IPS_GetName($_IPS['SELF']);
@@ -18,10 +19,17 @@ if ($jdata == false) {
 
 // echo print_r($jdata, true) . PHP_EOL;
 
+// eigene Variablenprofile (Paket basics) bei Bedarf anlegen
+foreach (['Local.Sekunden', 'Local.Load', 'Local.MB', 'Local.MHz'] as $profile) {
+    if (IPS_VariableProfileExists($profile) == false) {
+        VariableProfile_Create($profile, false);
+    }
+}
+
 $vpos = 1;
 
 $uptime = $jdata['uptime'];
-$varID = CreateVariable($scriptID, 'Uptime', 'Uptime', VARIABLETYPE_INTEGER, 'ServerInfo.Duration', 0, $vpos++);
+$varID = CreateVariable($scriptID, 'Uptime', 'Uptime', VARIABLETYPE_INTEGER, 'Local.Sekunden', 0, $vpos++);
 SetValueInteger($varID, $uptime);
 $varID = CreateVariable($scriptID, 'Uptime_Pretty', 'Uptime', VARIABLETYPE_STRING, '', 0, $vpos++);
 $uptime_pretty = '';
@@ -57,11 +65,11 @@ if ($uptime > 0) {
 SetValueString($varID, $uptime_pretty);
 
 if (isset($jdata['load'])) {
-    $varID = CreateVariable($scriptID, 'Load1m', 'Last der letzten Minute', VARIABLETYPE_FLOAT, 'ServerInfo.Load', 0, $vpos++);
+    $varID = CreateVariable($scriptID, 'Load1m', 'Last der letzten Minute', VARIABLETYPE_FLOAT, 'Local.Load', 0, $vpos++);
     SetValueFloat($varID, $jdata['load']['1m']);
-    $varID = CreateVariable($scriptID, 'Load5m', 'Last der letzten 5 Minuten', VARIABLETYPE_FLOAT, 'ServerInfo.Load', 0, $vpos++);
+    $varID = CreateVariable($scriptID, 'Load5m', 'Last der letzten 5 Minuten', VARIABLETYPE_FLOAT, 'Local.Load', 0, $vpos++);
     SetValueFloat($varID, $jdata['load']['5m']);
-    $varID = CreateVariable($scriptID, 'Load15m', 'Last der letzten 15 Minuten', VARIABLETYPE_FLOAT, 'ServerInfo.Load', 0, $vpos++);
+    $varID = CreateVariable($scriptID, 'Load15m', 'Last der letzten 15 Minuten', VARIABLETYPE_FLOAT, 'Local.Load', 0, $vpos++);
     SetValueFloat($varID, $jdata['load']['15m']);
 }
 if (isset($jdata['proc'])) {
@@ -71,17 +79,17 @@ if (isset($jdata['proc'])) {
     SetValueInteger($varID, $jdata['proc']['total']);
 }
 if (isset($jdata['mem'])) {
-    $varID = CreateVariable($scriptID, 'MemTotal', 'gesamter Hauptspeicher', VARIABLETYPE_FLOAT, 'ServerInfo.MB', 0, $vpos++);
+    $varID = CreateVariable($scriptID, 'MemTotal', 'gesamter Hauptspeicher', VARIABLETYPE_FLOAT, 'Local.MB', 0, $vpos++);
     SetValueFloat($varID, $jdata['mem']['total']);
-    $varID = CreateVariable($scriptID, 'MemFree', 'freier Hauptspeicher', VARIABLETYPE_FLOAT, 'ServerInfo.MB', 0, $vpos++);
+    $varID = CreateVariable($scriptID, 'MemFree', 'freier Hauptspeicher', VARIABLETYPE_FLOAT, 'Local.MB', 0, $vpos++);
     SetValueFloat($varID, $jdata['mem']['free']);
-    $varID = CreateVariable($scriptID, 'MemAvailable', 'verfügbarer Hauptspeicher', VARIABLETYPE_FLOAT, 'ServerInfo.MB', 0, $vpos++);
+    $varID = CreateVariable($scriptID, 'MemAvailable', 'verfügbarer Hauptspeicher', VARIABLETYPE_FLOAT, 'Local.MB', 0, $vpos++);
     SetValueFloat($varID, $jdata['mem']['avail']);
 }
 if (isset($jdata['swap'])) {
-    $varID = CreateVariable($scriptID, 'SwapTotal', 'gesamter Auslagerungsbereich', VARIABLETYPE_FLOAT, 'ServerInfo.MB', 0, $vpos++);
+    $varID = CreateVariable($scriptID, 'SwapTotal', 'gesamter Auslagerungsbereich', VARIABLETYPE_FLOAT, 'Local.MB', 0, $vpos++);
     SetValueFloat($varID, $jdata['swap']['total']);
-    $varID = CreateVariable($scriptID, 'SwapFree', 'freier Auslagerungsbereich', VARIABLETYPE_FLOAT, 'ServerInfo.MB', 0, $vpos++);
+    $varID = CreateVariable($scriptID, 'SwapFree', 'freier Auslagerungsbereich', VARIABLETYPE_FLOAT, 'Local.MB', 0, $vpos++);
     SetValueFloat($varID, $jdata['swap']['total']);
 }
 if (isset($jdata['cpu'])) {
@@ -90,7 +98,7 @@ if (isset($jdata['cpu'])) {
         SetValueString($varID, $jdata['cpu']['model']);
     }
     if (isset($jdata['cpu']['frequency'])) {
-        $varID = CreateVariable($scriptID, 'CpuFrequency', 'aktuelle CPU-Frequenz', VARIABLETYPE_INTEGER, 'ServerInfo.Frequency', 0, $vpos++);
+        $varID = CreateVariable($scriptID, 'CpuFrequency', 'aktuelle CPU-Frequenz', VARIABLETYPE_INTEGER, 'Local.MHz', 0, $vpos++);
         SetValueInteger($varID, $jdata['cpu']['frequency']);
     }
     if (isset($jdata['cpu']['count'])) {
@@ -98,11 +106,11 @@ if (isset($jdata['cpu'])) {
         SetValueInteger($varID, $jdata['cpu']['count']);
     }
 
-    $varID = CreateVariable($scriptID, 'CpuUsage', 'Ausnutzung der CPU(s)', VARIABLETYPE_FLOAT, 'ServerInfo.Usage', 0, $vpos++);
+    $varID = CreateVariable($scriptID, 'CpuUsage', 'Ausnutzung der CPU(s)', VARIABLETYPE_FLOAT, '~Progress', 0, $vpos++);
     SetValueFloat($varID, $jdata['cpu']['usage']);
 
     if (isset($jdata['cpu']['temp'])) {
-        $varID = CreateVariable($scriptID, 'CpuTemp', 'CPU-Temperatur', VARIABLETYPE_FLOAT, 'ServerInfo.Temperature', 0, $vpos++);
+        $varID = CreateVariable($scriptID, 'CpuTemp', 'CPU-Temperatur', VARIABLETYPE_FLOAT, '~Temperature', 0, $vpos++);
         SetValueFloat($varID, $jdata['cpu']['temp']);
     }
 }
@@ -114,13 +122,13 @@ if (isset($jdata['disk'])) {
         $pfx = 'Partition' . $cnt;
         $varID = CreateVariable($scriptID, $pfx . 'Mountpoint', 'Verzeichnis der ' . $cnt . '. Partition', VARIABLETYPE_STRING, '', 0, $vpos++);
         SetValueString($varID, $disk['mountpoint']);
-        $varID = CreateVariable($scriptID, $pfx . 'Size', 'Größe der ' . $cnt . '. Partition', VARIABLETYPE_FLOAT, 'ServerInfo.MB', 0, $vpos++);
+        $varID = CreateVariable($scriptID, $pfx . 'Size', 'Größe der ' . $cnt . '. Partition', VARIABLETYPE_FLOAT, 'Local.MB', 0, $vpos++);
         SetValueFloat($varID, $disk['size']);
-        $varID = CreateVariable($scriptID, $pfx . 'Used', 'Verwendeter Platz der ' . $cnt . '. Partition', VARIABLETYPE_FLOAT, 'ServerInfo.MB', 0, $vpos++);
+        $varID = CreateVariable($scriptID, $pfx . 'Used', 'Verwendeter Platz der ' . $cnt . '. Partition', VARIABLETYPE_FLOAT, 'Local.MB', 0, $vpos++);
         SetValueFloat($varID, $disk['used']);
-        $varID = CreateVariable($scriptID, $pfx . 'Available', 'Verfügbarer Platz der ' . $cnt . '. Partition', VARIABLETYPE_FLOAT, 'ServerInfo.MB', 0, $vpos++);
+        $varID = CreateVariable($scriptID, $pfx . 'Available', 'Verfügbarer Platz der ' . $cnt . '. Partition', VARIABLETYPE_FLOAT, 'Local.MB', 0, $vpos++);
         SetValueFloat($varID, $disk['avail']);
-        $varID = CreateVariable($scriptID, $pfx . 'Usage', 'Ausnutzung der ' . $cnt . '. Partition', VARIABLETYPE_FLOAT, 'ServerInfo.Usage', 0, $vpos++);
+        $varID = CreateVariable($scriptID, $pfx . 'Usage', 'Ausnutzung der ' . $cnt . '. Partition', VARIABLETYPE_FLOAT, '~Progress', 0, $vpos++);
         SetValueFloat($varID, $disk['usage']);
     }
 }
