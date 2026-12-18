@@ -1,6 +1,6 @@
 # Review IPSymconVolvo
 
-Stand: 18.12.2026 (Umstellung auf v1.6, erstes Review)
+Stand: 18.12.2026, v1.6 (`884009d`), erstes Review
 
 ## Befunde und Umsetzung (v1.6)
 
