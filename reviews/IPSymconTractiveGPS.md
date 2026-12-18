@@ -32,3 +32,5 @@
 - Fix: ohne aktives Gateway Warnung im Sekundentakt (Timer nach ApplyChanges auf 1 s, UpdateData kehrte ohne neues Intervall zurück) → normales Intervall.
 - Befund 1 (AC_ReAggregateVariable) weiterhin zurückgestellt.
 - WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.

@@ -39,3 +39,5 @@
 - Darstellungen (Steuerung als Aufzählung, Soll-Werte als Schieberegler, Wendung ohne rote negative Werte), Panel „Protokollierung und Debug“, Experten-Bereiche, IO legt keine Profile mehr an, Mindestversion 8.0, CommonStubs `2371df2`.
 - Fix: Übersetzung „Status“ (Zugriff prüfen, WebControl Pro), Schreibfehler „letze Aktualisierung“.
 - WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.

@@ -27,3 +27,5 @@
 - **07.12.2026, v2.14.2**: GitHub-Action entfernt, Fremdzeichen in der README.
 - **WebHooks/OAuth**: keine.
 - **WebHooks/OAuth (v2.15, `bc68a8a`, 17.12.2026: Darstellungen, Mindestversion 8.0)**: keine WebHooks, kein OAuth-Rückruf.
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.

@@ -43,3 +43,5 @@
 - Panel „Protokollierung und Debug“ (Gerät: Meldung bei inaktivem Gateway + Unmaskieren; Konfigurator: Unmaskieren), Experten-Bereiche mit Modul-Informationen, Profil-Anlage in CompleteModuleUpdate nur ohne Darstellungen, Mindestversion 8.0, CommonStubs `2371df2` (u. a. AdjustAction wechselt die Darstellung).
 - WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
 - Nachtrag (amend): dBm ohne rote Schrift über CommonStubs `7d761d1`.
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.

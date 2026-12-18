@@ -30,3 +30,5 @@
 ## v1.29 (17.12.2026)
 - Darstellungen (Wertanzeige; Speichergrößen abgestuft per ScaledValuePresentation, Sekunden als Dauer per DurationPresentation(s, d)), Experten-Bereich mit Modul-Informationen, Mindestversion 8.0, CommonStubs `2371df2`. README korrigiert (Standardwert Intervall, HDD-Temperatur, Profilliste).
 - WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.

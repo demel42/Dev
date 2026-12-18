@@ -37,3 +37,5 @@
 ## v1.26 (17.12.2026)
 - Darstellungen (Wertanzeige; Temperatur ohne rote Schrift, dBm über CommonStubs), Panel „Protokollierung und Debug“ (Local: Unmaskieren WebHook-Passwort), Experten-Bereiche, Mindestversion 8.0, CommonStubs `7d761d1`.
 - WebHook-/OAuth-Prüfung: WebHook (`ProcessHookData()`) unverändert, kein OAuth. Beobachtung: WebHooks gelöschter Testinstanzen blieben auf ips-test stehen (Destroy/CleanupHook, s. todo).
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.

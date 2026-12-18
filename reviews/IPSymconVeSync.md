@@ -54,3 +54,5 @@
 
 ## v1.14#1 (16.12.2026)
 - Nur interne Bereinigung (doppelt verschachtelte Abfrage um InstallVarProfiles() in ApplyChanges des Geräts). WebHook-/OAuth-Prüfung: weiterhin keine WebHooks, kein OAuth.
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.

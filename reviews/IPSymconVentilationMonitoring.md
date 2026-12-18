@@ -27,3 +27,5 @@
 ## v1.9 (17.12.2026)
 - Darstellungen (Benachrichtigung aussetzen als Aufzählung, Lüften möglich mit Hintergrundfarbe grün/rot, Taupunkt ohne rote Schrift), Experten-Bereich mit Modul-Informationen, Mindestversion 8.0, CommonStubs `7d761d1`.
 - WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.

@@ -48,3 +48,5 @@
 
 ## v3.16.1 (17.12.2026)
 - Fix: „unknown error-code“ bei Darstellungen (CommonStubs `f5f9bd2`), Mindestversion 8.0. WebHook-/OAuth-Prüfung: Code der Hooks/OAuth unverändert seit v3.16-Prüfung.
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.

@@ -25,3 +25,5 @@
 - **Strenge Prüfung, im Zweifel abbrechen.** PEM-Format und Reihenfolge der Kette werden streng geprüft. Schlägt eine Prüfung fehl, behält der WebServer sein bisheriges Zertifikat.
 - **Nicht umgesetzt**, weil bei Cert Warden/Let's Encrypt unnötig: Gültigkeit der Intermediates, Prüfung gegen den Truststore, Schutz vor Rückschritt auf ein älteres Zertifikat, Hostname-Prüfung (Wildcard).
 - **WebHooks/OAuth (v1.5, `288eab9`, 17.12.2026: Darstellungen, Panel, Mindestversion 8.0)**: keine WebHooks, kein OAuth-Rückruf.
+
+- **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.
