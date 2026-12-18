@@ -7,17 +7,12 @@ require_once IPS_GetScriptFile(GetLocalConfig('GLOBAL_HELPER'));
 $modules = [];
 // $modules[] = 'IPSymconAdGuardHome';
 // $modules[] = 'IPSymconAutomowerConnect';
-// $modules[] = 'IPSymconBMWConnectedDrive';
-// $modules[] = 'IPSymconBuderusKM200';
 // $modules[] = 'IPSymconCertwarden';
 // $modules[] = 'IPSymconConfigVC';
-// $modules[] = 'IPSymconDevoloPLC';
 // $modules[] = 'IPSymconDyson';
-// $modules[] = 'IPSymconFiatUconnect';
 // $modules[] = 'IPSymconGeoDistance';
 // $modules[] = 'IPSymconGoogleMaps';
 // $modules[] = 'IPSymconHomematicUtilities';
-// $modules[] = 'IPSymconHydrawise';
 // $modules[] = 'IPSymconIcinga2';
 // $modules[] = 'IPSymconIntegrityCheck';
 // $modules[] = 'IPSymconKebaConnect';
@@ -34,27 +29,36 @@ $modules = [];
 // $modules[] = 'IPSymconOpenSprinkler';
 // $modules[] = 'IPSymconOpenWeatherMap';
 // $modules[] = 'IPSymconPanasonicComfortCloud';
-// $modules[] = 'IPSymconPowrPilot';
-// $modules[] = 'IPSymconPulsecounter';
-// $modules[] = 'IPSymconPVsurplus';
 // $modules[] = 'IPSymconScriptDeployment';
 // $modules[] = 'IPSymconServerInfo';
 // $modules[] = 'IPSymconSipgate';
 // $modules[] = 'IPSymconSolarwatt';
 // $modules[] = 'IPSymconSpeedtest';
-// $modules[] = 'IPSymconStatusIndicatorMonitor';
 // $modules[] = 'IPSymconSwitchtimeDetermination';
 // $modules[] = 'IPSymconSyrConnect';
 // $modules[] = 'IPSymconSyslog';
-// 
-$modules[] = 'IPSymconTractiveGPS';
+// $modules[] = 'IPSymconTractiveGPS';
 // $modules[] = 'IPSymconVariablenPartitioning';
 // $modules[] = 'IPSymconVentilationMonitoring';
 // $modules[] = 'IPSymconVeSync';
-// $modules[] = 'IPSymconVolvo';
 // $modules[] = 'IPSymconWaremaWMS';
+
+
+// $modules[] = 'IPSymconFiatUconnect';
+// $modules[] = 'IPSymconPowrPilot';
+// $modules[] = 'IPSymconPulsecounter';
+// $modules[] = 'IPSymconStatusIndicatorMonitor';
+// $modules[] = 'IPSymconVolvo';
 // $modules[] = 'IPSymconWeatherman';
 // $modules[] = 'IPSymconWiffi';
+
+// $modules[] = 'IPSymconBMWConnectedDrive';
+// $modules[] = 'IPSymconBuderusKM200';
+// $modules[] = 'IPSymconDevoloPLC';
+// $modules[] = 'IPSymconHydrawise';
+
+
+// $modules[] = 'IPSymconPVsurplus';
 
 // $modules[] = 'IPS-Shelly';
 // $modules[] = 'SymconWUPWSS';
