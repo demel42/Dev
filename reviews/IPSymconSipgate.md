@@ -61,3 +61,5 @@ Status: offen / erledigt / verworfen
 
 - **07.12.2026, v2.14**: Refresh-/Access-Token, OAuth-Code, OAuth-Antwort und `Authorization`-Header im Debug über `MaskSecrets()` (12 Stellen), `GetInformationFormAction(true)`. `LogMessage()` bei fehlender HTTP-Statuszeile enthielt die komplette OAuth-Antwort (Tokens) → nur noch URL (aktuelles Log ohne Treffer). Übrige `LogMessage()` unkritisch (`print_r($context)` = Resource-ID, API-URL ohne Query). CommonStubs `7eea3f4`.
 - **WebHooks/OAuth**: kein WebHook; Symcon-OAuth (`ProcessOAuthData()`), nur Debug geändert.
+
+- **18.12.2026, v2.15**: Darstellungen (`use_presentation`, `Credit` als Wertanzeige aus `ModuleVarProfile('Sipgate.Currency')`), Profile nur ohne Darstellungen in `ApplyChanges()`, Panel „Protokollierung und Debug“, Modul-Informationen im Experten-Bereich, `Migrate()`, Mindestversion 8.0, CommonStubs `2d6111f`. ips-prod 44365: Migrate schrieb `false` (Log „Einstellungen gespeichert“ direkt nach Migrate), danach vom Benutzer umgestellt, Datenabruf ok. WebHooks/OAuth: `ProcessOAuthData()` nicht angefasst – unverändert. Offen weiterhin: Umleitung setzen unter Classic ungetestet.
