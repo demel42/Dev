@@ -26,6 +26,25 @@ foreach (['Local.Sekunden', 'Local.Load', 'Local.MB', 'Local.MHz'] as $profile) 
     }
 }
 
+// Variablen, die noch die früheren Profile des Moduls ServerInfo haben, auf die neuen Profile umstellen
+$profileMap = [
+    'ServerInfo.Duration'    => 'Local.Sekunden',
+    'ServerInfo.Load'        => 'Local.Load',
+    'ServerInfo.MB'          => 'Local.MB',
+    'ServerInfo.Frequency'   => 'Local.MHz',
+    'ServerInfo.Usage'       => '~Progress',
+    'ServerInfo.Temperature' => '~Temperature',
+];
+foreach (IPS_GetChildrenIDs($scriptID) as $childID) {
+    if (IPS_VariableExists($childID) == false) {
+        continue;
+    }
+    $profile = IPS_GetVariable($childID)['VariableCustomProfile'];
+    if (isset($profileMap[$profile])) {
+        IPS_SetVariableCustomProfile($childID, $profileMap[$profile]);
+    }
+}
+
 $vpos = 1;
 
 $uptime = $jdata['uptime'];
