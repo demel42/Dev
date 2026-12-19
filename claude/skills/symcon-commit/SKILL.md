@@ -12,6 +12,7 @@ description: Version, Build und Datum per module-version.sh setzen, Commits und 
 - **Datum**: `library.json` → `"date"` (Unix-Zeitstempel) und CHANGELOG-Kopf nach `@` als `dd.mm.yyyy HH:MM` – derselbe Zeitpunkt.
 - **Werkzeug** `module-version.sh` (bei mir `~/.local/bin`, beim Benutzer `/root/bin`), im Modulverzeichnis aufrufen. Kommandos: `show`, `new`, `major`/`minor`/`patch`, `version <x.y[.z]>`, `build`, `build-init`, `date`.
   - Nur über das Script setzen, nie von Hand.
+  - Neue Version = **drei Aufrufe**: `major`/`minor`/`patch` (bzw. `version`), `build`, `date` – die Versionskommandos erhöhen den Build nicht (vergessen bei Strict-Runde 1, 19.12.2026 → amend). Vor dem Commit prüfen: Build = `rev-list --count HEAD` + 1.
   - Nur auf Aufforderung; vorher `show` – der Benutzer arbeitet auch ohne mich mit dem Script.
   - `build-init` scheitert an „dubious ownership“ → `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*' module-version.sh build-init`.
   - Quelle ist `/home/claude/Dev/bin/module-version.sh` (`~/.local/bin` ist ein Symlink). Ändere ich das Script: dort ändern, in `Dev` committen und pushen, Benutzer darauf hinweisen, die geprüfte Fassung nach `/root/bin` zu kopieren.
