@@ -73,6 +73,7 @@ Zu klären bei der Umsetzung:
 
 ### Umstellung `IPSModule` → `IPSModuleStrict` (17.12.2026)
 - **Nächste Sitzung (Benutzer, 18.12.2026): darüber reden** – Darstellungen sind in allen Modulen umgestellt; das Thema ist jetzt dran.
+- **Bestandsaufnahme (19.12.2026, ohne die ausgenommenen Module):** 44 Bibliotheken / ~110 Klassen, alle `IPSModule`. ~1250 `public function` ohne Rückgabetyp, ~270 mit untypisierten Parametern, 56× Rückgabe von `RegisterVariable*` benutzt, ~70 Stellen `Connect/Require/ForceParent`, ~43 Stellen `Buffer` im Datenfluss. Hooks: Icinga2, Luftdaten, Markdown, MediolaServer, Miele, Netatmo (Aircare/Security/Weather); OAuth: Automower, Miele, Netatmo ×3, Sipgate, Volvo. Mindestversion laut Doku verifiziert: `UnregisterHook`, `UnregisterOAuth`, `GetCompatibleParents()` ab **8.2** → Ziel 8.2. Abweichend 8.0: Solarwatt (`compatibility` noch 6.5), TestModule (6.0).
 Benutzer (17.12.2026): erst ganz zum Schluss, wenn die laufenden Arbeiten erledigt sind – vorher nicht vorschlagen.
 Doku: https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/module/ (Abschnitt mit Vergleichstabelle). `IPSModule` bleibt verfügbar (keine Abkündigung gefunden), aber für neue Module nicht mehr empfohlen.
 - **Ziel (Benutzer, 17.12.2026)**: `IPSModuleStrict` ist der von Symcon bevorzugte Weg und damit unser Ziel – offen sind nur Zeitpunkt, Mindestversion und Umgang mit den alten Modulen. Neue Module gleich auf `IPSModuleStrict` aufbauen, sobald CommonStubs das unterstützt.
