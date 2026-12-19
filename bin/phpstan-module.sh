@@ -44,4 +44,5 @@ parameters:
 		- identifier: method.unused
 EOF
 
-php -d memory_limit=1G "$base/phpstan.phar" analyse --no-progress --error-format=raw -c "$tmp/phpstan.neon" $files
+php=$(command -v php8.5 || command -v php)
+"$php" -d memory_limit=1G "$base/phpstan.phar" analyse --no-progress --error-format=raw -c "$tmp/phpstan.neon" $files
