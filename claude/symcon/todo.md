@@ -73,6 +73,11 @@ Zu klären bei der Umsetzung:
 
 ### Umstellung `IPSModule` → `IPSModuleStrict` (17.12.2026)
 - **Nächste Sitzung (Benutzer, 18.12.2026): darüber reden** – Darstellungen sind in allen Modulen umgestellt; das Thema ist jetzt dran.
+- **Entscheidungen (Benutzer, 19.12.2026):**
+  - Mindestversion **8.2** für umgestellte Module.
+  - Typangaben **im Zuge der jeweiligen Umstellung** (kein eigener Vorab-Durchgang).
+  - Pilot: **NetatmoWeather** (aktiv, Hook + OAuth + Datenfluss, produktiv nicht kritisch); vorher TestModule für die Grundfunktionen.
+  - Alte, nicht mehr gepflegte Projekte auf GitHub haben einen festen CommonStubs-Stand; bei einer Reaktivierung zuerst auf Stand bringen. → CommonStubs bedient beide Basisklassen nur während der Umstellung; wenn sich Strict bewährt hat und alle Module aus `projekte.md` umgestellt sind, nur noch `IPSModuleStrict`.
 - **Bestandsaufnahme (19.12.2026, ohne die ausgenommenen Module):** 44 Bibliotheken / ~110 Klassen, alle `IPSModule`. ~1250 `public function` ohne Rückgabetyp, ~270 mit untypisierten Parametern, 56× Rückgabe von `RegisterVariable*` benutzt, ~70 Stellen `Connect/Require/ForceParent`, ~43 Stellen `Buffer` im Datenfluss. Hooks: Icinga2, Luftdaten, Markdown, MediolaServer, Miele, Netatmo (Aircare/Security/Weather); OAuth: Automower, Miele, Netatmo ×3, Sipgate, Volvo. Mindestversion laut Doku verifiziert: `UnregisterHook`, `UnregisterOAuth`, `GetCompatibleParents()` ab **8.2** → Ziel 8.2. Abweichend 8.0: Solarwatt (`compatibility` noch 6.5), TestModule (6.0).
 Benutzer (17.12.2026): erst ganz zum Schluss, wenn die laufenden Arbeiten erledigt sind – vorher nicht vorschlagen.
 Doku: https://www.symcon.de/de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/module/ (Abschnitt mit Vergleichstabelle). `IPSModule` bleibt verfügbar (keine Abkündigung gefunden), aber für neue Module nicht mehr empfohlen.
