@@ -56,6 +56,11 @@ if ($eventID === false) {
     IPS_SetIdent($eventID, 'Wakeup');
     IPS_SetName($eventID, 'nächster Wechsel der Anzeige');
 }
+// Aktion „Automation ausführen“ (startet das übergeordnete Script), ohne Aktion warnt Symcon bei jedem Lauf
+$actionID = '{7938A5A2-0981-5FE0-BE6C-8AA610D654EB}';
+if (IPS_GetEvent($eventID)['EventActionID'] != $actionID) {
+    IPS_SetEventAction($eventID, $actionID, []);
+}
 if ($wakeup > 0) {
     IPS_SetEventCyclic($eventID, EVENTCYCLICDATETYPE_ONCE, 0, 0, 0, EVENTCYCLICTIMETYPE_ONCE, 0);
     IPS_SetEventCyclicDateFrom($eventID, (int) date('j', $wakeup), (int) date('n', $wakeup), (int) date('Y', $wakeup));
