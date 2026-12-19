@@ -8,8 +8,8 @@ IPSymconAdGuardHome, IPSymconAutomowerConnect, IPSymconCertwarden, IPSymconDyson
 ## Sonderfall
 - **TestModule**: gehört dazu, dient aber zum Testen (wird gezielt manipuliert) – bei Durchgängen mitnehmen, wo sinnvoll; kein Produktivmodul.
 
-## Zu klären
-- **IPSymconAstronomy**: vom Benutzer in der Liste genannt, laut `CLAUDE.md` aber ausgenommen (nicht anfassen) – Entscheidung des Benutzers abwarten.
+## Nicht dazu
+- Die in `CLAUDE.md` ausgenommenen Module (u. a. **IPSymconAstronomy** – vom Benutzer am 19.12.2026 bestätigt).
 
 ## Neue Module
 Kommen neue Module hinzu, ordnet der Benutzer sie ausdrücklich zu; erst dann hier eintragen. Nicht selbst aus dem Verzeichnis ableiten.
