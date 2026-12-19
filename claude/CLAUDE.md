@@ -37,6 +37,7 @@
 
 ## Projektstruktur
 - **`IPS-Shelly`**, **`IPSymconAIOGateway`**, **`Froggit`**, **`IPSymconAstronomy`**, **`SymconWUPWSS`** und **`CCUBackup`** unter `/var/lib/symcon/modules` gehören nicht zu den zu bearbeitenden Modulen (nicht vom Benutzer erstellt/gewartet bzw. ohne CommonStubs; AIOGateway nur lokal leicht angepasst; Liste erweitert 14.12.2026) – nicht anfassen, in modulübergreifenden Aufgaben nicht aufführen.
+- **Meine Projekte** (welche Module zu modulübergreifenden Aufgaben gehören): `~/.claude/symcon/projekte.md` – nur diese Liste, nicht aus dem Verzeichnis ableiten.
 - Übliche Symcon-Struktur (`library.json`, Modulordner mit `module.php`/`module.json`), gemeinsamer Code unter `libs/`.
 - Submodule `libs/CommonStubs` (zentrale Funktionen, u. a. `GetConfigurationForm()`, `Translate()`; Übersicht im `README.md` dort) und `.style` (php-cs-fixer-Config).
   - **Vor neuen Hilfsfunktionen erst in CommonStubs nachsehen.** Allgemein nützliche Funktionen zur Aufnahme in CommonStubs **vorschlagen**, umsetzen nur auf Anweisung.
