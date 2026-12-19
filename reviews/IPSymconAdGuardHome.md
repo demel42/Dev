@@ -34,3 +34,5 @@ Die Fixes 2–6 sind live gelaufen (30.11.2026 07:44): gleiche Werte wie vorher,
 - **401 nicht wiederholen**: Ein 401 heißt falsche Zugangsdaten. Wiederholen hilft nicht, sondern erzeugt nur Log-Einträge und Fehlversuche (AdGuard Home sperrt nach mehreren fehlgeschlagenen Logins vorübergehend). Nach Korrektur der Zugangsdaten startet `ApplyChanges()` das Polling wieder.
 
 - **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.
+
+- **19.12.2026, Umstellung auf IPSModuleStrict (Major-Release)**: Signaturen/Rückgabetypen, Mindestversion 8.2, CommonStubs `3547a24`; PHPStan Level 5 ohne Befunde zu Rückgabe-/Argumenttypen; auf ips-test (neue Instanz, Formular, ApplyChanges) und ips-prod (Neuladen, Betrieb, Funktionstest durch den Benutzer) geprüft. WebHooks/OAuth: keine.

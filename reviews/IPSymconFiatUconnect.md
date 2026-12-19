@@ -43,3 +43,5 @@ Vergleich mit ioBroker.fiat (https://github.com/TA2k/ioBroker.fiat, 0.0.11 vom 2
 - **WebHooks/OAuth**: keine.
 
 - **18.12.2026, v1.12 (`dbb69b4`)**: Darstellungen (`ModuleVarProfile()`, 9 Profile inkl. Text-Profil `Fiat.ChargingStatus`), Profile nur ohne Darstellungen, `Migrate()`, Panel „Protokollierung und Debug“ mit Raw-Debug (ersetzt `GetInformationFormAction(true)`), Mindestversion 8.0, CommonStubs `2d6111f`. Test auf ips-test ohne Konto (14 Variablen): gleich bis auf Werte außerhalb der Texte (Text-Profil zeigt bei unbekanntem Wert „N/A“, die Darstellung den Wert selbst; Integer −1). Formular geprüft. **WebHooks/OAuth**: keine. Kein Login-Test möglich (kein Konto).
+
+- **19.12.2026, Umstellung auf IPSModuleStrict (Major-Release)**: Signaturen/Rückgabetypen, Mindestversion 8.2, CommonStubs `3547a24`; PHPStan Level 5 ohne Befunde zu Rückgabe-/Argumenttypen; auf ips-test (neue Instanz, Formular, ApplyChanges) und ips-prod (Neuladen, Betrieb, Funktionstest durch den Benutzer) geprüft. WebHooks/OAuth: keine.

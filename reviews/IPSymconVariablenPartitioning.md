@@ -24,3 +24,5 @@
 - **15.12.2026, v1.8**: Darstellungen statt Variablenprofilen (Property `use_presentation`) für die Variable „Ziel“ (String-Aufzählung, Werte als String); Instanzprofil `VariablenPartitioning_<ID>.Destinations` nur ohne Darstellungen; Experten-Bereich mit Profil-Schaltfläche; neu `Destroy()` löscht das Instanzprofil. ips-prod: Instanz 39486 umgestellt, Profil per `DeleteVarProfiles()` gelöscht. Offen (Vorschlag, nicht umgesetzt): Zielvariablen übernehmen nur das Profil der Quelle; hat die Quelle eine echte Darstellung, liefert 9.1 `VariableProfile` leer → Ziel ohne Darstellung; ggf. Darstellung der Quelle übernehmen. **WebHooks/OAuth**: keine.
 
 - **18.12.2026, v1.9**: Modul-Informationen im Experten-Bereich, `Migrate()`, Mindestversion 8.0, CommonStubs `2d6111f`. Vom Benutzer geprüft. **WebHooks/OAuth**: keine.
+
+- **19.12.2026, Umstellung auf IPSModuleStrict (Major-Release)**: Signaturen/Rückgabetypen, Mindestversion 8.2, CommonStubs `3547a24`; PHPStan Level 5 ohne Befunde zu Rückgabe-/Argumenttypen; auf ips-test (neue Instanz, Formular, ApplyChanges) und ips-prod (Neuladen, Betrieb, Funktionstest durch den Benutzer) geprüft. WebHooks/OAuth: keine.

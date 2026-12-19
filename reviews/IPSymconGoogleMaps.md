@@ -36,3 +36,5 @@
 - `php -l`, JSON, `php-cs-fixer`: sauber. Kein WebHook, kein OAuth → modulübergreifende TODOs nicht betroffen.
 
 - **18.12.2026, v2.13**: Formular (Panel „Protokollierung und Debug“ bzw. Experten-Bereich mit Modul-Informationen), Mindestversion 8.0, CommonStubs `2d6111f`. keine WebHooks/OAuth. Getestet auf ips-test (Laden, Formular).
+
+- **19.12.2026, Umstellung auf IPSModuleStrict (Major-Release)**: Signaturen/Rückgabetypen, Mindestversion 8.2, CommonStubs `3547a24`; PHPStan Level 5 ohne Befunde zu Rückgabe-/Argumenttypen; auf ips-test (neue Instanz, Formular, ApplyChanges) und ips-prod (Neuladen, Betrieb, Funktionstest durch den Benutzer) geprüft. WebHooks/OAuth: keine.
