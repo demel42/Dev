@@ -18,6 +18,7 @@ description: Version, Build und Datum per module-version.sh setzen, Commits und 
 
 ## Vor dem Commit
 - `php-cs-fixer` gelaufen, `php -l`, JSON gültig.
+- Bei Modulen auf `IPSModuleStrict`: `phpstan-module.sh <kopie> 5` ohne Befunde zu `return.type`/`argument.type` (Details `wissen.md`).
 - README und CHANGELOG nachgezogen.
 - Besitzer/Rechte der angefassten Dateien geprüft (Skill `symcon-dateien-schreiben`).
 
