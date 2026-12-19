@@ -34,3 +34,11 @@
 - WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
 
 - **18.12.2026, Nachtrag (`#n`)**: nur `Migrate()` (Voreinstellung `use_presentation` für bestehende Instanzen) und CommonStubs `2d6111f`; an WebHooks/OAuth nichts geändert, keine erneute Prüfung nötig. Auf ips-prod neu geladen, ohne Fehler.
+
+## v1.23 (19.12.2026)
+- Anlass: HTTP 429 beim Öffnen des Konfigurators (`GetIndex()` mit einem Abruf je Kombination aus Tracker und Tier).
+- `GetIndex()`: Tier- und Trackerdetails in einem `/bulk`-Abruf (vom Benutzer mit dem Konfigurator getestet, Liste stimmt); JSON-Prüfung der Listen.
+- IO: HTTP 429 → Pause gemäß `Retry-After` (Sekunden/HTTP-Datum, sonst 300 s, max. 3600 s) im Buffer `RateLimitedUntil`; Prüfung in `GetAccessToken()` (deckt alle Abrufe ab); Zugangstest mit eigener Meldung. Status bleibt `IS_HTTPERROR`.
+- CommonStubs `c4cd0b0`; `AdjustAction()` kommt bereits aus CommonStubs (todo-Punkt für TractiveGPS damit erledigt).
+- WebHook-/OAuth-Prüfung: keine WebHooks, kein OAuth.
+- Befund 1 (AC_ReAggregateVariable) weiterhin zurückgestellt.
